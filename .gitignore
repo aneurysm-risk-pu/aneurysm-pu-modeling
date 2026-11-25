@@ -1,0 +1,12 @@
+# Dane (tylko syntetyczne, generowane) i wyniki obliczeń
+data/
+data_*/
+results/
+3-sgkf-split/**/results/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store
