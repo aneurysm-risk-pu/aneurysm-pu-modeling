@@ -8,12 +8,29 @@ Czysta wersja całej ścieżki: od surowych danych, przez preprocessing i podzia
 |---|---|---|---|
 | 0. Surowe dane | `data/raw/` | — | `kor_merged_aggregated_1W_mean.csv`, `neuro_merged_aggregated_1W_mean.csv` |
 | 1. Preprocessing | `1-preprocessing/` | `data/raw/` | `data/interim/` |
-| 2. Foldy i imputacja | `2-foldy/` | `data/interim/` | `data/processed/` |
-| 3. Modelowanie | `3-modelowanie/` | `data/processed/` | `results/` |
+| 2. Foldy i imputacja | `2-foldy/` | `data/interim/` | `2-foldy/results/`, `data/processed/` |
+| 3. Modelowanie | `3-modelowanie/` | wyniki etapów 1 i 2 | `results/` |
 
 `docs/`: po jednym pliku na etap, z wejściem, wyjściem i podjętymi decyzjami (z linkami do zadań w `aneurysm-data`).
 
-## Zasady
+## Zasady przenoszenia etapu
 
-- Każdy etap czyta tylko wynik poprzedniego etapu z tego repo.
-- W gicie są tylko surowe dane (`data/raw/`). `data/interim/`, `data/processed/` i `results/` są odtwarzane z kodu.
+1. **Tylko kod, który tworzy wynik etapu.** Analizy, kontrole, notebooki i warianty zostają w `aneurysm-data`. Jeśli analiza jest potrzebna w modelowaniu, przenosimy jej **wynik** jako zamrożony plik (np. słownik nazw badań, lista cech) z linkiem do analizy.
+2. **Etap czyta tylko wyniki wcześniejszych etapów z tego repo.** Ścieżki są w jednym miejscu, na górze skryptu albo w `config.py` etapu.
+3. **Jedno polecenie na etap**, uruchamiane z katalogu głównego, np. `python 1-preprocessing/uruchom.py`. Ziarna są stałe: drugie uruchomienie daje identyczne pliki.
+4. **Zgodność z `aneurysm-data`.** Te same liczby rekordów i pacjentów, najlepiej identyczny plik. Każdą różnicę opisujemy w `docs/`.
+5. **Opis etapu** w `docs/<etap>.md`: wejście, wyjście (kolumny), kolejne kroki z liczbą usuniętych rekordów i pacjentów oraz decyzje z datą i linkiem do zadania.
+6. **Testy**, które kod ma w `aneurysm-data`, przenosimy razem z nim i muszą przechodzić.
+7. **Środowisko:** Python 3.9 i biblioteki z `requirements.txt` (te same wersje, na których zamrożono podział). Nową bibliotekę dopisujemy tam z dokładną wersją.
+8. **PR do `main`.** Przegląda osoba z następnego etapu, bo to ona będzie czytać ten wynik.
+
+## Pliki między etapami
+
+| Plik | Tworzy | Zawartość | W gicie |
+|---|---|---|---|
+| `data/interim/rekordy.csv` | etap 1 | jeden wiersz = jeden rekord tygodniowy: `patient_id`, `custom_id`, `examination_date`, `label` (1 = NEURO, 0 = KOR), `patient_age`, `patient_sex`, 36 badań; brak wartości = puste pole. Ten sam układ co `aneurysm_sgkf_input.csv` w `aneurysm-data` | nie |
+| `data/interim/nazwy_badan.csv` | etap 1 | te same rekordy co `rekordy.csv`: `patient_id`, `custom_id`, `examination_date`, `label` i kolumny 0/1 dla nazw zleconych badań | nie |
+| `1-preprocessing/results/` | etap 1 | słownik synonimów nazw badań, podsumowanie kroków (liczby rekordów i pacjentów) | tak |
+| `2-foldy/results/` | etap 2 | przydział pacjent → fold, listy ukrytych chorych, zestawy cech, grupy o podobnych brakach, odciski imputacji | tak |
+| `data/processed/foldy_imputowane/` | etap 2 | foldy po imputacji: `patient_id`, `custom_id`, `examination_date`, `label` i 38 cech | nie |
+| `results/` | etap 3 | wyniki oceny i logi | nie |

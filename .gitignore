@@ -1,7 +1,7 @@
 # Dane: w gicie są tylko surowe pliki; resztę odtwarza pipeline
 data/*
 !data/raw/
-results/
+/results/
 
 # Python
 __pycache__/
