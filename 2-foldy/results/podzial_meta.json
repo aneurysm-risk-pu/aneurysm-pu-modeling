@@ -1,0 +1,60 @@
+{
+  "metoda": "StratifiedGroupKFold na rekordach: y = warstwa pacjenta, groups = pacjent, losowa kolejność pacjentów sterowana ziarnem",
+  "ustawienia": {
+    "liczba_foldow": 5,
+    "fold_testowy": 4,
+    "ziarno": 42,
+    "warstwy": [
+      "etykieta",
+      "okno",
+      "n_rek"
+    ],
+    "min_warstwa": 20,
+    "klasy_liczby_rekordow": [
+      "1",
+      "2",
+      "3-4",
+      "5+"
+    ]
+  },
+  "wspolne_okno_dat": [
+    "2019-12-29",
+    "2021-12-26"
+  ],
+  "plik_danych": "data/interim/rekordy.csv",
+  "odcisk_danych_sha256": "5533b2a275e4a82a",
+  "podsumowanie_etapu_1": {
+    "plik": "1-preprocessing/results/podsumowanie.json",
+    "odcisk_sha256": "61e45a9661e105b7"
+  },
+  "odcisk_przydzialu_sha256": "8b1e6b58b3c73ea2",
+  "rekordy": 64538,
+  "pacjenci": 40610,
+  "chorzy": 1632,
+  "warstwy": {
+    "0_okno_n1": 23936,
+    "0_okno_n2": 8619,
+    "0_okno_n3-4": 6423,
+    "1_inne": 17,
+    "1_okno_n1": 40,
+    "1_okno_n2": 25,
+    "1_okno_n5+": 22,
+    "1_pozaokno_n1": 580,
+    "1_pozaokno_n2": 436,
+    "1_pozaokno_n3-4": 266,
+    "1_pozaokno_n5+": 246
+  },
+  "rozstepy_miedzy_foldami": {
+    "udzial_chorych_pacjenci_pp": 0.03,
+    "udzial_chorych_rekordy_pp": 0.05,
+    "rekordy_wzgl_proc": 0.023,
+    "chorzy_w_oknie_pp": 0.6,
+    "neuro_5plus_rek_pp": 0.25
+  },
+  "wersje": {
+    "python": "3.9.6",
+    "sklearn": "1.6.1",
+    "pandas": "2.3.3",
+    "numpy": "2.0.2"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "zestaw": "38",
+  "tryb": "robocze",
+  "plik_danych": "data/interim/rekordy.csv",
+  "odcisk_danych_sha256": "5533b2a275e4a82a",
+  "odcisk_przydzialu_sha256": "8b1e6b58b3c73ea2",
+  "mice": {
+    "max_iter": 7,
+    "n_estimators": 78,
+    "max_depth": 10,
+    "ziarno": 42,
+    "estymator": "ExtraTreesRegressor, dopasowanie równoległe, predykcja w jednym wątku",
+    "skaler": "MinMaxScaler na kompletnych wierszach treningu, odwracany po imputacji"
+  },
+  "cechy": [
+    "patient_age",
+    "patient_sex",
+    "MCH",
+    "HGB",
+    "MCV",
+    "RBC",
+    "MCHC",
+    "PLT",
+    "HCT",
+    "WBC",
+    "RDW",
+    "%BAZO",
+    "BAZO",
+    "EO",
+    "%EO",
+    "LYMPH",
+    "%LYMPH",
+    "%MONO",
+    "MONO",
+    "MPV",
+    "KREA",
+    "Na",
+    "K",
+    "%IG",
+    "IG",
+    "eGFR-MDRD",
+    "eGFRCKD",
+    "NEUT",
+    "%NEUT",
+    "%NRBC",
+    "NRBC",
+    "WPT",
+    "GLU",
+    "INR",
+    "PT",
+    "CRP",
+    "WAPTT",
+    "APTT"
+  ],
+  "uklady": [
+    {
+      "uklad": "roboczy_0",
+      "fold_oceny": 0,
+      "foldy_treningu": [
+        1,
+        2,
+        3
+      ],
+      "rekordy_trening": 38721,
+      "rekordy_ocena": 12909,
+      "pacjenci_ocena": 8122,
+      "udzial_chorych_rekordy_ocena": 0.063599,
+      "uzupelnione_trening": {
+        "KOR": 0.106697,
+        "NEURO": 0.165866
+      },
+      "uzupelnione_ocena": {
+        "KOR": 0.106959,
+        "NEURO": 0.159882
+      },
+      "odcisk_wyniku": "e75bef9e7185b267"
+    },
+    {
+      "uklad": "roboczy_1",
+      "fold_oceny": 1,
+      "foldy_treningu": [
+        0,
+        2,
+        3
+      ],
+      "rekordy_trening": 38723,
+      "rekordy_ocena": 12907,
+      "pacjenci_ocena": 8122,
+      "udzial_chorych_rekordy_ocena": 0.063299,
+      "uzupelnione_trening": {
+        "KOR": 0.107068,
+        "NEURO": 0.1628
+      },
+      "uzupelnione_ocena": {
+        "KOR": 0.105847,
+        "NEURO": 0.169072
+      },
+      "odcisk_wyniku": "bb689f0e2b5e4750"
+    },
+    {
+      "uklad": "roboczy_2",
+      "fold_oceny": 2,
+      "foldy_treningu": [
+        0,
+        1,
+        3
+      ],
+      "rekordy_trening": 38724,
+      "rekordy_ocena": 12906,
+      "pacjenci_ocena": 8122,
+      "udzial_chorych_rekordy_ocena": 0.063149,
+      "uzupelnione_trening": {
+        "KOR": 0.106402,
+        "NEURO": 0.163888
+      },
+      "uzupelnione_ocena": {
+        "KOR": 0.107844,
+        "NEURO": 0.165806
+      },
+      "odcisk_wyniku": "d4a50eac2f9d2dc1"
+    },
+    {
+      "uklad": "roboczy_3",
+      "fold_oceny": 3,
+      "foldy_treningu": [
+        0,
+        1,
+        2
+      ],
+      "rekordy_trening": 38722,
+      "rekordy_ocena": 12908,
+      "pacjenci_ocena": 8122,
+      "udzial_chorych_rekordy_ocena": 0.063604,
+      "uzupelnione_trening": {
+        "KOR": 0.106883,
+        "NEURO": 0.164911
+      },
+      "uzupelnione_ocena": {
+        "KOR": 0.1064,
+        "NEURO": 0.162735
+      },
+      "odcisk_wyniku": "fca6697293d6812d"
+    }
+  ],
+  "wersje": {
+    "python": "3.9.6",
+    "sklearn": "1.6.1",
+    "pandas": "2.3.3",
+    "numpy": "2.0.2",
+    "pyarrow": "21.0.0"
+  }
+}
