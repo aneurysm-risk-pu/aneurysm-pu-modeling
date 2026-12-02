@@ -67,29 +67,6 @@ def zostaw_potrzebne_kolumny(d: pd.DataFrame) -> pd.DataFrame:
     return d[META + wyniki]
 
 
-def na_liczbe(komorka):
-    """Zamienia komórkę na liczbę: lista {'values': [...]} daje średnią, a wpis nieliczbowy daje brak."""
-    if not isinstance(komorka, str):
-        return komorka
-    try:
-        tekst = komorka.strip()
-        wartosci = ast.literal_eval(tekst)["values"] if tekst.startswith("{") else [tekst]
-        liczby = [float(w) for w in wartosci if str(w).strip()]
-    except (ValueError, SyntaxError, KeyError, TypeError):
-        return np.nan
-    return float(np.mean(liczby)) if liczby else np.nan
-
-
-def zamien_na_liczby(d: pd.DataFrame):
-    """Zamienia wyniki badań na liczby; zwraca też, ile wpisów nieliczbowych stało się brakiem."""
-    d = d.copy()
-    przed = d[badania(d)].notna()
-    for c in badania(d):
-        if d[c].dtype == object:
-            d[c] = d[c].map(na_liczbe).astype(float)
-    return d, {"wpis nieliczbowy, np. '<0.4'": int((przed & d[badania(d)].isna()).sum().sum())}
-
-
 def usun_pacjentow_z_obu_grup(dane: dict) -> dict:
     """Usuwa z obu grup pacjentów, którzy mają rekordy i w KOR, i w NEURO."""
     wspolni = set(dane["KOR"]["patient_id"]) & set(dane["NEURO"]["patient_id"])
@@ -118,6 +95,78 @@ def usun_bledne_wartosci(d: pd.DataFrame):
             d.loc[maska, c] = np.nan
     return d, licznik
 
+
+def historia_pacjenta(d: pd.DataFrame, percentyl: float = 0.90) -> tuple[pd.DataFrame, dict]:
+    """
+    Skraca historię każdego pacjenta do `percentyl` (domyślnie 90. percentyla) liczby pomiarów w grupie.
+    Sortuje chronologicznie i zachowuje najnowsze rekordy pacjenta (tail).
+    """
+    liczba_na_pacjenta = d.groupby("patient_id").size()
+    limit = int(np.floor(liczba_na_pacjenta.quantile(percentyl)))
+    limit = max(1, limit)
+
+    d_sorted = d.sort_values(["patient_id", "examination_date", "custom_id"], kind="mergesort")
+    d_skrocone = d_sorted.groupby("patient_id", group_keys=False).tail(limit).copy()
+    d_skrocone = d_skrocone.sort_index()
+
+    info = {
+        "limit_rekordow_na_pacjenta_p90": limit,
+        "pacjenci_przycieci": int((liczba_na_pacjenta > limit).sum()),
+        "usuniete_rekordy": int(len(d) - len(d_skrocone)),
+    }
+    return d_skrocone, info
+
+
+def na_liczbe_z_progiem(komorka):
+    """
+    Zamienia komórkę na liczbę:
+    - lista {'values': [...]} daje średnią,
+    - wpis poniżej progu (np. '<0.4' lub '<=0.4') daje wartość progu (0.4),
+    - inny wpis nieliczbowy daje brak (NaN).
+    Zwraca krotkę: (wartosc_float, liczba_zastapionych_progow).
+    """
+    if not isinstance(komorka, str):
+        return komorka, 0
+    try:
+        tekst = komorka.strip()
+        wartosci = ast.literal_eval(tekst)["values"] if tekst.startswith("{") else [tekst]
+        liczby = []
+        progi = 0
+        for w in wartosci:
+            s = str(w).strip()
+            if not s:
+                continue
+            if s.startswith("<"):
+                s = s.lstrip("<=").strip()
+                progi += 1
+            liczby.append(float(s))
+    except (ValueError, SyntaxError, KeyError, TypeError):
+        return np.nan, 0
+    return (float(np.mean(liczby)) if liczby else np.nan), progi
+
+
+def na_liczbe(komorka):
+    """Wrapper zwracający samą wartość liczbową (zgodny z testami jednostkowymi)."""
+    return na_liczbe_z_progiem(komorka)[0]
+
+
+def zamien_na_liczby(d: pd.DataFrame):
+    """Zamienia wyniki badań na liczby; zastępuje '<X' wartością progu X i zlicza zmiany."""
+    d = d.copy()
+    przed = d[badania(d)].notna()
+    zastapione_progi = 0
+
+    for c in badania(d):
+        if d[c].dtype == object:
+            wyniki = d[c].map(na_liczbe_z_progiem)
+            d[c] = wyniki.map(lambda x: x[0]).astype(float)
+            zastapione_progi += int(wyniki.map(lambda x: x[1]).sum())
+
+    licznik = {
+        "wynik poniżej progu '<X' zastąpiony wartością X": zastapione_progi,
+        "inny wpis nieliczbowy na brak": int((przed & d[badania(d)].isna()).sum().sum()),
+    }
+    return d, licznik
 
 def usun_wartosci_niemozliwe(d: pd.DataFrame):
     """Zamienia na brak wartości niemożliwe według reguł z 04.10.2026 (WARTOSCI_NIEMOZLIWE)."""
@@ -183,6 +232,11 @@ def przygotuj_rekordy():
     dane = {g: filtruj_wiek_i_plec(d) for g, d in dane.items()}
     kroki.append(stan("5 wiek 18–100 lat i znana płeć", dane))
 
+    info_historia = {}
+    for g in dane:
+        dane[g], info_historia[g] = historia_pacjenta(dane[g], percentyl=0.90)
+    kroki.append(stan("5b historia pacjenta przycięta do 90. percentyla", dane))
+
     for g in dane:
         dane[g], licznik = usun_bledne_wartosci(dane[g])
         dopisz(na_brak, g, licznik)
@@ -202,6 +256,7 @@ def przygotuj_rekordy():
         "wyjscie": str(REKORDY.relative_to(KATALOG_GLOWNY)),
         "kroki": kroki,
         "wartosci_na_brak": na_brak,
+        "historia_pacjenta_p90": info_historia,
         "badania_usuniete_proc_brakow": usuniete_badania.to_dict(orient="index"),
         "kolumny": list(tabela.columns),
     }

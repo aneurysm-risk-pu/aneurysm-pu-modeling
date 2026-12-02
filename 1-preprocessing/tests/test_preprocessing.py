@@ -47,12 +47,35 @@ def wczytaj_rekordy():
     return pd.read_csv(pp.REKORDY, float_precision="round_trip")
 
 
-def test_lista_wynikow_daje_srednia_a_wpis_nieliczbowy_brak():
+def test_lista_wynikow_daje_srednia_a_ponizej_progu_wartosc_progu():
     assert pp.na_liczbe("{'values': ['1.0', '2.0']}") == 1.5
     assert pp.na_liczbe("{'values': ['4.2']}") == 4.2
     assert pp.na_liczbe(3.5) == 3.5
-    for wpis in ("{'values': ['5.0', '<0.4']}", "<0.4", "{'values': []}"):
+    assert pp.na_liczbe("<0.4") == 0.4
+    assert pp.na_liczbe("<=0.4") == 0.4
+    assert pp.na_liczbe("{'values': ['5.0', '<0.4']}") == 2.7
+    for wpis in ("{'values': []}", "brak_danych", "{'values': ['abc']}"):
         assert np.isnan(pp.na_liczbe(wpis)), wpis
+
+
+def test_historia_pacjenta_przycina_do_percentyla_najnowsze_rekordy():
+    # 10 pacjentów z 1 rekordem i 1 pacjent (id=99) z 10 rekordami -> 90. percentyl = 1.0
+    rekordy = [{"patient_id": i, "custom_id": f"{i}-a", "examination_date": "2020-01-01"} for i in range(1, 11)]
+    for tydzien in range(1, 11):
+        rekordy.append({
+            "patient_id": 99,
+            "custom_id": f"99-w{tydzien:02d}",
+            "examination_date": f"2020-01-{tydzien:02d}",
+        })
+    d = pd.DataFrame(rekordy)
+
+    wynik, info = pp.historia_pacjenta(d, percentyl=0.90)
+    assert info["limit_rekordow_na_pacjenta_p90"] == 1
+    assert info["pacjenci_przycieci"] == 1
+    assert len(wynik) == 11
+    # Dla pacjenta 99 powinien zostać najnowszy rekord (z 2020-01-10)
+    ostatni_99 = wynik[wynik["patient_id"] == 99]["custom_id"].iloc[0]
+    assert ostatni_99 == "99-w10"
 
 
 def test_pacjent_z_obu_grup_znika_z_obu():
@@ -162,6 +185,19 @@ def test_plik_custom_id_unikalny_i_braki_do_60_proc():
         return
     assert r["custom_id"].is_unique
     assert (r[BADANIA].isna().mean(axis=1) <= pp.PROG_BRAKOW).all(), "rekord z ponad 60% braków"
+
+
+def test_plik_historia_pacjenta_w_limicie():
+    r = wczytaj_rekordy()
+    if r is None:
+        return
+    podsumowanie = json.loads(pp.PODSUMOWANIE.read_text(encoding="utf-8"))
+    if "historia_pacjenta_p90" not in podsumowanie:
+        return
+    for grupa, etykieta in pp.ETYKIETA.items():
+        limit = podsumowanie["historia_pacjenta_p90"][grupa]["limit_rekordow_na_pacjenta_p90"]
+        maks_w_pliku = r[r["label"] == etykieta].groupby("patient_id").size().max()
+        assert maks_w_pliku <= limit, f"{grupa}: przekroczono limit historii ({maks_w_pliku} > {limit})"
 
 
 def test_plik_i_podsumowanie_zgodne_z_kodem():
