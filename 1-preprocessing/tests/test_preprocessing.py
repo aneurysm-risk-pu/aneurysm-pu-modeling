@@ -53,6 +53,7 @@ def test_lista_wynikow_daje_srednia_a_ponizej_progu_wartosc_progu():
     assert pp.na_liczbe(3.5) == 3.5
     assert pp.na_liczbe("<0.4") == 0.4
     assert pp.na_liczbe("<=0.4") == 0.4
+    assert pp.na_liczbe(">120") == 120.0
     assert pp.na_liczbe("{'values': ['5.0', '<0.4']}") == 2.7
     for wpis in ("{'values': []}", "brak_danych", "{'values': ['abc']}"):
         assert np.isnan(pp.na_liczbe(wpis)), wpis

@@ -114,7 +114,7 @@ Decyzje są w kolejności, w jakiej są potrzebne. Każda wcześniejsza zmienia 
 3. **Reguła „ponad 60% braków w rekordzie” — wdrożono na wszystkich 36 badaniach (do potwierdzenia wariant bez NEUT i NRBC).**
    - Obecnie próg 60% braków w rekordzie jest liczony na wszystkich 36 pozostałych badaniach, co usuwa więcej starszych rekordów NEURO (skrót 2). Do ostatecznego potwierdzenia przez zespół, czy zostawiamy tę postać, czy liczymy ją bez `NEUT`, `%NEUT`, `NRBC`, `%NRBC`.
 4. **Wyniki „poniżej progu” (np. CRP `<0.4`, INR `<0.8`) — wdrożono wpisywanie wartości progu.**
-   - W `preprocessing.py` (`na_liczbe_z_progiem`) wpisy `<X` i `<=X` są zamieniane na wartość liczbową progu `X` (np. `0.4` zamiast `NaN`), ratując wcześniej tracone 1 130 komórek w KOR i 204 w NEURO.
+   - W `preprocessing.py` (`na_liczbe`) wyniki poza zakresem pomiaru `<X`, `<=X`, `>X` i `>=X` są zamieniane na wartość progu `X` (np. `0.4` zamiast `NaN`). Ratuje to 1 128 komórek w KOR i 176 w NEURO; brakiem zostają tylko inne wpisy nieliczbowe (2 / 28, głównie komentarze przy PLT).
 5. **Gdzie usuwać wartości niemożliwe — wdrożono w etapie 1 (`preprocessing.py`, krok 7).**
    - Wartości niemożliwe (`KREA > 50`, `KREA > 10` przy `eGFR-MDRD >= 30`, `K > 15`, `Na < 80`) są zamieniane na `NaN` już w etapie 1 przed podziałem na foldy.
 

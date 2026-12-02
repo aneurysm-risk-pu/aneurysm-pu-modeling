@@ -1,9 +1,9 @@
 {
   "wejscie": [
-    "data\\raw\\kor_merged_aggregated_1W_mean.csv",
-    "data\\raw\\neuro_merged_aggregated_1W_mean.csv"
+    "data/raw/kor_merged_aggregated_1W_mean.csv",
+    "data/raw/neuro_merged_aggregated_1W_mean.csv"
   ],
-  "wyjscie": "data\\interim\\rekordy.csv",
+  "wyjscie": "data/interim/rekordy.csv",
   "kroki": [
     {
       "krok": "0 dane surowe",
@@ -117,13 +117,13 @@
     }
   ],
   "wartosci_na_brak": {
-    "wynik poniżej progu '<X' zastąpiony wartością X": {
-      "KOR": 756,
-      "NEURO": 201
+    "wynik poza zakresem pomiaru ('<X', '>X') zastąpiony progiem X": {
+      "KOR": 1128,
+      "NEURO": 176
     },
     "inny wpis nieliczbowy na brak": {
-      "KOR": 423,
-      "NEURO": 33
+      "KOR": 2,
+      "NEURO": 28
     },
     "wartość ujemna": {
       "KOR": 0,

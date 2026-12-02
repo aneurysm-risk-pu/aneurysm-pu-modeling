@@ -117,56 +117,34 @@ def historia_pacjenta(d: pd.DataFrame, percentyl: float = 0.90) -> tuple[pd.Data
     return d_skrocone, info
 
 
-def na_liczbe_z_progiem(komorka):
-    """
-    Zamienia komórkę na liczbę:
-    - lista {'values': [...]} daje średnią,
-    - wpis poniżej progu (np. '<0.4' lub '<=0.4') daje wartość progu (0.4),
-    - inny wpis nieliczbowy daje brak (NaN).
-    Zwraca krotkę: (wartosc_float, liczba_zastapionych_progow).
-    """
+def na_liczbe(komorka):
+    """Zamienia komórkę na liczbę: lista {'values': [...]} daje średnią, wynik poza zakresem pomiaru ('<0.4', '>120') wartość progu, a inny wpis nieliczbowy brak."""
     if not isinstance(komorka, str):
-        return komorka, 0
+        return komorka
     try:
         tekst = komorka.strip()
         wartosci = ast.literal_eval(tekst)["values"] if tekst.startswith("{") else [tekst]
-        liczby = []
-        progi = 0
-        for w in wartosci:
-            s = str(w).strip()
-            if not s:
-                continue
-            if s.startswith("<"):
-                s = s.lstrip("<=").strip()
-                progi += 1
-            liczby.append(float(s))
+        liczby = [float(str(w).strip().lstrip("<>=").strip()) for w in wartosci if str(w).strip()]
     except (ValueError, SyntaxError, KeyError, TypeError):
-        return np.nan, 0
-    return (float(np.mean(liczby)) if liczby else np.nan), progi
-
-
-def na_liczbe(komorka):
-    """Wrapper zwracający samą wartość liczbową (zgodny z testami jednostkowymi)."""
-    return na_liczbe_z_progiem(komorka)[0]
+        return np.nan
+    return float(np.mean(liczby)) if liczby else np.nan
 
 
 def zamien_na_liczby(d: pd.DataFrame):
-    """Zamienia wyniki badań na liczby; zastępuje '<X' wartością progu X i zlicza zmiany."""
+    """Zamienia wyniki badań na liczby; zwraca też, ile komórek dostało wartość progu, a ile stało się brakiem."""
     d = d.copy()
     przed = d[badania(d)].notna()
-    zastapione_progi = 0
-
+    z_progiem = 0
     for c in badania(d):
         if d[c].dtype == object:
-            wyniki = d[c].map(na_liczbe_z_progiem)
-            d[c] = wyniki.map(lambda x: x[0]).astype(float)
-            zastapione_progi += int(wyniki.map(lambda x: x[1]).sum())
-
-    licznik = {
-        "wynik poniżej progu '<X' zastąpiony wartością X": zastapione_progi,
+            ma_prog = d[c].map(lambda v: isinstance(v, str) and ("<" in v or ">" in v))
+            d[c] = d[c].map(na_liczbe).astype(float)
+            z_progiem += int((ma_prog & d[c].notna()).sum())
+    return d, {
+        "wynik poza zakresem pomiaru ('<X', '>X') zastąpiony progiem X": z_progiem,
         "inny wpis nieliczbowy na brak": int((przed & d[badania(d)].isna()).sum().sum()),
     }
-    return d, licznik
+
 
 def usun_wartosci_niemozliwe(d: pd.DataFrame):
     """Zamienia na brak wartości niemożliwe według reguł z 04.10.2026 (WARTOSCI_NIEMOZLIWE)."""
@@ -252,8 +230,8 @@ def przygotuj_rekordy():
 
     tabela = polacz_grupy(dane)
     podsumowanie = {
-        "wejscie": [str(s.relative_to(KATALOG_GLOWNY)) for s in SUROWE.values()],
-        "wyjscie": str(REKORDY.relative_to(KATALOG_GLOWNY)),
+        "wejscie": [s.relative_to(KATALOG_GLOWNY).as_posix() for s in SUROWE.values()],
+        "wyjscie": REKORDY.relative_to(KATALOG_GLOWNY).as_posix(),
         "kroki": kroki,
         "wartosci_na_brak": na_brak,
         "historia_pacjenta_p90": info_historia,
