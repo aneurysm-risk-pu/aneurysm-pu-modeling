@@ -1,0 +1,204 @@
+{
+  "wejscie": [
+    "data/raw/kor_merged_aggregated_1W_mean.csv",
+    "data/raw/neuro_merged_aggregated_1W_mean.csv"
+  ],
+  "wyjscie": "data/interim/rekordy.csv",
+  "kroki": [
+    {
+      "krok": "0 dane surowe",
+      "KOR": {
+        "rekordy": 73679,
+        "pacjenci": 39893
+      },
+      "NEURO": {
+        "rekordy": 7655,
+        "pacjenci": 2016
+      }
+    },
+    {
+      "krok": "1 bez powtórzonego custom_id",
+      "KOR": {
+        "rekordy": 73679,
+        "pacjenci": 39893
+      },
+      "NEURO": {
+        "rekordy": 7654,
+        "pacjenci": 2016
+      }
+    },
+    {
+      "krok": "2 tylko potrzebne kolumny",
+      "KOR": {
+        "rekordy": 73679,
+        "pacjenci": 39893
+      },
+      "NEURO": {
+        "rekordy": 7654,
+        "pacjenci": 2016
+      }
+    },
+    {
+      "krok": "3 wyniki jako liczby",
+      "KOR": {
+        "rekordy": 73679,
+        "pacjenci": 39893
+      },
+      "NEURO": {
+        "rekordy": 7654,
+        "pacjenci": 2016
+      }
+    },
+    {
+      "krok": "4 bez pacjentów obecnych w obu grupach",
+      "KOR": {
+        "rekordy": 72901,
+        "pacjenci": 39535
+      },
+      "NEURO": {
+        "rekordy": 5971,
+        "pacjenci": 1658
+      }
+    },
+    {
+      "krok": "5 wiek 18–100 lat i znana płeć",
+      "KOR": {
+        "rekordy": 72499,
+        "pacjenci": 39202
+      },
+      "NEURO": {
+        "rekordy": 5930,
+        "pacjenci": 1639
+      }
+    },
+    {
+      "krok": "6 błędne wartości na brak",
+      "KOR": {
+        "rekordy": 72499,
+        "pacjenci": 39202
+      },
+      "NEURO": {
+        "rekordy": 5930,
+        "pacjenci": 1639
+      }
+    },
+    {
+      "krok": "7 wartości niemożliwe na brak",
+      "KOR": {
+        "rekordy": 72499,
+        "pacjenci": 39202
+      },
+      "NEURO": {
+        "rekordy": 5930,
+        "pacjenci": 1639
+      }
+    },
+    {
+      "krok": "8 bez badań i rekordów z ponad 60% braków",
+      "KOR": {
+        "rekordy": 70641,
+        "pacjenci": 38979
+      },
+      "NEURO": {
+        "rekordy": 5239,
+        "pacjenci": 1632
+      }
+    }
+  ],
+  "wartosci_na_brak": {
+    "wpis nieliczbowy, np. '<0.4'": {
+      "KOR": 1130,
+      "NEURO": 204
+    },
+    "wartość ujemna": {
+      "KOR": 0,
+      "NEURO": 0
+    },
+    "zero, gdzie zero nie jest możliwe": {
+      "KOR": 23,
+      "NEURO": 1
+    },
+    "odsetek powyżej 100%": {
+      "KOR": 5,
+      "NEURO": 0
+    },
+    "KREA > 50 mg/dl (poza zakresem mg/dl, błąd jednostki)": {
+      "KOR": 209,
+      "NEURO": 15
+    },
+    "KREA > 10 mg/dl przy eGFR-MDRD >= 30 (sprzeczność z eGFR)": {
+      "KOR": 485,
+      "NEURO": 34
+    },
+    "K > 15 mmol/l (niezgodne z życiem)": {
+      "KOR": 37,
+      "NEURO": 5
+    },
+    "Na < 80 mmol/l (niezgodne z życiem)": {
+      "KOR": 1,
+      "NEURO": 4
+    }
+  },
+  "badania_usuniete_proc_brakow": {
+    "ALT": {
+      "KOR": 59.6,
+      "NEURO": 61.5
+    },
+    "BUN": {
+      "KOR": 75.3,
+      "NEURO": 51.9
+    },
+    "AST": {
+      "KOR": 67.3,
+      "NEURO": 65.4
+    },
+    "P-LCR": {
+      "KOR": 3.8,
+      "NEURO": 69.0
+    }
+  },
+  "kolumny": [
+    "patient_id",
+    "custom_id",
+    "examination_date",
+    "label",
+    "patient_age",
+    "patient_sex",
+    "MCH",
+    "HGB",
+    "MCV",
+    "RBC",
+    "MCHC",
+    "PLT",
+    "HCT",
+    "WBC",
+    "RDW",
+    "%BAZO",
+    "BAZO",
+    "EO",
+    "%EO",
+    "LYMPH",
+    "%LYMPH",
+    "%MONO",
+    "MONO",
+    "MPV",
+    "KREA",
+    "Na",
+    "K",
+    "%IG",
+    "IG",
+    "eGFR-MDRD",
+    "eGFRCKD",
+    "NEUT",
+    "%NEUT",
+    "%NRBC",
+    "NRBC",
+    "WPT",
+    "GLU",
+    "INR",
+    "PT",
+    "CRP",
+    "WAPTT",
+    "APTT"
+  ]
+}
