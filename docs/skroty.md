@@ -111,8 +111,8 @@ Decyzje są w kolejności, w jakiej są potrzebne. Każda wcześniejsza zmienia 
 2. **Limit historii i wartości odstające — wdrożono limit 90. percentyla bez usuwania outlierów.**
    - W `preprocessing.py` (krok `5b`, `historia_pacjenta`) przywrócono automatyczny limit historii do **90. percentyla** liczby rekordów pacjenta w grupie (`np.floor(quantile(0.90))`), zachowując najnowsze rekordy chronologicznie, aby ograniczyć skrót 3 (do 106 rekordów na pacjenta NEURO).
    - Statystyczne wartości odstające (1,5×IQR) nie są usuwane — zostają skrajne, ale fizjologicznie możliwe wyniki (`K 9–15`, `Na 80–100`, `WBC > 200`, `KREA > 10` przy `eGFR < 30`).
-3. **Reguła „ponad 60% braków w rekordzie” — wdrożono na wszystkich 36 badaniach (do potwierdzenia wariant bez NEUT i NRBC).**
-   - Obecnie próg 60% braków w rekordzie jest liczony na wszystkich 36 pozostałych badaniach, co usuwa więcej starszych rekordów NEURO (skrót 2). Do ostatecznego potwierdzenia przez zespół, czy zostawiamy tę postać, czy liczymy ją bez `NEUT`, `%NEUT`, `NRBC`, `%NRBC`.
+3. **Reguła „ponad 60% braków w rekordzie” — zostaje, liczona na wszystkich 36 badaniach (potwierdzone 03.12 w PR #2).**
+   - Wariant bez `NEUT`, `%NEUT`, `NRBC`, `%NRBC` usuwa dokładnie te same rekordy (tygodnie z kilkoma badaniami), więc niczego by nie zmienił. Reguła usuwa trochę więcej starszych rekordów NEURO (12,0% sprzed 2016 wobec 8,6% od 2016; skrót 2).
 4. **Wyniki „poniżej progu” (np. CRP `<0.4`, INR `<0.8`) — wdrożono wpisywanie wartości progu.**
    - W `preprocessing.py` (`na_liczbe`) wyniki poza zakresem pomiaru `<X`, `<=X`, `>X` i `>=X` są zamieniane na wartość progu `X` (np. `0.4` zamiast `NaN`). Ratuje to 1 128 komórek w KOR i 176 w NEURO; brakiem zostają tylko inne wpisy nieliczbowe (2 / 28, głównie komentarze przy PLT).
 5. **Gdzie usuwać wartości niemożliwe — wdrożono w etapie 1 (`preprocessing.py`, krok 7).**
@@ -143,6 +143,6 @@ Oba pliki są na gałęzi `fix/data-lk`, jeszcze niescalonej z `master`.
 ## Stan
 
 - [x] Skróty 1–4 opisane na podstawie analiz ze Sprintu 6 (sprawdzone ponownie 02.12).
-- [x] Decyzje przed etapem 1 (1–5) wdrożone w `1-preprocessing/preprocessing.py` (do potwierdzenia przez zespół punkt 3).
+- [x] Decyzje przed etapem 1 (1–5) podjęte i wdrożone w `1-preprocessing/preprocessing.py` (PR #2, scalony 03.12).
 - [ ] Decyzje 6–8 przed etapem 2 i 3 podjęte przez zespół.
 - [ ] Kontrole „daty badań”, „liczba badań” i „nazwy zleconych badań” policzone na prawdziwych danych (#55).
