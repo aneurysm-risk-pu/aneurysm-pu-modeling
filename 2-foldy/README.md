@@ -124,7 +124,7 @@ import etap2
 7. **Udział ukrytych (40%), ziarna 0–4 i liczba foldów to ustawienia** w `etap2/config.py`. [#29] może je jeszcze zmienić, a liczbę foldów sprawdzimy w osobnym zadaniu. Fold testowy to zawsze ostatni fold, a testy nie zakładają pięciu foldów. Zmiana wymaga `uruchom.py --zamroz`.
 8. **Grupy braków** ([#50]): reguła bez etykiety. 36 badań tworzy 8 bloków zlecanych razem, a blok jest wykonany, jeśli choć jedna jego cecha była zmierzona w którymkolwiek rekordzie pacjenta. Ta część reguły zależy od [#30] (jak łączymy rekordy pacjenta). Do czasu decyzji zostaje jak w źródle.
 9. **Standaryzacja dla modeli** ([#51]) dopasowuje się tylko na treningu. Modele drzewiaste jej nie potrzebują.
-10. **Diagnostyka (ocena imputacji z [#48], różnice w brakach z [#49], później [#41] i [#45]) trafi osobno, po tym etapie**, do folderu `diagnostyka/` w katalogu głównym (02.12.2026, [#54]). Nie tworzy wyniku etapu, a służy do czytania modeli.
+10. **Diagnostyka nie jest częścią tego etapu** (03.12.2026, [#54]): ocena imputacji ([#48]), różnice w brakach ([#49]), a później [#41] i [#45]. Nie tworzy wyniku etapu, tylko służy do czytania modeli. Zespół przygotuje ją osobno, czytając wyniki przez funkcje `etap2`.
 
 ## Zgodność z `aneurysm-data`
 
