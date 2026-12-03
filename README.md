@@ -11,15 +11,15 @@ Czysta wersja całej ścieżki: od surowych danych, przez preprocessing i podzia
 | 2. Foldy i imputacja | `2-foldy/` | `data/interim/` | `2-foldy/results/`, `data/processed/` |
 | 3. Modelowanie | `3-modelowanie/` | wyniki etapów 1 i 2 | `results/` |
 
-`docs/`: po jednym pliku na etap, z wejściem, wyjściem i podjętymi decyzjami (z linkami do zadań w `aneurysm-data`).
+Każdy etap ma w swoim folderze `README.md` z wejściem, wyjściem i podjętymi decyzjami (z linkami do zadań w `aneurysm-data`).
 
 ## Zasady przenoszenia etapu
 
 1. **Tylko kod, który tworzy wynik etapu.** Analizy, kontrole, notebooki i warianty zostają w `aneurysm-data`. Jeśli analiza jest potrzebna w modelowaniu, przenosimy jej **wynik** jako zamrożony plik (np. słownik nazw badań, lista cech) z linkiem do analizy.
 2. **Etap czyta tylko wyniki wcześniejszych etapów z tego repo.** Ścieżki są w jednym miejscu, na górze skryptu albo w `config.py` etapu.
 3. **Jedno polecenie na etap**, uruchamiane z katalogu głównego, np. `python 1-preprocessing/uruchom.py`. Ziarna są stałe: drugie uruchomienie daje identyczne pliki.
-4. **Zgodność z `aneurysm-data`.** Te same liczby rekordów i pacjentów, najlepiej identyczny plik. Każdą różnicę opisujemy w `docs/`.
-5. **Opis etapu** w `docs/<etap>.md`: wejście, wyjście (kolumny), kolejne kroki z liczbą usuniętych rekordów i pacjentów oraz decyzje z datą i linkiem do zadania.
+4. **Zgodność z `aneurysm-data`.** Te same liczby rekordów i pacjentów, najlepiej identyczny plik. Każdą różnicę opisujemy w `README.md` etapu.
+5. **Opis etapu** w `README.md` w folderze etapu (np. `1-preprocessing/README.md`): wejście, wyjście (kolumny), kolejne kroki z liczbą usuniętych rekordów i pacjentów oraz decyzje z datą i linkiem do zadania.
 6. **Testy**, które kod ma w `aneurysm-data`, przenosimy razem z nim i muszą przechodzić.
 7. **Środowisko:** Python 3.9 i biblioteki z `requirements.txt` (te same wersje, na których zamrożono podział). Nową bibliotekę dopisujemy tam z dokładną wersją.
 8. **PR do `main`.** Przegląda osoba z następnego etapu, bo to ona będzie czytać ten wynik.
