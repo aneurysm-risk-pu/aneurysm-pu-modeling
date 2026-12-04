@@ -57,15 +57,12 @@ Etap usuwa 18,0% rekordów KOR i 46,5% rekordów NEURO, w tym przez limit histor
 4. **Wyniki poza zakresem pomiaru dostają wartość progu** (02.12.2026, [`docs/skroty.md`](../docs/skroty.md), decyzja 4).
    - `'<0.4'` → 0,4 i `'>120'` → 120 (także `<=`, `>=`). To w praktyce bardzo niskie albo bardzo wysokie wyniki, np. CRP `<0.4` albo APTT i INR powyżej zakresu aparatu u pacjentów na lekach przeciwkrzepliwych, więc brak by je gubił.
    - Inne wpisy nieliczbowe (np. komentarze przy PLT) stają się brakiem.
-5. **Reguła 60% braków** ([#44]).
+5. **Reguła 60% braków zostaje w obecnej postaci** ([#44]; potwierdzone 03.12.2026, Liwia w PR #2).
    - Badanie znika, jeśli brakuje go w ponad 60% rekordów którejkolwiek grupy: ALT (KOR 61,3%, NEURO 61,3%), AST (69,2 / 65,3), BUN (77,1 / 50,0), P-LCR (3,6 / 62,0). Zostaje 36 badań. Etykieta nie bierze udziału w wyborze cech.
    - Rekord znika, jeśli brakuje mu ponad 60% z tych 36 badań, tak samo w obu grupach (Liwia w `final_preprocessing.py` liczyła to na badaniach pozostałych w danej grupie).
+   - Wariant bez NEUT, %NEUT, NRBC i %NRBC ([`docs/skroty.md`](../docs/skroty.md), decyzja 3) usuwa dokładnie te same rekordy: to tygodnie z kilkoma badaniami, w których i bez tych kolumn brakuje ponad 60%. Reguła usuwa trochę więcej starszych rekordów NEURO (12,0% sprzed 2016 wobec 8,6% od 2016).
    - ALT jest tuż nad progiem w obu grupach. Zmiana wcześniejszych kroków może ją przywrócić; test pilnuje listy kolumn.
 6. **Powtórzony `custom_id`** ([raport 1026][raport], §3.1). To jeden rekord NEURO, a w rzeczywistości dwa badania tego samego pacjenta odległe o rok (klucz łączy rok kalendarzowy z tygodniem ISO). Zostaje pierwsze wystąpienie, żeby `custom_id` był unikalnym kluczem.
-
-## Otwarte decyzje
-
-Reguła „ponad 60% braków w rekordzie” ([`docs/skroty.md`](../docs/skroty.md), decyzja 3) czeka na potwierdzenie zespołu: zostaje w obecnej postaci czy liczymy ją bez NEUT, %NEUT, NRBC i %NRBC.
 
 ## Zgodność z `aneurysm-data`
 
