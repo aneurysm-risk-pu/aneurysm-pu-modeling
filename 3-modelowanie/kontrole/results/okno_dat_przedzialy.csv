@@ -1,0 +1,12 @@
+model,R@5% okno dat,przedział od,przedział do
+losowy ranking,0.0330870279,0.0062452652,0.0638402909
+kontrola: wiek i płeć (regresja),0.0166666667,0.0,0.0558502259
+kontrola: liczba badań (regresja),0.2722503287,0.1634287747,0.3724845085
+kontrola: okres badań (regresja),0.3680131363,0.256133313,0.4966385247
+kontrola: wzorzec braków (regresja),0.3060507303,0.1911322171,0.4291378004
+kontrola: wszystkie skróty (regresja),0.4115763547,0.2854851474,0.5361246706
+kontrola: wiek i płeć (HGB),0.1078243021,0.0507807846,0.1782120822
+kontrola: liczba badań (HGB),0.2897824645,0.1918331703,0.3903659512
+kontrola: okres badań (HGB),0.4375205255,0.3171438826,0.5732178449
+kontrola: wzorzec braków (HGB),0.3851665789,0.2763942864,0.5065537512
+kontrola: wszystkie skróty (HGB),0.5729638752,0.44651093,0.697739927

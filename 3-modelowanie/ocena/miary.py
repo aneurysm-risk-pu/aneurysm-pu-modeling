@@ -28,6 +28,16 @@ from sklearn.metrics import roc_auc_score
 from .config import MIN_KOR_W_GRUPIE, MIN_UKRYTYCH_W_GRUPIE, Q, Q_GLOWNE
 
 
+def trafieni(s: np.ndarray, h: np.ndarray, q: float) -> float:
+    """Oczekiwana liczba ukrytych w górnych q% puli (s: wyniki, h: czy ukryty). Remis na granicy liczymy
+    jako wartość oczekiwaną przy losowym rozstrzygnięciu. Wersja na tablicach, także do bootstrapu."""
+    k = int(np.ceil(q * len(s)))
+    prog = np.partition(s, len(s) - k)[len(s) - k]   # wynik pacjenta na ostatnim miejscu w górnych q%
+    powyzej, rowne = s > prog, s == prog
+    wolne = k - powyzej.sum()        # miejsca w górnych q% dla pacjentów z wynikiem równym progowi
+    return float((h & powyzej).sum() + (h & rowne).sum() * wolne / rowne.sum())
+
+
 def recall_hidden(wynik: pd.Series, ukryci: set, q: float) -> float:
     """wynik: patient_id -> wynik modelu, dla wszystkich pacjentów puli."""
     s = wynik.to_numpy(dtype=float)
@@ -35,12 +45,7 @@ def recall_hidden(wynik: pd.Series, ukryci: set, q: float) -> float:
     h = wynik.index.isin(list(ukryci))
     if h.sum() == 0:
         return float("nan")          # brak ukrytych w puli: miary nie ma (to nie jest zero)
-    k = int(np.ceil(q * len(s)))
-    prog = np.sort(s)[::-1][k - 1]   # wynik pacjenta na ostatnim miejscu w górnych q%
-    powyzej, rowne = s > prog, s == prog
-    wolne = k - powyzej.sum()        # miejsca w górnych q% dla pacjentów z wynikiem równym progowi
-    trafieni = (h & powyzej).sum() + (h & rowne).sum() * wolne / rowne.sum()
-    return float(trafieni / h.sum())
+    return trafieni(s, h, q) / h.sum()
 
 
 def ocena(wynik: pd.Series, ukryci: set, qs=Q) -> dict:

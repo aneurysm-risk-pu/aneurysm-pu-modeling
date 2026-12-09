@@ -20,6 +20,12 @@ MIN_KOR_W_GRUPIE = 20             # ... i grupy, w których ukrytych nie ma z ki
 # Losowy ranking: z ustalonego ziarna, więc drugie uruchomienie daje to samo.
 ZIARNO_LOSOWEGO_RANKINGU = 1000
 
+# Sprawdzian (decyzje 7 i 8 w #56): model musi pobić najsilniejszą kontrolę we wspólnym oknie dat.
+MIARA_SPRAWDZIANU = "R@5% okno dat"
+LICZBA_BOOTSTRAPOW = 1000         # losowania pacjentów z oknem dat (ze zwracaniem)
+POZIOM_PRZEDZIALU = 0.95          # przedział z percentyli 2,5% i 97,5%
+ZIARNO_BOOTSTRAPU = 3000
+
 
 def katalogi(folder: Path) -> tuple:
     """(wyniki, predykcje) dla części etapu 3 w `folder` (np. 3-modelowanie/kontrole).
