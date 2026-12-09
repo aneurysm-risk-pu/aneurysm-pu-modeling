@@ -23,7 +23,7 @@ Dlatego każdy model jest oceniany obok modeli kontrolnych i także w podzbiorac
 | 6 | **Oceny bez skrótów, zawsze z pokryciem:** we wspólnym oknie dat, w grupach podobnych braków i w grupach liczby rekordów, zawsze z pokryciem. | `ocena.miary.miary()` |
 | 7 | **Wynik z 5 ziaren, nigdy z jednego przebiegu.** W ziarnie łączymy układy robocze (suma odnalezionych ukrytych przez sumę ukrytych); podajemy średnią oraz najmniejszą i największą wartość. | `ocena.miary.polacz()`, `ocena.przebieg.podsumuj()` |
 | 8 | **Ustawienia modelu zapisujemy przed uruchomieniem** i nie poprawiamy ich po obejrzeniu wyników. Zmiana ustawienia to nowy, osobno opisany przebieg. | `ocena/config.py`, ustawienia modelu w jego folderze |
-| 9 | **Sprawdzian: model musi pobić najsilniejszą kontrolę we wspólnym oknie dat**, z przedziałem bootstrap po pacjentach (decyzje 7 i 8 w [#56]). Cała pula i grupy bez skrótów są podawane obok, tak samo jak kontrola tą samą metodą co model. | do dopisania w `ocena/` |
+| 9 | **Sprawdzian: model musi pobić najsilniejszą kontrolę we wspólnym oknie dat**, z przedziałem bootstrap po pacjentach (decyzje 7 i 8 w [#56]). Werdykt: „pobija”, gdy cały 95% przedział różnicy model − kontrola jest powyżej zera; „nie pobija”, gdy cały jest poniżej; inaczej „nierozstrzygnięte”. Cała pula i grupy bez skrótów są podawane obok, tak samo jak kontrola tą samą metodą co model. | `ocena/sprawdzian.py` |
 
 Do decyzji przy modelowaniu ([#61], kontynuacja [#56]): cechy niemierzone przed 2016 (6), czy wzorzec braków to skrót czy częściowo sygnał (9), strojenie (10) i czy test w proporcjach 50/50 robimy jako uzupełnienie (12). Strojenie (Optuna, foldy wewnętrzne z `etap2.foldy_wewnetrzne`) ma osobny schemat z [#32].
 
@@ -43,6 +43,11 @@ modele = [Model("regresja logistyczna (38 cech)", "profil", regresja)]
 m, predykcje, opis = przebieg(modele)
 zapisz(m, predykcje, opis, *config.katalogi(Path("3-modelowanie/pierwszy_model")), "pierwszy_model")
 print(podsumuj(wyniki_ziaren(m)))
+
+# Sprawdzian: najsilniejsza kontrola w oknie dat, przedział bootstrap, werdykt (kontroli nie liczymy od nowa).
+from ocena.sprawdzian import porownanie, sprawdzian, wczytaj_kontrole
+print(sprawdzian(predykcje, "regresja logistyczna (38 cech)"))
+print(porownanie(wyniki_ziaren(m), "regresja logistyczna (38 cech)", wczytaj_kontrole()[0], metoda="regresja"))
 ```
 
 - `cechy="profil"`: model dostaje profil pacjenta z etapu 2 (38 cech po imputacji, mediana). Inna nazwa to zestaw z `przebieg(zestawy=...)` (tak dostają cechy kontrole), a `None` to losowy ranking.

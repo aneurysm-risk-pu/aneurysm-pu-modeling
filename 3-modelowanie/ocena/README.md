@@ -7,7 +7,8 @@ Wszystko, co trzeba ustalić przed pierwszym modelem, żeby jego wynik dało si�
 | `dane.py` | etykiety PU w treningu i pula oceny; tabela pacjentów foldów roboczych (`w_oknie`, `n_rek`, grupa braków) |
 | `miary.py` | RecallHidden@q, AUC, oceny bez skrótów, łączenie foldów w wynik ziarna |
 | `przebieg.py` | `Model(nazwa, cechy, budowa)`, `przebieg()` listy modeli po układach × listach ukrytych, `podsumuj()`, `przewaga()`, `zapisz()` |
-| `config.py` | zasady oceny (q, progi grup) i katalogi wyjścia |
+| `sprawdzian.py` | sprawdzian z decyzji 7 i 8: najsilniejsza kontrola, przedział bootstrap w oknie dat, werdykt; `porownanie()` dla wszystkich ocen |
+| `config.py` | zasady oceny (q, progi grup, bootstrap) i katalogi wyjścia |
 
 ## Kroki
 
@@ -24,9 +25,18 @@ Wszystko, co trzeba ustalić przed pierwszym modelem, żeby jego wynik dało si�
 
 **4. Przebieg** (`przebieg.py`). Uczy każdy model z listy w każdym układzie i ziarnie, ocenia go krokami 1–3 i pilnuje, że pula zawiera wszystkich ukrytych foldu oceny, fold testowy nie jest używany, a wynik nie ma braków. `przewaga(model, kontrola)` liczy różnicę w tym samym ziarnie, na tych samych pulach.
 
+**5. Sprawdzian** (`sprawdzian.py`, decyzje 7 i 8 w [#56]). Model musi pobić **najsilniejszą kontrolę we wspólnym oknie dat**, bo tylko tam słabnie skrót okresu badań.
+- Najsilniejsza kontrola to ta z najwyższą średnią z ziaren w danej ocenie; dziś w oknie dat to „wszystkie skróty” z HGB (57,3%). Kontrole są czytane z zapisanych wyników, a sprawdzian zatrzymuje się, jeśli policzono je na innym wyniku etapu 2.
+- Przedział: 1000 losowań ze zwracaniem pacjentów z oknem dat, w każdym foldzie osobno KOR i chorych (82 chorych i 31 183 KOR w foldach roboczych). Model i kontrola dostają to samo losowanie, więc różnica jest sparowana. Wynik losowania to średnia z 5 ziaren ukrywania, tak jak wynik główny.
+- Werdykt: **pobija**, gdy cały 95% przedział różnicy model − kontrola jest powyżej zera; **nie pobija**, gdy cały jest poniżej; inaczej **nierozstrzygnięte**.
+- `porownanie()` podaje obok całą pulę i grupy bez skrótów: wynik modelu, najsilniejszą kontrolę w tej ocenie, przewagę w tym samym ziarnie i kontrolę tą samą metodą co model.
+
+Przedział jest szeroki (dla najsilniejszej kontroli 44,7–69,8%), bo w oknie jest ok. 25 ukrytych na ziarno. To cena tego, że skrót okresu badań działa wszędzie poza oknem.
+
 Jak dodać model: [`docs/3-modelowanie.md`](../../docs/3-modelowanie.md#jak-dodać-model).
 
 [#29]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/29
 [#33]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/33
 [#45]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/45
 [#50]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/50
+[#56]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/56

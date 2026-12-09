@@ -45,6 +45,17 @@ class Model(NamedTuple):
 LOSOWY = Model("losowy ranking", None)
 
 
+def wejscie(meta: dict = None) -> dict:
+    """Odciski wyników etapu 2, na których liczymy: dane, przydział, listy ukrytych, grupy braków, imputacja.
+    Dwa przebiegi można porównywać tylko przy tych samych odciskach."""
+    if meta is None:
+        _, meta = etap2.wczytaj_przydzial()
+    return {"odcisk_danych_sha256": meta["odcisk_danych_sha256"],
+            "odcisk_przydzialu_sha256": meta["odcisk_przydzialu_sha256"],
+            **{plik: odcisk_pliku(config2.WYNIKI / plik) for plik in
+               ("ukryci_pacjenci.csv", "grupy_brakow_pacjenci.csv", "imputacja_38.json")}}
+
+
 def _pacjenci(rekordy: pd.DataFrame, pozycje) -> pd.Index:
     return pd.Index(np.sort(rekordy[KOL_PACJENT].iloc[pozycje].unique()), name=KOL_PACJENT)
 
@@ -111,10 +122,7 @@ def przebieg(modele: list, zestawy: Optional[Callable] = None, ziarno_modeli: in
                   "MIN_UKRYTYCH_W_GRUPIE": config.MIN_UKRYTYCH_W_GRUPIE,
                   "MIN_KOR_W_GRUPIE": config.MIN_KOR_W_GRUPIE,
                   "ZIARNO_LOSOWEGO_RANKINGU": config.ZIARNO_LOSOWEGO_RANKINGU, "ziarno_modeli": ziarno_modeli},
-        "wejscie": {"odcisk_danych_sha256": meta["odcisk_danych_sha256"],
-                    "odcisk_przydzialu_sha256": meta["odcisk_przydzialu_sha256"],
-                    **{plik: odcisk_pliku(config2.WYNIKI / plik) for plik in
-                       ("ukryci_pacjenci.csv", "grupy_brakow_pacjenci.csv", "imputacja_38.json")}},
+        "wejscie": wejscie(meta),
         "liczebnosci": {"pacjenci_foldow_roboczych": int(len(pac)), "chorzy": int(etykieta.sum()),
                         "KOR": int((etykieta == 0).sum())},
         "wersje": {"python": platform.python_version(), "sklearn": sklearn.__version__,

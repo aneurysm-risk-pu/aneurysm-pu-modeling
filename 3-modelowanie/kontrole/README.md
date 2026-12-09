@@ -5,7 +5,7 @@ Model kontrolny dostaje tylko skrót, a nie wyniki badań ([#31]). Jeśli już o
 Kontrole liczymy **raz dla danego etapu 2** i zapisujemy w `results/`. Nowy model porównujemy z tymi wynikami w tym samym ziarnie (te same pule i ukryci). Od nowa liczymy je tylko po zmianie danych, foldów, udziału ukrytych albo zasad oceny.
 
 ```bash
-python 3-modelowanie/kontrole/uruchom.py           # ok. 30 s
+python 3-modelowanie/kontrole/uruchom.py           # ok. 40 s, z przedziałami bootstrap
 python 3-modelowanie/kontrole/tests/test_kontrole.py
 ```
 
@@ -13,7 +13,7 @@ python 3-modelowanie/kontrole/tests/test_kontrole.py
 |---|---|
 | `cechy.py` | cechy skrótów na pacjenta, z rekordów przed imputacją, bez etykiety |
 | `modele.py` | lista kontroli: losowy ranking i każdy zestaw z regresją i z HGB; `dla_metody()` daje kontrolę dowolną metodą |
-| `uruchom.py` | liczy kontrole wspólną oceną (`../ocena`) i zapisuje `results/` |
+| `uruchom.py` | liczy kontrole wspólną oceną (`../ocena`), przedziały bootstrap w oknie dat i zapisuje `results/` |
 
 ## Zestawy skrótów
 
@@ -54,10 +54,21 @@ Ustawienia są stałe, bez strojenia: regresja z karą L2 (C = 1) i standaryzacj
 
 Pokrycie ocen bez skrótów: okno dat 6,5% ukrytych (ok. 25 na ziarno), grupy braków 74,5%, grupy liczby rekordów 76,4%.
 
+**Poprzeczka w oknie dat** (decyzje 7 i 8 w [#56]), z 95% przedziałem bootstrap po pacjentach (`results/okno_dat_przedzialy.csv`):
+
+| Kontrola | R@5% okno dat | przedział |
+|---|---:|---:|
+| losowy ranking | 3,3% | 0,6–6,4% |
+| okres badań, HGB | 43,8% | 31,7–57,3% |
+| wszystkie skróty, regresja | 41,2% | 28,5–53,6% |
+| **wszystkie skróty, HGB (poprzeczka)** | **57,3%** | **44,7–69,8%** |
+
+Model musi pobić najsilniejszą kontrolę tak, żeby cały przedział różnicy był powyżej zera. Przedziały mają ok. ±12 pkt proc., bo w oknie jest ok. 25 ukrytych na ziarno.
+
 ## Wnioski
 
 - **Sam okres badań wystarcza, żeby znaleźć 96% ukrytych chorych.** Regresja pokazywała 59%, bo nie umie wyrazić przedziału dat. To nowy wynik: w Sprincie 6 okres badań liczyliśmy tylko regresją.
-- **Oceny w grupach braków i liczby rekordów nie usuwają skrótu okresu** (91% i 95%). Skrót osłabia tylko ocena we wspólnym oknie dat (44%), ale obejmuje ona ok. 25 ukrytych na ziarno, więc ma duży rozrzut. To przemawia za propozycją do decyzji 7 w [#56]: okno dat z przedziałem bootstrap po pacjentach.
+- **Oceny w grupach braków i liczby rekordów nie usuwają skrótu okresu** (91% i 95%). Skrót osłabia tylko ocena we wspólnym oknie dat (44%), ale obejmuje ona ok. 25 ukrytych na ziarno, więc ma duży rozrzut. Dlatego sprawdzian liczymy w oknie dat z przedziałem bootstrap po pacjentach (decyzja 7 w [#56]).
 - **Wynik modelu na całej puli sam w sobie nic nie mówi:** wszystkie skróty z HGB dają 97%, bez patrzenia na wyniki badań.
 - **Wiek i płeć z HGB dają 14%**, czyli więcej niż losowo. Regresja tego nie widzi (2%), bo zależność od wieku nie jest liniowa.
 - Liczby z regresją i wzorzec braków z HGB są bardzo bliskie wyników z 40% ukrytych ([`31_modele_kontrolne.md`][kontrole31] w `aneurysm-data`).
