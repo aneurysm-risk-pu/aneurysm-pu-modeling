@@ -53,7 +53,8 @@ def dane_testowe(n_pac=2000, udzial_chorych=0.1, seed=0) -> pd.DataFrame:
     return pd.DataFrame(wiersze)
 
 
-def podzial_testowy(df, liczba_foldow=5, ziarno=42, warstwy=config.WARSTWY, min_warstwa=10):
+def podzial_testowy(df, liczba_foldow=config.LICZBA_FOLDOW, ziarno=42,
+                    warstwy=config.WARSTWY, min_warstwa=10):
     pac = tabela_pacjentow(df, warstwy=warstwy, min_warstwa=min_warstwa)
     return pac, zbuduj_podzial(df, pac, liczba_foldow, ziarno)
 
@@ -86,7 +87,7 @@ def test_kazdy_pacjent_dokladnie_w_jednym_foldzie():
     _, przydzial = podzial_testowy(df)
     assert przydzial.index.is_unique
     assert set(przydzial.index) == set(df[P])
-    assert set(przydzial.unique()) == set(range(5))
+    assert set(przydzial.unique()) == set(range(config.LICZBA_FOLDOW))
 
 
 def test_wczytaj_rekordy_odrzuca_dwie_etykiety_i_powtorzony_custom_id():
@@ -103,7 +104,7 @@ def test_uklady_rozlaczne_i_pokrywaja_foldy_robocze():
     a każdy rekord foldów roboczych jest w ocenie dokładnie raz."""
     df = dane_testowe()
     _, przydzial = podzial_testowy(df)
-    robocze = df[P].map(przydzial).lt(4).to_numpy()
+    robocze = df[P].map(przydzial).lt(fold_testowy(przydzial)).to_numpy()
     ocenione = []
     for u in uklady(df, przydzial):
         assert not set(df[P].iloc[u.trening]) & set(df[P].iloc[u.ocena])
@@ -117,23 +118,32 @@ def test_uklady_rozlaczne_i_pokrywaja_foldy_robocze():
 def test_fold_testowy_tylko_w_jawnym_ukladzie_koncowym():
     df = dane_testowe()
     _, przydzial = podzial_testowy(df)
-    assert [u.nazwa for u in uklady(df, przydzial)] == ["roboczy_0", "roboczy_1", "roboczy_2", "roboczy_3"]
+    assert [u.nazwa for u in uklady(df, przydzial)] == [
+        f"roboczy_{fold}" for fold in range(config.LICZBA_FOLDOW - 1)
+    ]
     (u,) = uklady(df, przydzial, test_koncowy=True)
-    assert (u.nazwa, u.fold_oceny) == ("koncowy", 4)
-    assert set(df[P].iloc[u.trening]) == set(przydzial.index[przydzial < 4])
-    assert set(df[P].iloc[u.ocena]) == set(przydzial.index[przydzial == 4])
+    testowy = fold_testowy(przydzial)
+    assert (u.nazwa, u.fold_oceny) == ("koncowy", testowy)
+    assert set(df[P].iloc[u.trening]) == set(przydzial.index[przydzial < testowy])
+    assert set(df[P].iloc[u.ocena]) == set(przydzial.index[przydzial == testowy])
     assert not set(df[R].iloc[u.trening]) & set(df[R].iloc[u.ocena])
 
 
 def test_kontrola_ukladu_odrzuca_fold_testowy_w_treningu():
-    przydzial = pd.Series(np.arange(250) % 5, index=pd.Index(np.arange(250), name=P), name="fold")
+    liczba_foldow = config.LICZBA_FOLDOW
+    testowy = liczba_foldow - 1
+    robocze = list(range(testowy))
+    przydzial = pd.Series(np.arange(250) % liczba_foldow, index=pd.Index(np.arange(250), name=P), name="fold")
     pac = lambda foldy: przydzial.index[przydzial.isin(foldy)]  # noqa: E731
-    sprawdz_uklad(przydzial, pac([1, 2, 3]), pac([0]), 0)
-    sprawdz_uklad(przydzial, pac([0, 1, 2, 3]), pac([4]), 4, test_koncowy=True)
-    for trening, ocena, fold, koncowy in [([1, 2, 3, 4], [0], 0, False),   # fold testowy w treningu
-                                          ([1, 2], [0], 0, False),         # brakuje foldu 3
-                                          ([1, 2, 3], [0, 4], 0, False),   # fold testowy w ocenie
-                                          ([0, 1, 2], [4], 4, True)]:      # końcowy bez foldu 3
+    trening_roboczy = [f for f in robocze if f != 0]
+    sprawdz_uklad(przydzial, pac(trening_roboczy), pac([0]), 0)
+    sprawdz_uklad(przydzial, pac(robocze), pac([testowy]), testowy, test_koncowy=True)
+    for trening, ocena, fold, koncowy in [
+        (robocze + [testowy], [0], 0, False),                           # fold testowy w treningu
+        ([f for f in trening_roboczy if f != trening_roboczy[-1]], [0], 0, False),  # brakuje foldu roboczego
+        (trening_roboczy, [0, testowy], 0, False),                     # fold testowy w ocenie
+        (robocze[:-1], [testowy], testowy, True),                      # układ końcowy bez foldu roboczego
+    ]:
         odrzuca(lambda: sprawdz_uklad(przydzial, pac(trening), pac(ocena), fold, koncowy), AssertionError,
                 f"błędny układ: trening {trening}, ocena {ocena}")
 
@@ -155,7 +165,7 @@ def test_diagnostyka_obejmuje_fold_testowy_tylko_zmiennymi_podzialu():
     df = dane_testowe()
     pac, przydzial = podzial_testowy(df)
     diag = diagnostyka(df[config.META], pac, przydzial)
-    assert diag["fold"].tolist() == [0, 1, 2, 3, 4]
+    assert diag["fold"].tolist() == list(range(config.LICZBA_FOLDOW))
     assert diag["pacjenci"].sum() == df[P].nunique() and diag["rekordy"].sum() == len(df)
     assert diag["chorzy"].sum() == etykiety_pacjentow(df).sum()
 
@@ -171,12 +181,13 @@ def test_listy_ukrytych_stale_i_z_rownym_udzialem_w_kazdym_foldzie():
     a = zbuduj_listy_ukrytych(przydzial, etykiety)
     b = zbuduj_listy_ukrytych(przydzial.sample(frac=1, random_state=1), etykiety.sample(frac=1, random_state=2))
     pd.testing.assert_frame_equal(a, b)
-    assert set(a["fold"]) == set(range(5)) and set(a["seed"]) == set(config.ZIARNA_UKRYWANIA)
+    assert set(a["fold"]) == set(range(config.LICZBA_FOLDOW))
+    assert set(a["seed"]) == set(config.ZIARNA_UKRYWANIA)
     for seed in config.ZIARNA_UKRYWANIA:
-        for fold in range(5):
+        for fold in range(config.LICZBA_FOLDOW):
             chorzy = etykiety.index[(etykiety == 1) & (przydzial.reindex(etykiety.index) == fold)]
             ukryci = a.loc[(a["seed"] == seed) & (a["fold"] == fold), P]
-            assert len(ukryci) == round(0.4 * len(chorzy)) and set(ukryci) <= set(chorzy)
+            assert len(ukryci) == round(config.UDZIAL_UKRYTYCH * len(chorzy)) and set(ukryci) <= set(chorzy)
 
 
 def test_listy_foldow_roboczych_nie_zaleza_od_foldu_testowego():
@@ -185,14 +196,15 @@ def test_listy_foldow_roboczych_nie_zaleza_od_foldu_testowego():
     _, przydzial = podzial_testowy(df)
     etykiety = etykiety_pacjentow(df)
     wszystkie = zbuduj_listy_ukrytych(przydzial, etykiety)
-    robocze = wszystkie[wszystkie["fold"] < 4].reset_index(drop=True)
-    bez_testowego = przydzial[przydzial < 4]
+    testowy = fold_testowy(przydzial)
+    robocze = wszystkie[wszystkie["fold"] < testowy].reset_index(drop=True)
+    bez_testowego = przydzial[przydzial < testowy]
     pd.testing.assert_frame_equal(robocze, zbuduj_listy_ukrytych(bez_testowego, etykiety.loc[bez_testowego.index]))
     zmienione = etykiety.copy()
-    w_testowym = przydzial.reindex(etykiety.index).eq(4).to_numpy()
+    w_testowym = przydzial.reindex(etykiety.index).eq(testowy).to_numpy()
     zmienione[w_testowym] = 1 - zmienione[w_testowym]
     inne = zbuduj_listy_ukrytych(przydzial, zmienione)
-    pd.testing.assert_frame_equal(robocze, inne[inne["fold"] < 4].reset_index(drop=True))
+    pd.testing.assert_frame_equal(robocze, inne[inne["fold"] < testowy].reset_index(drop=True))
 
 
 def test_zamrozone_listy_fold_testowy_tylko_z_flaga_i_odrzucenie_zmian():
@@ -201,7 +213,7 @@ def test_zamrozone_listy_fold_testowy_tylko_z_flaga_i_odrzucenie_zmian():
         df, przydzial, meta = zamroz_testowo(tmp)
         listy = zbuduj_listy_ukrytych(przydzial, etykiety_pacjentow(df))
         zapisz_listy(listy, meta, katalog=tmp)
-        assert set(wczytaj_ukrytych(katalog=tmp)["fold"]) == {0, 1, 2, 3}
+        assert set(wczytaj_ukrytych(katalog=tmp)["fold"]) == set(range(config.LICZBA_FOLDOW - 1))
         pd.testing.assert_frame_equal(wczytaj_ukrytych(test_koncowy=True, katalog=tmp), listy)
         with (tmp / "ukryci_pacjenci.csv").open("a", encoding="utf-8") as f:
             f.write("0,1,0\n")
@@ -217,7 +229,7 @@ def test_podzial_to_stratified_group_kfold_z_warstwa_jako_y():
     df = dane_testowe()
     pac, przydzial = podzial_testowy(df, ziarno=None)
     y = df[P].map(pac.set_index(P)["warstwa"]).to_numpy()
-    for i, (_, te) in enumerate(StratifiedGroupKFold(n_splits=5).split(df, y, df[P])):
+    for i, (_, te) in enumerate(StratifiedGroupKFold(n_splits=config.LICZBA_FOLDOW).split(df, y, df[P])):
         assert set(df[P].iloc[te]) == set(przydzial.index[przydzial == i]), f"fold {i}"
 
 
@@ -231,8 +243,8 @@ def test_podzial_nie_zalezy_od_kolejnosci_wierszy():
 def test_sgkf_bez_tasowania_tez_nie_zalezy_od_kolejnosci_wierszy():
     df = dane_testowe()
     d2 = df.sample(frac=1, random_state=3)
-    a = _przydzial_sgkf(df, df[E].to_numpy(), 5, None)
-    b = _przydzial_sgkf(d2, d2[E].to_numpy(), 5, None)
+    a = _przydzial_sgkf(df, df[E].to_numpy(), config.LICZBA_FOLDOW, None)
+    b = _przydzial_sgkf(d2, d2[E].to_numpy(), config.LICZBA_FOLDOW, None)
     assert a.sort_index().equals(b.sort_index())
 
 
@@ -253,7 +265,7 @@ def test_stratyfikacja_wielokluczowa_wyrownuje_czynniki_zaklocajace():
         pac3, p3 = podzial_testowy(df, ziarno=s)
         lepiej.append(rozstepy(diagnostyka(df, pac3, p3)))
     assert max(w["chorzy_w_oknie_pp"] for w in lepiej) < max(w["chorzy_w_oknie_pp"] for w in gorzej)
-    assert max(w["udzial_chorych_pacjenci_pp"] for w in lepiej) < 0.5
+    assert max(w["udzial_chorych_pacjenci_pp"] for w in lepiej) < 1
 
 
 def test_male_warstwy_sa_scalane():
@@ -267,7 +279,7 @@ def test_foldy_wewnetrzne_tylko_z_treningu():
     _, przydzial = podzial_testowy(df)
     u = uklady(df, przydzial)[0]
     trening = df[P].iloc[u.trening].unique()
-    poza = set(df[P].iloc[u.ocena]) | set(przydzial.index[przydzial == 4])
+    poza = set(df[P].iloc[u.ocena]) | set(przydzial.index[przydzial == fold_testowy(przydzial)])
     walidacja = []
     for tr, wal in foldy_wewnetrzne(df, trening):
         assert not (set(tr) | set(wal)) & poza

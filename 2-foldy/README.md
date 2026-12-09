@@ -2,6 +2,8 @@
 
 Z wyniku etapu 1 robi zamrożony przydział pacjentów do foldów, stałe listy ukrytych chorych, grupy pacjentów o podobnych brakach i foldy po imputacji MICE. Kod przeniesiony z `aneurysm-data` w zadaniu [#54], z gałęzi `sprint6-dm-lk` ([f45008c][zrodlo]): podział i listy ukrytych z zadań [#36]–[#40] (Adrian, gałąź `26_11_Meredyk4`), imputacja, standaryzacja i grupy braków z [#47]–[#51] (opis wyników: [`47_51_wyniki.md`][wyniki4751]).
 
+Opis funkcji i zasad korzystania z wyników etapu: [`docs/2-foldy.md`](../docs/2-foldy.md).
+
 ## Uruchomienie
 
 Z katalogu głównego, Python 3.9 i biblioteki z `requirements.txt`:
@@ -15,8 +17,8 @@ python 2-foldy/tests/test_grupy_brakow.py
 ```
 
 - `--zamroz` zapisuje przydział i listy ukrytych od nowa. Potrzebny przy pierwszym uruchomieniu i po każdej zmianie `rekordy.csv`.
-- Bez `--zamroz` polecenie przelicza przydział i listy, porównuje je z zamrożonymi i przerywa przy różnicy, np. po zmianie danych, ustawień albo wersji bibliotek. Potem liczy grupy braków i imputację czterech układów roboczych (7 min na Apple M5, 10 rdzeni). `--bez-imputacji` kończy w kilka sekund.
-- `--test-koncowy` zamiast układów roboczych liczy układ końcowy: trening na foldach 0–3, ocena na foldzie 4. Tylko do końcowego testu; na obecnych danych nie był liczony.
+- Bez `--zamroz` polecenie przelicza przydział i listy, porównuje je z zamrożonymi i przerywa przy różnicy, np. po zmianie danych, ustawień albo wersji bibliotek. Potem liczy grupy braków i imputację układów roboczych.
+- `--test-koncowy` zamiast układów roboczych liczy układ końcowy: trening na foldach roboczych, ocenę na ostatnim foldzie. Tylko do końcowego testu.
 - Drugie uruchomienie daje identyczne pliki, także foldy po imputacji.
 
 ## Wejście i wyjście
@@ -26,9 +28,9 @@ python 2-foldy/tests/test_grupy_brakow.py
   - `pacjent_fold.csv` (`patient_id`, `fold`, `label`, `warstwa`) i `podzial_meta.json`. Meta zawiera odciski `rekordy.csv` i przydziału, odwołanie do `1-preprocessing/results/podsumowanie.json` z jego odciskiem, ustawienia, wspólne okno dat, liczebności warstw, rozstępy między foldami i wersje bibliotek.
   - `podzial_diagnostyka.csv`: porównanie foldów ([#40]).
   - `ukryci_pacjenci.csv` (`seed`, `patient_id`, `fold`) i `ukryci_pacjenci_meta.json` (reguła, ziarna, odciski).
-  - `grupy_brakow_pacjenci.csv` (`patient_id`, `grupa`) i `grupy_brakow.csv` (grupy w foldach 0–3).
+  - `grupy_brakow_pacjenci.csv` (`patient_id`, `grupa`) i `grupy_brakow.csv` (grupy w foldach roboczych).
   - `imputacja_38.json`: opis imputacji układów roboczych, czyli dane, przydział, parametry, wersje i odcisk każdego układu.
-- **`data/processed/foldy_imputowane/38/`** (poza gitem): `roboczy_{0..3}_{trening,ocena}.parquet` z kolumnami `patient_id`, `custom_id`, `examination_date`, `label` i 38 cechami po imputacji oraz `opis_robocze.json` (ta sama treść co `imputacja_38.json`). Inny zestaw cech trafia do własnego podfolderu.
+- **`data/processed/foldy_imputowane/38/`** (poza gitem): `roboczy_{0..4}_{trening,ocena}.parquet` z kolumnami `patient_id`, `custom_id`, `examination_date`, `label` i 38 cechami po imputacji oraz `opis_robocze.json` (ta sama treść co `imputacja_38.json`). Inny zestaw cech trafia do własnego podfolderu.
 
 Pliki opisów nie mają znaczników czasu ani czasów obliczeń, żeby drugie uruchomienie dawało identyczne pliki. Czasy są tylko w wydruku.
 
@@ -46,30 +48,32 @@ Pliki opisów nie mają znaczników czasu ani czasów obliczeń, żeby drugie ur
 
 KOR ma najwyżej 3 rekordy, a NEURO 7 (limit historii z etapu 1), więc warstwy z 5+ rekordami są tylko u chorych. Chorych z co najmniej połową rekordów w oknie jest 104.
 
-**2. Podział.** StratifiedGroupKFold na rekordach: y to warstwa pacjenta, groups to pacjent, a kolejność pacjentów jest losowa (ziarno 42). Pięć foldów. Fold 4 jest odłożony do końcowego testu, a poniżej ma tylko zmienne podziału (decyzja 3):
+**2. Podział.** StratifiedGroupKFold na rekordach: y to warstwa pacjenta, groups to pacjent, a kolejność pacjentów jest losowa (ziarno 42). Sześć foldów. Fold 5 jest odłożony do końcowego testu, a poniżej ma tylko zmienne podziału (decyzja 3):
 
 | Fold | pacjenci | rekordy | chorzy | chorzy w oknie | chorzy z 1 rekordem | chorzy z 5+ | KOR z 1 rekordem | rekordy NEURO w oknie |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | 8 122 | 12 909 | 327 | 6,4% | 37,9% | 16,5% | 61,4% | 7,7% |
-| 1 | 8 122 | 12 907 | 326 | 6,1% | 38,0% | 16,3% | 61,4% | 5,4% |
-| 2 | 8 122 | 12 906 | 325 | 6,2% | 38,2% | 16,3% | 61,4% | 8,0% |
-| 3 | 8 122 | 12 908 | 327 | 6,4% | 37,9% | 16,5% | 61,4% | 6,8% |
-| 4 (test) | 8 122 | 12 908 | 327 | 6,7% | 37,9% | 16,5% | 61,4% | 8,3% |
+| 0 | 6 768 | 10 757 | 272 | 6,3% | 37,9% | 16,5% | 61,4% | 7,0% |
+| 1 | 6 768 | 10 757 | 273 | 6,6% | 37,7% | 16,5% | 61,4% | 7,1% |
+| 2 | 6 768 | 10 756 | 273 | 6,6% | 38,1% | 16,5% | 61,4% | 8,2% |
+| 3 | 6 769 | 10 756 | 272 | 6,3% | 38,2% | 16,2% | 61,4% | 6,9% |
+| 4 | 6 769 | 10 756 | 271 | 5,9% | 38,0% | 16,2% | 61,4% | 6,5% |
+| 5 (test) | 6 768 | 10 756 | 271 | 6,6% | 38,0% | 16,6% | 61,4% | 7,6% |
 
-Rozstęp między foldami wynosi 0,03 pp dla udziału chorych, 0,6 pp dla chorych w oknie, 0,25 pp dla chorych z 5+ rekordami i 0,02% dla liczby rekordów. Pełna tabela jest w `results/podzial_diagnostyka.csv`.
+Rozstęp między foldami wynosi 0,03 pp dla udziału chorych, 0,74 pp dla chorych w oknie, 0,43 pp dla chorych z 5+ rekordami i 0,009% dla liczby rekordów. Pełna tabela jest w `results/podzial_diagnostyka.csv`.
 
-**3. Listy ukrytych chorych.** Dla każdego ziarna 0–4 w każdym foldzie ukrywamy round(40% × liczba chorych w foldzie), czyli 130–131 osób na fold roboczy i ziarno. We wspólnym oknie dat jest od 6 do 12 z nich (średnio 8,3). Losowanie foldu zależy tylko od pary (ziarno, fold): `numpy.random.default_rng(SeedSequence([ziarno, fold]))`, bez zwracania.
+**3. Listy ukrytych chorych.** Dla każdego ziarna 0–4 w każdym foldzie ukrywamy round(50% × liczba chorych w foldzie), czyli 136 osób na fold roboczy i ziarno. We wspólnym oknie dat jest od 7 do 12 z nich. Losowanie foldu zależy tylko od pary (ziarno, fold): `numpy.random.default_rng(SeedSequence([ziarno, fold]))`, bez zwracania.
 
-**4. Grupy braków.** W foldach 0–3 jest 56 grup. 5 z nich jest mieszanych (co najmniej 20 KOR i 20 NEURO) i obejmuje 1 009 z 1 305 chorych (77,3%) oraz 23 729 z 31 183 KOR (76,1%). 175 chorych jest w grupach bez żadnego KOR.
+**4. Grupy braków.** W foldach roboczych jest 56 grup. 6 z nich jest mieszanych (co najmniej 20 KOR i 20 NEURO) i obejmuje 1 074 z 1 361 chorych (78,9%) oraz 26 823 z 32 481 KOR (82,6%). 185 chorych jest w grupach bez żadnego KOR.
 
-**5. Imputacja.** Cztery układy robocze: każdy fold 0–3 po kolei jest oceną, a pozostałe trzy treningiem. W treningu jest około 11 tys. kompletnych wierszy, na których uczy się skaler.
+**5. Imputacja.** Pięć układów roboczych: każdy fold 0–4 po kolei jest oceną, a pozostałe cztery treningiem. Skaler uczy się na kompletnych wierszach treningu.
 
 | Układ | rekordy treningu / oceny | uzupełnione komórki w ocenie: KOR / NEURO | odcisk |
 |---|---:|---:|---|
-| roboczy_0 (ocena: fold 0) | 38 721 / 12 909 | 10,7% / 16,0% | `e75bef9e7185b267` |
-| roboczy_1 (ocena: fold 1) | 38 723 / 12 907 | 10,6% / 16,9% | `bb689f0e2b5e4750` |
-| roboczy_2 (ocena: fold 2) | 38 724 / 12 906 | 10,8% / 16,6% | `d4a50eac2f9d2dc1` |
-| roboczy_3 (ocena: fold 3) | 38 722 / 12 908 | 10,6% / 16,3% | `fca6697293d6812d` |
+| roboczy_0 (ocena: fold 0) | 43 025 / 10 757 | 10,6% / 16,4% | `927001365916f9a5` |
+| roboczy_1 (ocena: fold 1) | 43 025 / 10 757 | 10,6% / 17,3% | `4ca6c80b6866037a` |
+| roboczy_2 (ocena: fold 2) | 43 026 / 10 756 | 10,5% / 15,6% | `b108aa372df66562` |
+| roboczy_3 (ocena: fold 3) | 43 026 / 10 756 | 10,7% / 16,6% | `a56b2f08502b70da` |
+| roboczy_4 (ocena: fold 4) | 43 026 / 10 756 | 10,7% / 16,1% | `ce2fbb7916d83af6` |
 
 Na starym wejściu MICE uzupełniało w ocenie 12% komórek KOR i 24–27% komórek NEURO. Po imputacji nie ma braków ani wartości ujemnych, a każdy pacjent foldów 0–3 jest w ocenie dokładnie raz.
 
@@ -87,28 +91,28 @@ import etap2
 |---|---|
 | `wczytaj_rekordy()` | `rekordy.csv` przed imputacją (`round_trip`, daty), po sprawdzeniu jednej etykiety i unikalnego `custom_id` |
 | `wczytaj_przydzial()` | `patient_id → fold` i meta, po sprawdzeniu odcisków danych i przydziału, kompletności i etykiet |
-| `uklady(rekordy, test_koncowy=False)` | cztery układy robocze `Uklad(nazwa, fold_oceny, trening, ocena)` z pozycjami rekordów; układ końcowy tylko z flagą. Każdy układ sprawdza rozłączność pacjentów i `custom_id` oraz pochodzenie foldów |
+| `uklady(rekordy, test_koncowy=False)` | układy robocze `Uklad(nazwa, fold_oceny, trening, ocena)` z pozycjami rekordów; układ końcowy tylko z flagą. Każdy układ sprawdza rozłączność pacjentów i `custom_id` oraz pochodzenie foldów |
 | `foldy_wewnetrzne(rekordy, pacjenci_treningu, liczba=3, ziarno=42)` | pary (pacjenci treningu, pacjenci walidacji) do strojenia, tą samą metodą i z tymi samymi warstwami |
-| `wczytaj_ukrytych(test_koncowy=False)` | `seed`, `patient_id`, `fold`; fold 4 tylko z flagą |
+| `wczytaj_ukrytych(test_koncowy=False)` | `seed`, `patient_id`, `fold`; ostatni fold tylko z flagą |
 | `wczytaj_uklad(nazwa, zestaw="38")` | (trening, ocena) po imputacji, po sprawdzeniu przydziału i odcisku plików; `"koncowy"` tylko z `test_koncowy=True` |
 | `uzupelnione(rekordy, czesc)` | maska: które wartości w części po imputacji wpisało MICE |
 | `imputuj_zestaw(cechy, zestaw)` | imputacja innego zestawu cech (np. z [#49]) w zamrożonych układach |
 | `standaryzuj_fold(X_trening, X_ocena)`, `z_standaryzacja(model)` | standaryzacja dopasowana tylko na treningu ([#51]) |
-| `wczytaj_grupy_brakow(test_koncowy=False)` | `patient_id → wzorzec 8 bloków`; fold 4 tylko z flagą |
+| `wczytaj_grupy_brakow(test_koncowy=False)` | `patient_id → wzorzec 8 bloków`; ostatni fold tylko z flagą |
 
 ## Decyzje
 
 1. **Przenosimy kod, nie pliki** (02.12.2026, [#54]). Przydział, listy ukrytych i imputację liczymy od nowa z `rekordy.csv` po decyzjach etapu 1 ([#53]).
 2. **Przepis podziału bez zmian** (02.12.2026, [#54]): ziarno 42, warstwy etykieta × okno × liczba rekordów, min. 20 osób w warstwie. Nie dopasowujemy podziału do danych.
-   - Foldy są wyrównane tak samo dobrze jak na starym wejściu, gdzie rozstępy foldów 0–3 wynosiły 0,02 pp dla udziału chorych, 0,52 pp dla chorych w oknie i 0,22 pp dla chorych z 5+ rekordami.
-   - We wspólnym oknie dat zostało 104 chorych, a nie 159 jak na starym wejściu, czyli około 8 ukrytych w oknie na fold i ziarno. Dlatego ocena we wspólnym oknie ([#45]) w etapie 3 jest tylko analizą wrażliwości, a nie wynikiem głównym.
-3. **Fold 4 jest w tabeli porównania foldów ([#40]), ale tylko w zmiennych podziału** (02.12.2026, [#54]): liczebności, liczba rekordów i udział okna, bez wartości badań, braków i uzupełnień.
+   - Foldy są wyrównane: w obecnym podziale rozstęp wynosi 0,03 pp dla udziału chorych, 0,74 pp dla chorych w oknie i 0,43 pp dla chorych z 5+ rekordami.
+   - We wspólnym oknie dat zostało 104 chorych, a nie 159 jak na starym wejściu. Ocena we wspólnym oknie ([#45]) pozostaje warunkową analizą o ograniczonej liczebności.
+3. **Ostatni fold jest w tabeli porównania foldów ([#40]), ale tylko w zmiennych podziału** (02.12.2026, [#54]): liczebności, liczba rekordów i udział okna, bez wartości badań, braków i uzupełnień.
    - To zmienne warstw, więc tabela sprawdza wykonanie podziału, a nie dane testowe. Fold, etykieta i warstwa każdego pacjenta i tak są w `pacjent_fold.csv`.
-   - To odstępstwo od [`PLAN_MODELOWANIA.md`][plan] (w. 213). Liczb ukrytych w foldzie 4 nie pokazujemy.
-4. **Listy ukrytych zamrażamy od razu dla wszystkich foldów**, a fold 4 wydaje dopiero `test_koncowy=True` (02.12.2026, [#54]).
-   - Losowanie foldu zależy tylko od pary (ziarno, fold), więc listy foldów 0–3 są takie same jak przy zamrożeniu samych foldów roboczych. Sprawdza to test.
-   - Nie trzeba kodu do dopisywania foldu 4 ani migracji starej listy.
-   - Lista foldu 4 powstaje w tym samym środowisku co reszta, bo `default_rng` nie gwarantuje tego samego losowania w innych wersjach numpy.
+   - To odstępstwo od [`PLAN_MODELOWANIA.md`][plan] (w. 213). Liczb ukrytych w ostatnim foldzie nie pokazujemy.
+4. **Listy ukrytych zamrażamy od razu dla wszystkich foldów**, a ostatni fold wydaje dopiero `test_koncowy=True` (02.12.2026, [#54]).
+   - Losowanie foldu zależy tylko od pary (ziarno, fold), więc listy foldów roboczych są takie same jak przy zamrożeniu samych foldów roboczych. Sprawdza to test.
+   - Nie trzeba kodu do dopisywania ostatniego foldu ani migracji starej listy.
+   - Lista ostatniego foldu powstaje w tym samym środowisku co reszta, bo `default_rng` nie gwarantuje tego samego losowania w innych wersjach numpy.
 5. **Imputacja: drzewa dopasowują się równolegle, a predykcja idzie w jednym wątku** (02.12.2026, [#54]). Przy `n_jobs=-1` także w predykcji drzewa sumowały się w zmiennej kolejności i dwa przebiegi różniły się o ok. 1e-13 ([#47]). Pomiar na układzie roboczym 0 starego wejścia:
 
    | Wariant | czas | dwa przebiegi | odcisk jak w źródle |
@@ -121,7 +125,21 @@ import etap2
 6. **Imputacja przyjmuje dowolną listę cech** i każdy zestaw ma własny podfolder (ustalenie z [#54]). Definicje zestawów do porównania z [#49] to ustawienia etapu 3. Osobna funkcja `uzupelnione()` mówi, które wartości wpisało MICE, żeby dało się sprawdzić skrót „tu MICE wpisało prawie średnią”.
    - Parametry MICE zostają z etapu imputacji: ExtraTrees, 7 iteracji, 78 drzew, głębokość 10, ziarno 42.
    - MinMaxScaler uczy się na kompletnych wierszach treningu i jest po imputacji odwracany, więc foldy wychodzą w jednostkach badań ([#51]).
-7. **Udział ukrytych (40%), ziarna 0–4 i liczba foldów to ustawienia** w `etap2/config.py`. [#29] może je jeszcze zmienić, a liczbę foldów sprawdzimy w osobnym zadaniu. Fold testowy to zawsze ostatni fold, a testy nie zakładają pięciu foldów. Zmiana wymaga `uruchom.py --zamroz`.
+7. **Propozycja po porównaniu w #59: 50% ukrytych, ziarna 0–4 i sześć foldów**; ustawienia są w `etap2/config.py`. Porównano 4/5/6 foldów × 30/40/50%; wszystkie liczby dotyczą wyłącznie foldów roboczych i są zbiorcze:
+
+   | Foldy × ukryci | Ukryci / fold i ziarno | Ukryci w oknie / fold i ziarno | Ukryci / ziarno (robocze) | Ukryci w oknie / ziarno | Widoczni chorzy w treningu | Zmiana Recall@5%: cała pula / okno (pp) |
+   |---|---:|---:|---:|---:|---:|---:|
+   | 4 × 30% | 122–123 | 4–11 | 367 | 20–25 | 572 | 0,27 / 4,00–5,00 |
+   | 4 × 40% | 163–164 | 7–15 | 490 | 28–39 | 490 | 0,20 / 2,56–3,57 |
+   | 4 × 50% | 204 | 9–19 | 612 | 34–48 | 408–409 | 0,16 / 2,08–2,94 |
+   | 5 × 30% | 98 | 3–11 | 392 | 21–30 | 684–686 | 0,26 / 3,33–4,76 |
+   | 5 × 40% | 130–131 | 6–12 | 522 | 29–38 | 587–588 | 0,19 / 2,63–3,45 |
+   | 5 × 50% | 162–164 | 6–14 | 653 | 37–47 | 489 | 0,15 / 2,13–2,70 |
+   | 6 × 30% | 81–82 | 2–9 | 409 | 22–29 | 761–762 | 0,24 / 3,45–4,55 |
+   | 6 × 40% | 108–109 | 3–11 | 544 | 26–41 | 653–654 | 0,18 / 2,44–3,85 |
+   | 6 × 50% | 136 | 7–12 | 680 | 46–50 | 544–546 | 0,15 / 2,00–2,17 |
+
+   Widoczni chorzy w treningu to wszyscy chorzy w foldach treningowych minus ukryci w tych foldach; zakres obejmuje układy i ziarna. Zasady #29 łączą wyniki układów roboczych w każdym ziarnie, więc „zmiana Recall@5%” to krok metryki `100 / liczba ukrytych`; dla okna używa liczby ukrytych w oknie. Wybrano 6 × 50%: względem obecnego 5 × 40% daje 158 więcej ukrytych na ziarno i 10–18 więcej ukrytych w oknie, a liczba widocznych chorych w treningu spada z 587–588 do 544–546. Dla sześciu foldów pięć układów roboczych jest łączonych w każdym ziarnie. Fold testowy jest zawsze ostatni (tu 5), a testy wyznaczają jego numer z przydziału.
 8. **Grupy braków** ([#50]): reguła bez etykiety. 36 badań tworzy 8 bloków zlecanych razem, a blok jest wykonany, jeśli choć jedna jego cecha była zmierzona w którymkolwiek rekordzie pacjenta. Ta część reguły zależy od [#30] (jak łączymy rekordy pacjenta). Do czasu decyzji zostaje jak w źródle.
 9. **Standaryzacja dla modeli** ([#51]) dopasowuje się tylko na treningu. Modele drzewiaste jej nie potrzebują.
 10. **Diagnostyka nie jest częścią tego etapu** (03.12.2026, [#54]): ocena imputacji ([#48]), różnice w brakach ([#49]), a później [#41] i [#45]. Nie tworzy wyniku etapu, tylko służy do czytania modeli. Zespół przygotuje ją osobno, czytając wyniki przez funkcje `etap2`.

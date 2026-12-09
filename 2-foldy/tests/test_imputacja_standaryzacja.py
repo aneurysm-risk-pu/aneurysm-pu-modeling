@@ -31,7 +31,7 @@ SZYBKIE = {"max_iter": 2, "n_estimators": 10, "max_depth": 6}   # tylko do test�
 
 
 def dane(n_pac=250, seed=0) -> tuple:
-    """Rekordy z brakami i przydział pacjentów do foldów 0–4 (fold 4 testowy)."""
+    """Rekordy z brakami i przydziałem pacjentów dla bieżącej liczby foldów."""
     rng = np.random.default_rng(seed)
     wiersze = []
     for p in range(n_pac):
@@ -43,7 +43,8 @@ def dane(n_pac=250, seed=0) -> tuple:
                             "c": 50 + 10 * x + rng.normal(0, 2), "d": rng.gamma(2, 2)})
     df = pd.DataFrame(wiersze)
     df[CECHY] = df[CECHY].mask(rng.random((len(df), len(CECHY))) < 0.25)
-    przydzial = pd.Series(np.arange(n_pac) % 5, index=pd.Index(np.arange(n_pac), name=P), name="fold")
+    przydzial = pd.Series(np.arange(n_pac) % config.LICZBA_FOLDOW,
+                          index=pd.Index(np.arange(n_pac), name=P), name="fold")
     return df, przydzial
 
 
@@ -71,9 +72,10 @@ def test_uklady_robocze_nie_zaleza_od_foldu_testowego():
     roboczych, co do bitu: imputer foldu testowego nie widzi."""
     df, przydzial = dane()
     przed = _imputuj_uklady(df, przydzial)
-    assert sorted(przed) == [0, 1, 2, 3]
+    assert sorted(przed) == list(range(config.LICZBA_FOLDOW - 1))
     zmienione = df.copy()
-    w_testowym = zmienione[P].map(przydzial).eq(4)
+    testowy = config.LICZBA_FOLDOW - 1
+    w_testowym = zmienione[P].map(przydzial).eq(testowy)
     zmienione.loc[w_testowym, CECHY] = zmienione.loc[w_testowym, CECHY].fillna(0) * 100 + 7
     zmienione.loc[w_testowym & (zmienione.index % 2 == 0), "a"] = np.nan
     po = _imputuj_uklady(zmienione, przydzial)
@@ -93,10 +95,11 @@ def test_imputacja_powtarzalna_co_do_bitu():
 def test_uklad_koncowy_uczy_na_foldach_roboczych_i_ocenia_testowy():
     df, przydzial = dane()
     wyniki = _imputuj_uklady(df, przydzial, test_koncowy=True)
-    assert list(wyniki) == [4]
-    X_trening, X_ocena = wyniki[4]
-    assert len(X_trening) == df[P].map(przydzial).lt(4).sum()
-    assert len(X_ocena) == df[P].map(przydzial).eq(4).sum()
+    testowy = config.LICZBA_FOLDOW - 1
+    assert list(wyniki) == [testowy]
+    X_trening, X_ocena = wyniki[testowy]
+    assert len(X_trening) == df[P].map(przydzial).lt(testowy).sum()
+    assert len(X_ocena) == df[P].map(przydzial).eq(testowy).sum()
     assert not np.isnan(X_trening).any() and not np.isnan(X_ocena).any()
 
 
@@ -126,7 +129,7 @@ def test_zapis_dowolnej_listy_cech_odczyt_i_uzupelnione():
                 PermissionError, "układ końcowy bez test_koncowy=True")
         _, ocena_koncowa = wczytaj_uklad("koncowy", "a_c", test_koncowy=True, katalog_foldow=tmp,
                                          meta_przydzialu=meta)
-        assert set(ocena_koncowa[P]) == set(przydzial.index[przydzial == 4])
+        assert set(ocena_koncowa[P]) == set(przydzial.index[przydzial == config.LICZBA_FOLDOW - 1])
         odrzuca(lambda: wczytaj_uklad("roboczy_1", "a_c", katalog_foldow=tmp,
                                       meta_przydzialu={**meta, "odcisk_przydzialu_sha256": "inny"}),
                 RuntimeError, "foldy z innego przydziału")
@@ -191,7 +194,8 @@ def test_zapisane_foldy_robocze_zgodne_z_opisem():
     if not opis.exists() or not (config.WYNIKI / "podzial_meta.json").exists():
         print("    [pominięty] brak foldów po imputacji: uruchom python 2-foldy/uruchom.py")
         return
-    for nazwa in ("roboczy_0", "roboczy_1", "roboczy_2", "roboczy_3"):
+    for fold in range(config.LICZBA_FOLDOW - 1):
+        nazwa = f"roboczy_{fold}"
         trening, ocena = wczytaj_uklad(nazwa)          # sprawdza przydział, dane i odcisk plików
         assert not set(trening[P]) & set(ocena[P]) and not trening.isna().any().any()
 

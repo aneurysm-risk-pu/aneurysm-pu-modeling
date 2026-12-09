@@ -210,7 +210,7 @@ def foldy_robocze(przydzial: pd.Series) -> list:
 
 class Uklad(NamedTuple):
     """Jeden układ treningu i oceny. `trening` i `ocena` to pozycje rekordów (iloc) w tabeli rekordów."""
-    nazwa: str           # "roboczy_0" … "roboczy_3" albo "koncowy"
+    nazwa: str           # "roboczy_<fold>" albo "koncowy"
     fold_oceny: int
     trening: np.ndarray
     ocena: np.ndarray

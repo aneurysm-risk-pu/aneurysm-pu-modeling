@@ -3,7 +3,7 @@
   "tryb": "robocze",
   "plik_danych": "data/interim/rekordy.csv",
   "odcisk_danych_sha256": "5533b2a275e4a82a",
-  "odcisk_przydzialu_sha256": "8b1e6b58b3c73ea2",
+  "odcisk_przydzialu_sha256": "27ca0de3b4cca47c",
   "mice": {
     "max_iter": 7,
     "n_estimators": 78,
@@ -59,21 +59,22 @@
       "foldy_treningu": [
         1,
         2,
-        3
+        3,
+        4
       ],
-      "rekordy_trening": 38721,
-      "rekordy_ocena": 12909,
-      "pacjenci_ocena": 8122,
-      "udzial_chorych_rekordy_ocena": 0.063599,
+      "rekordy_trening": 43025,
+      "rekordy_ocena": 10757,
+      "pacjenci_ocena": 6768,
+      "udzial_chorych_rekordy_ocena": 0.063587,
       "uzupelnione_trening": {
-        "KOR": 0.106697,
-        "NEURO": 0.165866
+        "KOR": 0.106179,
+        "NEURO": 0.163997
       },
       "uzupelnione_ocena": {
-        "KOR": 0.106959,
-        "NEURO": 0.159882
+        "KOR": 0.106191,
+        "NEURO": 0.163781
       },
-      "odcisk_wyniku": "e75bef9e7185b267"
+      "odcisk_wyniku": "927001365916f9a5"
     },
     {
       "uklad": "roboczy_1",
@@ -81,21 +82,22 @@
       "foldy_treningu": [
         0,
         2,
-        3
+        3,
+        4
       ],
-      "rekordy_trening": 38723,
-      "rekordy_ocena": 12907,
-      "pacjenci_ocena": 8122,
-      "udzial_chorych_rekordy_ocena": 0.063299,
+      "rekordy_trening": 43025,
+      "rekordy_ocena": 10757,
+      "pacjenci_ocena": 6768,
+      "udzial_chorych_rekordy_ocena": 0.063772,
       "uzupelnione_trening": {
-        "KOR": 0.107068,
-        "NEURO": 0.1628
+        "KOR": 0.106206,
+        "NEURO": 0.161647
       },
       "uzupelnione_ocena": {
-        "KOR": 0.105847,
-        "NEURO": 0.169072
+        "KOR": 0.106084,
+        "NEURO": 0.173124
       },
-      "odcisk_wyniku": "bb689f0e2b5e4750"
+      "odcisk_wyniku": "4ca6c80b6866037a"
     },
     {
       "uklad": "roboczy_2",
@@ -103,21 +105,22 @@
       "foldy_treningu": [
         0,
         1,
-        3
+        3,
+        4
       ],
-      "rekordy_trening": 38724,
-      "rekordy_ocena": 12906,
-      "pacjenci_ocena": 8122,
-      "udzial_chorych_rekordy_ocena": 0.063149,
+      "rekordy_trening": 43026,
+      "rekordy_ocena": 10756,
+      "pacjenci_ocena": 6768,
+      "udzial_chorych_rekordy_ocena": 0.063685,
       "uzupelnione_trening": {
-        "KOR": 0.106402,
-        "NEURO": 0.163888
+        "KOR": 0.106412,
+        "NEURO": 0.165908
       },
       "uzupelnione_ocena": {
-        "KOR": 0.107844,
-        "NEURO": 0.165806
+        "KOR": 0.105261,
+        "NEURO": 0.156166
       },
-      "odcisk_wyniku": "d4a50eac2f9d2dc1"
+      "odcisk_wyniku": "b108aa372df66562"
     },
     {
       "uklad": "roboczy_3",
@@ -125,25 +128,49 @@
       "foldy_treningu": [
         0,
         1,
-        2
+        2,
+        4
       ],
-      "rekordy_trening": 38722,
-      "rekordy_ocena": 12908,
-      "pacjenci_ocena": 8122,
-      "udzial_chorych_rekordy_ocena": 0.063604,
+      "rekordy_trening": 43026,
+      "rekordy_ocena": 10756,
+      "pacjenci_ocena": 6769,
+      "udzial_chorych_rekordy_ocena": 0.063221,
       "uzupelnione_trening": {
-        "KOR": 0.106883,
-        "NEURO": 0.164911
+        "KOR": 0.106059,
+        "NEURO": 0.16342
       },
       "uzupelnione_ocena": {
-        "KOR": 0.1064,
-        "NEURO": 0.162735
+        "KOR": 0.106673,
+        "NEURO": 0.166099
       },
-      "odcisk_wyniku": "fca6697293d6812d"
+      "odcisk_wyniku": "a56b2f08502b70da"
+    },
+    {
+      "uklad": "roboczy_4",
+      "fold_oceny": 4,
+      "foldy_treningu": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rekordy_trening": 43026,
+      "rekordy_ocena": 10756,
+      "pacjenci_ocena": 6769,
+      "udzial_chorych_rekordy_ocena": 0.063128,
+      "uzupelnione_trening": {
+        "KOR": 0.106052,
+        "NEURO": 0.164794
+      },
+      "uzupelnione_ocena": {
+        "KOR": 0.106699,
+        "NEURO": 0.160569
+      },
+      "odcisk_wyniku": "ce2fbb7916d83af6"
     }
   ],
   "wersje": {
-    "python": "3.9.6",
+    "python": "3.10.0",
     "sklearn": "1.6.1",
     "pandas": "2.3.3",
     "numpy": "2.0.2",

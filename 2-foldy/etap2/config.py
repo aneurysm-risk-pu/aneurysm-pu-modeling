@@ -30,7 +30,7 @@ META = [KOL_PACJENT, KOL_REKORD, KOL_DATA, KOL_ETYKIETA]
 DEMOGRAFIA = ["patient_age", "patient_sex"]
 
 # Podział (#36–#38). Fold testowy to ostatni fold, pozostałe są robocze.
-LICZBA_FOLDOW = 5
+LICZBA_FOLDOW = 6
 ZIARNO_PODZIALU = 42
 WARSTWY = ("etykieta", "okno", "n_rek")    # etykieta × wspólne okno dat × klasa liczby rekordów
 MIN_WARSTWA = 20                           # mniejsza warstwa trafia do "<etykieta>_inne"
@@ -38,7 +38,7 @@ GRANICE_N_REK = [0, 1, 2, 4, np.inf]       # klasy liczby rekordów pacjenta: 1 
 ETYKIETY_N_REK = ["1", "2", "3-4", "5+"]
 
 # Ukrywanie chorych (#39). Udział i ziarna może jeszcze zmienić #29.
-UDZIAL_UKRYTYCH = 0.40
+UDZIAL_UKRYTYCH = 0.50
 ZIARNA_UKRYWANIA = (0, 1, 2, 3, 4)
 
 # Imputacja MICE (#47): parametry z etapu imputacji w aneurysm-data (2-imputation/RAPORT_IMPUTACJA.md).
