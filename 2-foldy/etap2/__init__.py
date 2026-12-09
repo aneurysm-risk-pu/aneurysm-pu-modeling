@@ -9,11 +9,14 @@ braków. Fold testowy jest dostępny tylko po jawnym test_koncowy=True.
 
     rekordy = etap2.wczytaj_rekordy()                     # rekordy.csv przed imputacją
     ukryci = etap2.wczytaj_ukrytych()                     # seed, patient_id, fold (foldy robocze)
-    for uklad in etap2.uklady(rekordy):                   # 4 układy robocze
+    for uklad in etap2.uklady(rekordy):                   # układy robocze (domyślnie 4)
         trening, ocena = etap2.wczytaj_uklad(uklad.nazwa)            # po imputacji, 38 cech
         wpisane = etap2.uzupelnione(rekordy, ocena)                  # które wartości wpisało MICE
         for pacjenci_tr, pacjenci_wal in etap2.foldy_wewnetrzne(rekordy, trening["patient_id"].unique()):
             ...                                                      # strojenie wewnątrz treningu
+
+Wariant (inna liczba foldów albo odsetek ukrytych) wybierają zmienne środowiskowe ETAP2_FOLDY
+i ETAP2_UDZIAL_UKRYTYCH ustawione przed importem; zob. etap2/config.py.
 
 Szczegóły: 2-foldy/README.md.
 """

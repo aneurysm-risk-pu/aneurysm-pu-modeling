@@ -14,13 +14,12 @@
     1,
     2,
     3,
-    4,
-    5
+    4
   ],
-  "fold_testowy": 5,
+  "fold_testowy": 4,
   "odcisk_danych_sha256": "5533b2a275e4a82a",
-  "odcisk_przydzialu_sha256": "27ca0de3b4cca47c",
-  "odcisk_listy_sha256": "a9fc76ced8e828ac",
+  "odcisk_przydzialu_sha256": "8b1e6b58b3c73ea2",
+  "odcisk_listy_sha256": "d1e8ff73e4243d1d",
   "wersje": {
     "numpy": "2.0.2"
   }

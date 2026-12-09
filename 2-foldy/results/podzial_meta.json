@@ -1,8 +1,8 @@
 {
   "metoda": "StratifiedGroupKFold na rekordach: y = warstwa pacjenta, groups = pacjent, losowa kolejność pacjentów sterowana ziarnem",
   "ustawienia": {
-    "liczba_foldow": 6,
-    "fold_testowy": 5,
+    "liczba_foldow": 5,
+    "fold_testowy": 4,
     "ziarno": 42,
     "warstwy": [
       "etykieta",
@@ -27,7 +27,7 @@
     "plik": "1-preprocessing/results/podsumowanie.json",
     "odcisk_sha256": "61e45a9661e105b7"
   },
-  "odcisk_przydzialu_sha256": "27ca0de3b4cca47c",
+  "odcisk_przydzialu_sha256": "8b1e6b58b3c73ea2",
   "rekordy": 64538,
   "pacjenci": 40610,
   "chorzy": 1632,
@@ -46,13 +46,13 @@
   },
   "rozstepy_miedzy_foldami": {
     "udzial_chorych_pacjenci_pp": 0.03,
-    "udzial_chorych_rekordy_pp": 0.07,
-    "rekordy_wzgl_proc": 0.009,
-    "chorzy_w_oknie_pp": 0.74,
-    "neuro_5plus_rek_pp": 0.43
+    "udzial_chorych_rekordy_pp": 0.05,
+    "rekordy_wzgl_proc": 0.023,
+    "chorzy_w_oknie_pp": 0.6,
+    "neuro_5plus_rek_pp": 0.25
   },
   "wersje": {
-    "python": "3.10.0",
+    "python": "3.9.6",
     "sklearn": "1.6.1",
     "pandas": "2.3.3",
     "numpy": "2.0.2"

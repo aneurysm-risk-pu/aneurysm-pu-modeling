@@ -259,13 +259,13 @@ def test_ziarno_zmienia_podzial_a_to_samo_ziarno_go_powtarza():
 def test_stratyfikacja_wielokluczowa_wyrownuje_czynniki_zaklocajace():
     df = dane_testowe(n_pac=4000)
     gorzej, lepiej = [], []
-    for s in range(5):
-        pac1, p1 = podzial_testowy(df, ziarno=s, warstwy=("etykieta",))
+    for s in range(5):   # stała liczba foldów: próg dotyczy danych syntetycznych, nie bieżącego wariantu
+        pac1, p1 = podzial_testowy(df, liczba_foldow=5, ziarno=s, warstwy=("etykieta",))
         gorzej.append(rozstepy(diagnostyka(df, pac1, p1)))
-        pac3, p3 = podzial_testowy(df, ziarno=s)
+        pac3, p3 = podzial_testowy(df, liczba_foldow=5, ziarno=s)
         lepiej.append(rozstepy(diagnostyka(df, pac3, p3)))
     assert max(w["chorzy_w_oknie_pp"] for w in lepiej) < max(w["chorzy_w_oknie_pp"] for w in gorzej)
-    assert max(w["udzial_chorych_pacjenci_pp"] for w in lepiej) < 1
+    assert max(w["udzial_chorych_pacjenci_pp"] for w in lepiej) < 0.5
 
 
 def test_male_warstwy_sa_scalane():

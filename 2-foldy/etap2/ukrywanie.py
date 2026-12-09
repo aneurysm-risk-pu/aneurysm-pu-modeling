@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .config import KOL_PACJENT, UDZIAL_UKRYTYCH, WYNIKI, ZIARNA_UKRYWANIA
+from .config import KOL_PACJENT, UDZIAL_UKRYTYCH, WYNIKI, ZIARNA_UKRYWANIA, polecenie_zamrozenia
 from .podzial import fold_testowy, odcisk_pliku, wczytaj_tabele_przydzialu, zapisz_json
 
 PLIK_LISTY = "ukryci_pacjenci.csv"
@@ -77,8 +77,11 @@ def wczytaj_ukrytych(test_koncowy: bool = False, katalog: Path = WYNIKI) -> pd.D
     katalog = Path(katalog)
     tabela, meta_przydzialu = wczytaj_tabele_przydzialu(katalog)
     meta = json.loads((katalog / PLIK_META).read_text(encoding="utf-8"))
+    if katalog.resolve() == Path(WYNIKI).resolve() and meta["udzial_ukrytych"] != UDZIAL_UKRYTYCH:
+        raise RuntimeError(f"zamrożone listy w {katalog} mają {meta['udzial_ukrytych']:.0%} ukrytych, a ustawienia "
+                           f"{UDZIAL_UKRYTYCH:.0%}; uruchom {polecenie_zamrozenia()}")
     if meta["odcisk_przydzialu_sha256"] != meta_przydzialu["odcisk_przydzialu_sha256"]:
-        raise RuntimeError("listy ukrytych powstały z innego przydziału; uruchom python 2-foldy/uruchom.py --zamroz")
+        raise RuntimeError(f"listy ukrytych powstały z innego przydziału; uruchom {polecenie_zamrozenia()}")
     if odcisk_pliku(katalog / PLIK_LISTY) != meta["odcisk_listy_sha256"]:
         raise RuntimeError(f"{PLIK_LISTY} zmienił się od zamrożenia")
     listy = pd.read_csv(katalog / PLIK_LISTY)

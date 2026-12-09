@@ -14,12 +14,21 @@ python 2-foldy/uruchom.py
 python 2-foldy/tests/test_podzial.py
 python 2-foldy/tests/test_imputacja_standaryzacja.py
 python 2-foldy/tests/test_grupy_brakow.py
+python 2-foldy/tests/test_parametry.py
 ```
 
 - `--zamroz` zapisuje przydział i listy ukrytych od nowa. Potrzebny przy pierwszym uruchomieniu i po każdej zmianie `rekordy.csv`.
 - Bez `--zamroz` polecenie przelicza przydział i listy, porównuje je z zamrożonymi i przerywa przy różnicy, np. po zmianie danych, ustawień albo wersji bibliotek. Potem liczy grupy braków i imputację układów roboczych.
 - `--test-koncowy` zamiast układów roboczych liczy układ końcowy: trening na foldach roboczych, ocenę na ostatnim foldzie. Tylko do końcowego testu.
 - Drugie uruchomienie daje identyczne pliki, także foldy po imputacji.
+- `--foldy N` i `--udzial-ukrytych X` zmieniają liczbę foldów (razem z testowym) i odsetek ukrytych chorych bez edycji kodu. Domyślnie jest 5 foldów (4 robocze i 1 testowy) i 50% ukrytych (decyzja 7). Wariant inny niż domyślny zapisuje się poza gitem, w `data/processed/warianty_etapu2/foldy<N>_ukryci<X>/` (przydział, listy, grupy braków i `foldy_imputowane/`), więc nie nadpisuje wyniku głównego:
+
+  ```bash
+  python 2-foldy/uruchom.py --foldy 4 --udzial-ukrytych 0.4 --zamroz   # pierwsze uruchomienie wariantu
+  python 2-foldy/uruchom.py --foldy 4 --udzial-ukrytych 0.4            # kolejne: sprawdza zamrożenie
+  ```
+
+  Etap 3 czyta wariant przez zmienne środowiskowe `ETAP2_FOLDY` i `ETAP2_UDZIAL_UKRYTYCH`, ustawione przed importem `etap2`, np. `ETAP2_FOLDY=4 ETAP2_UDZIAL_UKRYTYCH=0.4 python …`. Odczyt przerywa, jeśli zamrożony wynik ma inne ustawienia niż bieżące.
 
 ## Wejście i wyjście
 
@@ -30,7 +39,7 @@ python 2-foldy/tests/test_grupy_brakow.py
   - `ukryci_pacjenci.csv` (`seed`, `patient_id`, `fold`) i `ukryci_pacjenci_meta.json` (reguła, ziarna, odciski).
   - `grupy_brakow_pacjenci.csv` (`patient_id`, `grupa`) i `grupy_brakow.csv` (grupy w foldach roboczych).
   - `imputacja_38.json`: opis imputacji układów roboczych, czyli dane, przydział, parametry, wersje i odcisk każdego układu.
-- **`data/processed/foldy_imputowane/38/`** (poza gitem): `roboczy_{0..4}_{trening,ocena}.parquet` z kolumnami `patient_id`, `custom_id`, `examination_date`, `label` i 38 cechami po imputacji oraz `opis_robocze.json` (ta sama treść co `imputacja_38.json`). Inny zestaw cech trafia do własnego podfolderu.
+- **`data/processed/foldy_imputowane/38/`** (poza gitem): `roboczy_{0..3}_{trening,ocena}.parquet` z kolumnami `patient_id`, `custom_id`, `examination_date`, `label` i 38 cechami po imputacji oraz `opis_robocze.json` (ta sama treść co `imputacja_38.json`). Inny zestaw cech trafia do własnego podfolderu.
 
 Pliki opisów nie mają znaczników czasu ani czasów obliczeń, żeby drugie uruchomienie dawało identyczne pliki. Czasy są tylko w wydruku.
 
@@ -48,32 +57,30 @@ Pliki opisów nie mają znaczników czasu ani czasów obliczeń, żeby drugie ur
 
 KOR ma najwyżej 3 rekordy, a NEURO 7 (limit historii z etapu 1), więc warstwy z 5+ rekordami są tylko u chorych. Chorych z co najmniej połową rekordów w oknie jest 104.
 
-**2. Podział.** StratifiedGroupKFold na rekordach: y to warstwa pacjenta, groups to pacjent, a kolejność pacjentów jest losowa (ziarno 42). Sześć foldów. Fold 5 jest odłożony do końcowego testu, a poniżej ma tylko zmienne podziału (decyzja 3):
+**2. Podział.** StratifiedGroupKFold na rekordach: y to warstwa pacjenta, groups to pacjent, a kolejność pacjentów jest losowa (ziarno 42). Pięć foldów. Fold 4 jest odłożony do końcowego testu, a poniżej ma tylko zmienne podziału (decyzja 3):
 
 | Fold | pacjenci | rekordy | chorzy | chorzy w oknie | chorzy z 1 rekordem | chorzy z 5+ | KOR z 1 rekordem | rekordy NEURO w oknie |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | 6 768 | 10 757 | 272 | 6,3% | 37,9% | 16,5% | 61,4% | 7,0% |
-| 1 | 6 768 | 10 757 | 273 | 6,6% | 37,7% | 16,5% | 61,4% | 7,1% |
-| 2 | 6 768 | 10 756 | 273 | 6,6% | 38,1% | 16,5% | 61,4% | 8,2% |
-| 3 | 6 769 | 10 756 | 272 | 6,3% | 38,2% | 16,2% | 61,4% | 6,9% |
-| 4 | 6 769 | 10 756 | 271 | 5,9% | 38,0% | 16,2% | 61,4% | 6,5% |
-| 5 (test) | 6 768 | 10 756 | 271 | 6,6% | 38,0% | 16,6% | 61,4% | 7,6% |
+| 0 | 8 122 | 12 909 | 327 | 6,4% | 37,9% | 16,5% | 61,4% | 7,7% |
+| 1 | 8 122 | 12 907 | 326 | 6,1% | 38,0% | 16,3% | 61,4% | 5,4% |
+| 2 | 8 122 | 12 906 | 325 | 6,2% | 38,2% | 16,3% | 61,4% | 8,0% |
+| 3 | 8 122 | 12 908 | 327 | 6,4% | 37,9% | 16,5% | 61,4% | 6,8% |
+| 4 (test) | 8 122 | 12 908 | 327 | 6,7% | 37,9% | 16,5% | 61,4% | 8,3% |
 
-Rozstęp między foldami wynosi 0,03 pp dla udziału chorych, 0,74 pp dla chorych w oknie, 0,43 pp dla chorych z 5+ rekordami i 0,009% dla liczby rekordów. Pełna tabela jest w `results/podzial_diagnostyka.csv`.
+Rozstęp między foldami wynosi 0,03 pp dla udziału chorych, 0,6 pp dla chorych w oknie, 0,25 pp dla chorych z 5+ rekordami i 0,02% dla liczby rekordów. Pełna tabela jest w `results/podzial_diagnostyka.csv`.
 
-**3. Listy ukrytych chorych.** Dla każdego ziarna 0–4 w każdym foldzie ukrywamy round(50% × liczba chorych w foldzie), czyli 136 osób na fold roboczy i ziarno. We wspólnym oknie dat jest od 7 do 12 z nich. Losowanie foldu zależy tylko od pary (ziarno, fold): `numpy.random.default_rng(SeedSequence([ziarno, fold]))`, bez zwracania.
+**3. Listy ukrytych chorych.** Dla każdego ziarna 0–4 w każdym foldzie ukrywamy round(50% × liczba chorych w foldzie), czyli 162–164 osoby na fold roboczy i ziarno (653 na ziarno). We wspólnym oknie dat jest od 6 do 14 z nich (37–47 na ziarno). Losowanie foldu zależy tylko od pary (ziarno, fold): `numpy.random.default_rng(SeedSequence([ziarno, fold]))`, bez zwracania.
 
-**4. Grupy braków.** W foldach roboczych jest 56 grup. 6 z nich jest mieszanych (co najmniej 20 KOR i 20 NEURO) i obejmuje 1 074 z 1 361 chorych (78,9%) oraz 26 823 z 32 481 KOR (82,6%). 185 chorych jest w grupach bez żadnego KOR.
+**4. Grupy braków.** W foldach 0–3 jest 56 grup. 5 z nich jest mieszanych (co najmniej 20 KOR i 20 NEURO) i obejmuje 1 009 z 1 305 chorych (77,3%) oraz 23 729 z 31 183 KOR (76,1%). 175 chorych jest w grupach bez żadnego KOR.
 
-**5. Imputacja.** Pięć układów roboczych: każdy fold 0–4 po kolei jest oceną, a pozostałe cztery treningiem. Skaler uczy się na kompletnych wierszach treningu.
+**5. Imputacja.** Cztery układy robocze: każdy fold 0–3 po kolei jest oceną, a pozostałe trzy treningiem. W treningu jest około 11 tys. kompletnych wierszy, na których uczy się skaler.
 
 | Układ | rekordy treningu / oceny | uzupełnione komórki w ocenie: KOR / NEURO | odcisk |
 |---|---:|---:|---|
-| roboczy_0 (ocena: fold 0) | 43 025 / 10 757 | 10,6% / 16,4% | `927001365916f9a5` |
-| roboczy_1 (ocena: fold 1) | 43 025 / 10 757 | 10,6% / 17,3% | `4ca6c80b6866037a` |
-| roboczy_2 (ocena: fold 2) | 43 026 / 10 756 | 10,5% / 15,6% | `b108aa372df66562` |
-| roboczy_3 (ocena: fold 3) | 43 026 / 10 756 | 10,7% / 16,6% | `a56b2f08502b70da` |
-| roboczy_4 (ocena: fold 4) | 43 026 / 10 756 | 10,7% / 16,1% | `ce2fbb7916d83af6` |
+| roboczy_0 (ocena: fold 0) | 38 721 / 12 909 | 10,7% / 16,0% | `e75bef9e7185b267` |
+| roboczy_1 (ocena: fold 1) | 38 723 / 12 907 | 10,6% / 16,9% | `bb689f0e2b5e4750` |
+| roboczy_2 (ocena: fold 2) | 38 724 / 12 906 | 10,8% / 16,6% | `d4a50eac2f9d2dc1` |
+| roboczy_3 (ocena: fold 3) | 38 722 / 12 908 | 10,6% / 16,3% | `fca6697293d6812d` |
 
 Na starym wejściu MICE uzupełniało w ocenie 12% komórek KOR i 24–27% komórek NEURO. Po imputacji nie ma braków ani wartości ujemnych, a każdy pacjent foldów 0–3 jest w ocenie dokładnie raz.
 
@@ -125,7 +132,10 @@ import etap2
 6. **Imputacja przyjmuje dowolną listę cech** i każdy zestaw ma własny podfolder (ustalenie z [#54]). Definicje zestawów do porównania z [#49] to ustawienia etapu 3. Osobna funkcja `uzupelnione()` mówi, które wartości wpisało MICE, żeby dało się sprawdzić skrót „tu MICE wpisało prawie średnią”.
    - Parametry MICE zostają z etapu imputacji: ExtraTrees, 7 iteracji, 78 drzew, głębokość 10, ziarno 42.
    - MinMaxScaler uczy się na kompletnych wierszach treningu i jest po imputacji odwracany, więc foldy wychodzą w jednostkach badań ([#51]).
-7. **Propozycja po porównaniu w #59: 50% ukrytych, ziarna 0–4 i sześć foldów**; ustawienia są w `etap2/config.py`. Porównano 4/5/6 foldów × 30/40/50%; wszystkie liczby dotyczą wyłącznie foldów roboczych i są zbiorcze:
+7. **Domyślnie 5 foldów (4 robocze i 1 testowy) i 50% ukrytych, ziarna 0–4; liczba foldów i odsetek ukrytych są parametrami** (`--foldy`, `--udzial-ukrytych`, 09.12.2026).
+   - Prowadzący zalecił „do 5 foldów, liczba foldów jako parametr”, więc domyślne 5 foldów to górna granica. Porównanie z [#59] (Adrian) proponowało 6 × 50%. Odsetek 50% zostaje, liczba foldów wraca do 5.
+   - Inne ustawienia z tabeli można policzyć jako wariant, bez zmiany wyniku głównego.
+   - Porównano 4/5/6 foldów × 30/40/50%; wszystkie liczby dotyczą wyłącznie foldów roboczych i są zbiorcze:
 
    | Foldy × ukryci | Ukryci / fold i ziarno | Ukryci w oknie / fold i ziarno | Ukryci / ziarno (robocze) | Ukryci w oknie / ziarno | Widoczni chorzy w treningu | Zmiana Recall@5%: cała pula / okno (pp) |
    |---|---:|---:|---:|---:|---:|---:|
@@ -139,7 +149,7 @@ import etap2
    | 6 × 40% | 108–109 | 3–11 | 544 | 26–41 | 653–654 | 0,18 / 2,44–3,85 |
    | 6 × 50% | 136 | 7–12 | 680 | 46–50 | 544–546 | 0,15 / 2,00–2,17 |
 
-   Widoczni chorzy w treningu to wszyscy chorzy w foldach treningowych minus ukryci w tych foldach; zakres obejmuje układy i ziarna. Zasady #29 łączą wyniki układów roboczych w każdym ziarnie, więc „zmiana Recall@5%” to krok metryki `100 / liczba ukrytych`; dla okna używa liczby ukrytych w oknie. Wybrano 6 × 50%: względem obecnego 5 × 40% daje 158 więcej ukrytych na ziarno i 10–18 więcej ukrytych w oknie, a liczba widocznych chorych w treningu spada z 587–588 do 544–546. Dla sześciu foldów pięć układów roboczych jest łączonych w każdym ziarnie. Fold testowy jest zawsze ostatni (tu 5), a testy wyznaczają jego numer z przydziału.
+   Widoczni chorzy w treningu to wszyscy chorzy w foldach treningowych minus ukryci w tych foldach; zakres obejmuje układy i ziarna. Zasady #29 łączą wyniki układów roboczych w każdym ziarnie, więc „zmiana Recall@5%” to krok metryki `100 / liczba ukrytych`; dla okna używa liczby ukrytych w oknie. Względem dawnego 5 × 40% ustawienie 5 × 50% daje 131 więcej ukrytych na ziarno (653 zamiast 522) i 8–9 więcej ukrytych w oknie, a liczba widocznych chorych w treningu spada z 587–588 do 489. Fold testowy jest zawsze ostatni (tu 4), a testy wyznaczają jego numer z przydziału.
 8. **Grupy braków** ([#50]): reguła bez etykiety. 36 badań tworzy 8 bloków zlecanych razem, a blok jest wykonany, jeśli choć jedna jego cecha była zmierzona w którymkolwiek rekordzie pacjenta. Ta część reguły zależy od [#30] (jak łączymy rekordy pacjenta). Do czasu decyzji zostaje jak w źródle.
 9. **Standaryzacja dla modeli** ([#51]) dopasowuje się tylko na treningu. Modele drzewiaste jej nie potrzebują.
 10. **Diagnostyka nie jest częścią tego etapu** (03.12.2026, [#54]): ocena imputacji ([#48]), różnice w brakach ([#49]), a później [#41] i [#45]. Nie tworzy wyniku etapu, tylko służy do czytania modeli. Zespół przygotuje ją osobno, czytając wyniki przez funkcje `etap2`.
@@ -167,12 +177,13 @@ Kontrole i analizy (`kontrola_*.py`, `analiza_wynikow.py`, `porownanie_cech.py`,
 ## Otwarte
 
 - Etap 1 nie jest jeszcze scalony ([#53]). Każda zmiana `rekordy.csv` wymaga `python 2-foldy/uruchom.py --zamroz`.
-- Udział ukrytych i ziarna ([#29]), liczba foldów i reguła grup braków ([#30]) mogą się zmienić. To zmiana ustawień w `etap2/config.py` i ponowne zamrożenie.
+- Domyślne ustawienia (5 × 50%) czekają na potwierdzenie zespołu ([#59]). Zmiana domyślnych to edycja `DOMYSLNA_LICZBA_FOLDOW` i `DOMYSLNY_UDZIAL_UKRYTYCH` w `etap2/config.py` i ponowne zamrożenie; do prób wystarczy wariant (`--foldy`, `--udzial-ukrytych`). Reguła grup braków zależy od [#30].
 - `data/interim/nazwy_badan.csv` dojdzie z [#41]. Test `test_nazwy_badan_obejmuja_tych_samych_pacjentow` sprawdzi wtedy, że przydział obejmuje tych samych pacjentów.
 
 [#29]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/29
 [#30]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/30
 [#36]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/36
+[#59]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/59
 [#40]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/40
 [#41]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/41
 [#45]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/45

@@ -32,7 +32,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 from .config import (ETYKIETY_N_REK, GRANICE_N_REK, KATALOG_GLOWNY, KOL_DATA, KOL_ETYKIETA,
                      KOL_PACJENT, KOL_REKORD, LICZBA_FOLDOW, META, MIN_WARSTWA, PODSUMOWANIE_ETAPU_1,
-                     REKORDY, WARSTWY, WYNIKI, ZIARNO_PODZIALU)
+                     REKORDY, WARSTWY, WYNIKI, ZIARNO_PODZIALU, polecenie_zamrozenia)
 
 PLIK_PRZYDZIALU = "pacjent_fold.csv"
 PLIK_META = "podzial_meta.json"
@@ -379,12 +379,15 @@ def wczytaj_tabele_przydzialu(katalog: Path = WYNIKI) -> tuple:
     """
     katalog = Path(katalog)
     if not (katalog / PLIK_META).exists():
-        raise FileNotFoundError(f"brak zamrożonego przydziału w {katalog}: uruchom python 2-foldy/uruchom.py --zamroz")
+        raise FileNotFoundError(f"brak zamrożonego przydziału w {katalog}: uruchom {polecenie_zamrozenia()}")
     meta = json.loads((katalog / PLIK_META).read_text(encoding="utf-8"))
+    if katalog.resolve() == Path(WYNIKI).resolve() and meta["ustawienia"]["liczba_foldow"] != LICZBA_FOLDOW:
+        raise RuntimeError(f"zamrożony przydział w {katalog} ma {meta['ustawienia']['liczba_foldow']} foldów, "
+                           f"a ustawienia {LICZBA_FOLDOW}; uruchom {polecenie_zamrozenia()}")
     dane = sciezka_z_zapisu(meta["plik_danych"])
     if odcisk_pliku(dane) != meta["odcisk_danych_sha256"]:
         raise RuntimeError(f"{dane.name} zmienił się od zamrożenia podziału; jeśli to nowa wersja etapu 1, "
-                           "uruchom python 2-foldy/uruchom.py --zamroz")
+                           f"uruchom {polecenie_zamrozenia()}")
     plik = katalog / PLIK_PRZYDZIALU
     if odcisk_pliku(plik) != meta["odcisk_przydzialu_sha256"]:
         raise RuntimeError(f"{PLIK_PRZYDZIALU} zmienił się od zamrożenia")
