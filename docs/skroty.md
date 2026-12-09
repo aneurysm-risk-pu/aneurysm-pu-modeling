@@ -76,7 +76,9 @@ Na starych danych (etap 3, `kontrola_skrotow.py`) RecallHidden@5% wyniósł:
 | **tylko wzorzec braków** | **52–56%** |
 | model na 38 cechach | 66–69% |
 
-Sam wzorzec braków daje więc większość wyniku. Kontroli „tylko daty” i „tylko liczba badań” na prawdziwych danych jeszcze nie liczyliśmy.
+Sam wzorzec braków daje więc większość wyniku.
+
+Kontrole w pipeline'ie (`3-modelowanie/kontrole/`, 30% ukrytych, 09.12.2026) liczą wszystkie skróty regresją i HGB. Najsilniejszy jest skrót 2: **sam okres badań z HGB znajduje 96% ukrytych**, a wszystkie skróty razem 97%. W grupach braków i liczby rekordów okres badań nadal daje 91–95%; osłabia go tylko wspólne okno dat (44%). Pełna tabela: [`3-modelowanie/kontrole/README.md`](../3-modelowanie/kontrole/README.md).
 
 ## Jak czytać wyniki modelu
 
@@ -120,14 +122,16 @@ Decyzje są w kolejności, w jakiej są potrzebne. Każda wcześniejsza zmienia 
 
 **Przed etapem 2 (foldy i imputacja, #54):**
 
-6. **Cechy, których w części lat nie mierzono** (NEUT, %NEUT, NRBC, %NRBC przed 2016). Imputacja je „zgaduje”, a zgadnięte wartości zostawiają ślad: zmierzone NRBC to zwykle dokładnie 0, uzupełnione nigdy. Proponujemy **dwa warianty cech**: wszystkie 38 oraz bez tych czterech, i porównanie wyników (#49).
+6. **Cechy, których w części lat nie mierzono** (otwarte, przeniesione do [#61](https://github.com/aneurysm-risk-pu/aneurysm-data/issues/61)) (NEUT, %NEUT, NRBC, %NRBC przed 2016). Imputacja je „zgaduje”, a zgadnięte wartości zostawiają ślad: zmierzone NRBC to zwykle dokładnie 0, uzupełnione nigdy. Proponujemy **dwa warianty cech**: wszystkie 38 oraz bez tych czterech, i porównanie wyników (#49).
 
 Podział na foldy już teraz wyrównuje okno dat i liczbę rekordów w foldach, ale trzeba go przeliczyć po zmianach z decyzji 1–4, bo zmieniają one zbiór pacjentów i rekordów.
 
 **Przy modelowaniu (etap 3, #55):**
 
-7. **Czy wynik we wspólnym oknie dat ma być wynikiem głównym**, czy tylko sprawdzeniem? Przy wdrożonym wariancie B chorych w oknie jest mało, więc okno dat powinno pełnić rolę sprawdzenia pomocniczego.
-8. **Które modele kontrolne liczymy obowiązkowo:** proponujemy wszystkie z tabeli w sekcji „Jak czytać wyniki modelu”.
+7. **Czy wynik we wspólnym oknie dat ma być wynikiem głównym — tak (09.12.2026).** Sprawdzian „model musi pobić kontrole” liczymy we wspólnym oknie dat (co najmniej połowa rekordów pacjenta w 29.12.2019–26.12.2021), z przedziałem bootstrap po pacjentach. Wynik na całej puli i w grupach podajemy obok. Powód: tylko w oknie słabnie skrót okresu badań (z HGB 96% na całej puli, 91–95% w grupach, 44% w oknie). Cena: ok. 25 ukrytych na ziarno, więc przedziały są szerokie.
+8. **Które modele kontrolne liczymy obowiązkowo — wszystkie, a poprzeczką jest najsilniejsza (09.12.2026).** Każdy zestaw skrótów (wiek i płeć, liczba badań, okres badań, wzorzec braków, wszystkie skróty) liczymy regresją i HGB. Model musi pobić najsilniejszą kontrolę w danej ocenie, zwykle „wszystkie skróty” z HGB. Kontrola tą samą metodą co model jest podawana obok. „Nazwy badań” czekają na słownik (#41).
+
+Dalsze decyzje przy modelowaniu (6, 9, 10, 12) są w [#61](https://github.com/aneurysm-risk-pu/aneurysm-data/issues/61).
 
 ## Pliki z danymi do przeniesienia
 
@@ -144,5 +148,7 @@ Oba pliki są na gałęzi `fix/data-lk`, jeszcze niescalonej z `master`.
 
 - [x] Skróty 1–4 opisane na podstawie analiz ze Sprintu 6 (sprawdzone ponownie 02.12).
 - [x] Decyzje przed etapem 1 (1–5) podjęte i wdrożone w `1-preprocessing/preprocessing.py` (PR #2, scalony 03.12).
-- [ ] Decyzje 6–8 przed etapem 2 i 3 podjęte przez zespół.
-- [ ] Kontrole „daty badań”, „liczba badań” i „nazwy zleconych badań” policzone na prawdziwych danych (#55).
+- [x] Decyzje 7 i 8 (ocena modeli) podjęte 09.12.2026; decyzja 11 (30% ukrytych, 5 foldów) wdrożona w etapie 2.
+- [ ] Decyzja 6 i dalsze decyzje przy modelowaniu (9, 10, 12): [#61](https://github.com/aneurysm-risk-pu/aneurysm-data/issues/61).
+- [x] Kontrole „okres badań” i „liczba badań” policzone na prawdziwych danych (`3-modelowanie/kontrole/`, PR #5 i #6).
+- [ ] Kontrola „nazwy zleconych badań”: czeka na słownik (#41).

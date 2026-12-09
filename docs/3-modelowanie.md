@@ -20,11 +20,12 @@ Dlatego każdy model jest oceniany obok modeli kontrolnych i także w podzbiorac
 | 3 | **Jednostką jest pacjent.** Profil = mediana cech z rekordów po imputacji ([#30]). | `etap2.wczytaj_profil()` |
 | 4 | **Miara główna: RecallHidden@5%**, dodatkowo @1%, @10% i AUC. Remis na granicy jako wartość oczekiwana. Progu q nie dobieramy do wyniku. | `ocena/miary.py` |
 | 5 | **Każdy wynik obok modeli kontrolnych**: losowy ranking, wiek i płeć, liczba badań, okres badań, wzorzec braków i wszystkie skróty razem, każdy zestaw regresją i HGB ([#31]). Kontrole liczymy raz dla danego etapu 2; przewagę nad kontrolą liczymy w tym samym ziarnie, na tych samych pulach. | `kontrole/`, `ocena.przebieg.przewaga()` |
-| 6 | **Ocena bez skrótów obok wyniku głównego:** we wspólnym oknie dat, w grupach podobnych braków i w grupach liczby rekordów, zawsze z pokryciem. | `ocena.miary.miary()` |
+| 6 | **Oceny bez skrótów, zawsze z pokryciem:** we wspólnym oknie dat, w grupach podobnych braków i w grupach liczby rekordów, zawsze z pokryciem. | `ocena.miary.miary()` |
 | 7 | **Wynik z 5 ziaren, nigdy z jednego przebiegu.** W ziarnie łączymy układy robocze (suma odnalezionych ukrytych przez sumę ukrytych); podajemy średnią oraz najmniejszą i największą wartość. | `ocena.miary.polacz()`, `ocena.przebieg.podsumuj()` |
 | 8 | **Ustawienia modelu zapisujemy przed uruchomieniem** i nie poprawiamy ich po obejrzeniu wyników. Zmiana ustawienia to nowy, osobno opisany przebieg. | `ocena/config.py`, ustawienia modelu w jego folderze |
+| 9 | **Sprawdzian: model musi pobić najsilniejszą kontrolę we wspólnym oknie dat**, z przedziałem bootstrap po pacjentach (decyzje 7 i 8 w [#56]). Cała pula i grupy bez skrótów są podawane obok, tak samo jak kontrola tą samą metodą co model. | do dopisania w `ocena/` |
 
-Do decyzji zespołu ([#56], decyzje 7–9 i 12): w którym podzbiorze liczymy poprzeczkę, która kontrola nią jest, czy wzorzec braków to skrót czy częściowo sygnał, i czy test w proporcjach 50/50 robimy jako uzupełnienie. Strojenie (Optuna, foldy wewnętrzne z `etap2.foldy_wewnetrzne`) ma osobny schemat z [#32].
+Do decyzji przy modelowaniu ([#61], kontynuacja [#56]): cechy niemierzone przed 2016 (6), czy wzorzec braków to skrót czy częściowo sygnał (9), strojenie (10) i czy test w proporcjach 50/50 robimy jako uzupełnienie (12). Strojenie (Optuna, foldy wewnętrzne z `etap2.foldy_wewnetrzne`) ma osobny schemat z [#32].
 
 ## Jak dodać model
 
@@ -58,3 +59,4 @@ Ukryci to chorzy z NEURO, więc RecallHidden mierzy rozpoznawanie pacjentów „
 [#31]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/31
 [#32]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/32
 [#56]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/56
+[#61]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/61

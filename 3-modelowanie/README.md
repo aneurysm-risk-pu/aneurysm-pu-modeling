@@ -39,11 +39,13 @@ Kontrole liczą się ok. 30 s, a drugie uruchomienie daje identyczne pliki. Wari
 4. **Każdy zestaw skrótów liczymy regresją i HGB** (09.12.2026). Regresja to porównanie „ta sama metoda” dla pierwszego modelu, a HGB pokazuje, ile naprawdę daje sam skrót. Przykład: okres badań z regresją 58,7%, z HGB 96,2%. Wcześniej HGB było tylko dla wzorca braków i wszystkich skrótów.
 5. **Nazwy badań ([#41]) nie ma jeszcze wśród kontroli:** czeka na poprawiony słownik nazw badań.
 
+6. **Sprawdzian „model musi pobić kontrole” liczymy we wspólnym oknie dat, z przedziałem bootstrap po pacjentach** (decyzja 7 w [#56], 09.12.2026). Tylko tam słabnie skrót okresu badań. Cała pula i grupy są podawane obok.
+7. **Poprzeczką jest najsilniejsza kontrola w danej ocenie**, zwykle „wszystkie skróty” z HGB (decyzja 8 w [#56], 09.12.2026). Kontrola tą samą metodą co model jest podawana obok.
+
 ## Otwarte
 
-- **Gdzie liczymy poprzeczkę** (decyzja 7 w [#56]): na całej puli nie da się jej przejść, a w oknie dat jest mało ukrytych. Propozycja: okno dat z przedziałem bootstrap po pacjentach.
-- **Która kontrola jest poprzeczką** (decyzja 8): wyniki z [`kontrole/`](kontrole/README.md) przemawiają za HGB, bo regresja zaniża skrót okresu badań.
-- **Wzorzec braków: skrót czy częściowo sygnał** (decyzja 9).
+- **Przedział bootstrap w oknie dat i wybór najsilniejszej kontroli** trzeba jeszcze dopisać do `ocena/`, przed pierwszym modelem.
+- **Dalsze decyzje przy modelowaniu** ([#61]): cechy niemierzone przed 2016 (6), wzorzec braków jako skrót czy sygnał (9), strojenie (10), test 50/50 (12).
 
 [#29]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/29
 [#30]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/30
@@ -54,3 +56,4 @@ Kontrole liczą się ok. 30 s, a drugie uruchomienie daje identyczne pliki. Wari
 [#50]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/50
 [#55]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/55
 [#56]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/56
+[#61]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/61
