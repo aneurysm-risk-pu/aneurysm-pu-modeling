@@ -1,0 +1,69 @@
+{
+  "modele": [
+    "losowy ranking",
+    "kontrola: wiek i płeć",
+    "kontrola: liczba badań",
+    "kontrola: okres badań",
+    "kontrola: wzorzec braków",
+    "kontrola: wszystkie skróty",
+    "kontrola: wzorzec braków (HGB)",
+    "kontrola: wszystkie skróty (HGB)"
+  ],
+  "uklady": [
+    "roboczy_0",
+    "roboczy_1",
+    "roboczy_2",
+    "roboczy_3"
+  ],
+  "ziarna_ukrywania": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "etap2": {
+    "wariant": "foldy5_ukryci30",
+    "liczba_foldow": 5,
+    "udzial_ukrytych": 0.3,
+    "regula_profilu": "mediana"
+  },
+  "ustawienia": {
+    "Q": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "Q_GLOWNE": 0.05,
+    "MIN_UKRYTYCH_W_GRUPIE": 5,
+    "MIN_KOR_W_GRUPIE": 20,
+    "ZIARNO_LOSOWEGO_RANKINGU": 1000,
+    "REGRESJA": {
+      "C": 1.0,
+      "max_iter": 1000
+    },
+    "HGB": {
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "random_state": 0
+    }
+  },
+  "wejscie": {
+    "odcisk_danych_sha256": "5533b2a275e4a82a",
+    "odcisk_przydzialu_sha256": "8b1e6b58b3c73ea2",
+    "ukryci_pacjenci.csv": "ccc68114872a0bfe",
+    "grupy_brakow_pacjenci.csv": "df40e9950461d58c",
+    "imputacja_38.json": "8a918bc2d56e8d25"
+  },
+  "liczebnosci": {
+    "pacjenci_foldow_roboczych": 32488,
+    "chorzy": 1305,
+    "KOR": 31183
+  },
+  "wersje": {
+    "python": "3.9.6",
+    "sklearn": "1.6.1",
+    "pandas": "2.3.3",
+    "numpy": "2.0.2"
+  }
+}
