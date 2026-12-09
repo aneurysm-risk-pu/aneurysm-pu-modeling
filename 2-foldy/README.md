@@ -1,6 +1,6 @@
 # Etap 2: foldy, listy ukrytych i imputacja
 
-Z wyniku etapu 1 robi zamrożony przydział pacjentów do foldów, stałe listy ukrytych chorych, grupy pacjentów o podobnych brakach i foldy po imputacji MICE. Kod przeniesiony z `aneurysm-data` w zadaniu [#54], z gałęzi `sprint6-dm-lk` ([f45008c][zrodlo]): podział i listy ukrytych z zadań [#36]–[#40] (Adrian, gałąź `26_11_Meredyk4`), imputacja, standaryzacja i grupy braków z [#47]–[#51] (opis wyników: [`47_51_wyniki.md`][wyniki4751]).
+Z wyniku etapu 1 robi zamrożony przydział pacjentów do foldów, stałe listy ukrytych chorych, grupy pacjentów o podobnych brakach, foldy po imputacji MICE i profil pacjenta (jeden wiersz na pacjenta). Kod przeniesiony z `aneurysm-data` w zadaniu [#54], z gałęzi `sprint6-dm-lk` ([f45008c][zrodlo]): podział i listy ukrytych z zadań [#36]–[#40] (Adrian, gałąź `26_11_Meredyk4`), imputacja, standaryzacja i grupy braków z [#47]–[#51] (opis wyników: [`47_51_wyniki.md`][wyniki4751]).
 
 Opis funkcji i zasad korzystania z wyników etapu: [`docs/2-foldy.md`](../docs/2-foldy.md).
 
@@ -15,6 +15,7 @@ python 2-foldy/tests/test_podzial.py
 python 2-foldy/tests/test_imputacja_standaryzacja.py
 python 2-foldy/tests/test_grupy_brakow.py
 python 2-foldy/tests/test_parametry.py
+python 2-foldy/tests/test_profil.py
 ```
 
 - `--zamroz` zapisuje przydział i listy ukrytych od nowa. Potrzebny przy pierwszym uruchomieniu i po każdej zmianie `rekordy.csv`.
@@ -84,6 +85,8 @@ Rozstęp między foldami wynosi 0,03 pp dla udziału chorych, 0,6 pp dla chorych
 
 Na starym wejściu MICE uzupełniało w ocenie 12% komórek KOR i 24–27% komórek NEURO. Po imputacji nie ma braków ani wartości ujemnych, a każdy pacjent foldów 0–3 jest w ocenie dokładnie raz.
 
+**6. Profil pacjenta.** Model ocenia pacjenta, a pacjent ma od 1 do 7 rekordów, więc rekordy po imputacji łączymy w jeden wiersz: mediana każdej z 38 cech ([#30], decyzja 11). `wczytaj_profil(nazwa)` liczy profil przy odczycie, osobno dla treningu i oceny układu, z zamrożonych foldów po imputacji. W każdym układzie roboczym to 24 366 pacjentów treningu i 8 122 pacjentów oceny, bez braków. Pozostałe reguły (`srednia`, `ostatni`, `pierwszy_rekord`) służą do analizy wrażliwości.
+
 ## Funkcje dla etapu 3
 
 Etap 3 czyta wyniki tylko przez pakiet `etap2` (`2-foldy/etap2/__init__.py`):
@@ -101,6 +104,7 @@ import etap2
 | `uklady(rekordy, test_koncowy=False)` | układy robocze `Uklad(nazwa, fold_oceny, trening, ocena)` z pozycjami rekordów; układ końcowy tylko z flagą. Każdy układ sprawdza rozłączność pacjentów i `custom_id` oraz pochodzenie foldów |
 | `foldy_wewnetrzne(rekordy, pacjenci_treningu, liczba=3, ziarno=42)` | pary (pacjenci treningu, pacjenci walidacji) do strojenia, tą samą metodą i z tymi samymi warstwami |
 | `wczytaj_ukrytych(test_koncowy=False)` | `seed`, `patient_id`, `fold`; ostatni fold tylko z flagą |
+| `wczytaj_profil(nazwa, zestaw="38", regula="mediana")` | (trening, ocena) układu jako profil pacjenta: jeden wiersz na pacjenta, mediana jego rekordów po imputacji ([#30]); `profil(rekordy)` liczy to samo dla dowolnych rekordów |
 | `wczytaj_uklad(nazwa, zestaw="38")` | (trening, ocena) po imputacji, po sprawdzeniu przydziału i odcisku plików; `"koncowy"` tylko z `test_koncowy=True` |
 | `uzupelnione(rekordy, czesc)` | maska: które wartości w części po imputacji wpisało MICE |
 | `imputuj_zestaw(cechy, zestaw)` | imputacja innego zestawu cech (np. z [#49]) w zamrożonych układach |
@@ -153,6 +157,7 @@ import etap2
 8. **Grupy braków** ([#50]): reguła bez etykiety. 36 badań tworzy 8 bloków zlecanych razem, a blok jest wykonany, jeśli choć jedna jego cecha była zmierzona w którymkolwiek rekordzie pacjenta. Ta część reguły zależy od [#30] (jak łączymy rekordy pacjenta). Do czasu decyzji zostaje jak w źródle.
 9. **Standaryzacja dla modeli** ([#51]) dopasowuje się tylko na treningu. Modele drzewiaste jej nie potrzebują.
 10. **Diagnostyka nie jest częścią tego etapu** (03.12.2026, [#54]): ocena imputacji ([#48]), różnice w brakach ([#49]), a później [#41] i [#45]. Nie tworzy wyniku etapu, tylko służy do czytania modeli. Zespół przygotuje ją osobno, czytając wyniki przez funkcje `etap2`.
+11. **Profil pacjenta to mediana cech z rekordów po imputacji** ([#30], 09.12.2026). Jest w etapie 2, bo to ostatni krok przygotowania danych: modele i kontrole etapu 3 dostają gotowy wiersz na pacjenta. Mediana jest odporna na pojedynczy nietypowy wynik, a każdy pacjent waży w treningu tyle samo, niezależnie od liczby rekordów. Uzasadnienie i porównanie reguł: `docs/sprints/sprint6/zadania/30_profil_pacjenta.md` w `aneurysm-data`.
 
 ## Zgodność z `aneurysm-data`
 

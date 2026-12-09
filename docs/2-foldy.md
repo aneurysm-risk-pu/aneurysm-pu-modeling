@@ -44,6 +44,10 @@ Wyniki są zapisywane jako osobne pliki treningowe i oceny w `data/processed/fol
 
 Imputacja zachowuje jednostki badań. Modele, które wymagają standaryzacji, mogą użyć `standaryzuj_fold(X_trening, X_ocena)` albo `z_standaryzacja(model)`. W obu przypadkach parametry skalera są dopasowywane tylko na treningu; część oceny jest wyłącznie transformowana. Modele drzewiaste zwykle nie wymagają tego kroku.
 
+## Profil pacjenta
+
+Modele oceniają pacjentów, a nie rekordy. `wczytaj_profil(nazwa)` zwraca dla układu parę (trening, ocena), w której każdy pacjent ma jeden wiersz: medianę każdej cechy z jego rekordów po imputacji (#30). Profil liczy się przy odczycie z zamrożonych foldów, osobno dla treningu i oceny, więc nie łączy informacji między nimi. Reguła jest ustawieniem `REGULA_PROFILU` w `config.py`; inne reguły (`srednia`, `ostatni`, `pierwszy_rekord`) podaje się parametrem `regula`.
+
 ## Uruchamianie i testy
 
 Z katalogu głównego repozytorium:
@@ -54,6 +58,7 @@ python 2-foldy/tests/test_podzial.py
 python 2-foldy/tests/test_imputacja_standaryzacja.py
 python 2-foldy/tests/test_grupy_brakow.py
 python 2-foldy/tests/test_parametry.py
+python 2-foldy/tests/test_profil.py
 ```
 
 `python 2-foldy/uruchom.py` uruchamia pełny etap z imputacją. `--test-koncowy` jawnie wybiera układ końcowy; należy go użyć dopiero do końcowej oceny. Testy podziału sprawdzają między innymi rozłączność układów roboczych, blokadę foldu testowego, zamrażanie i odtwarzalność list ukrytych.

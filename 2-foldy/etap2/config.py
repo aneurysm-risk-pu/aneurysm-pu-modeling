@@ -93,6 +93,9 @@ ZIARNO_MICE = 42
 MICE = {"max_iter": 7, "n_estimators": 78, "max_depth": 10}
 ZESTAW_CECH = "38"                         # domyślny zestaw: wszystkie cechy z rekordy.csv
 
+# Profil pacjenta (#30): jak łączymy rekordy pacjenta po imputacji w jeden wiersz.
+REGULA_PROFILU = "mediana"
+
 # Grupy braków (#50): bloki badań zlecanych razem (4-pu-setup/opcje_fakty.py w aneurysm-data).
 # Reguła „blok wykonany choć raz w którymkolwiek rekordzie pacjenta” zależy od #30.
 BLOKI = {

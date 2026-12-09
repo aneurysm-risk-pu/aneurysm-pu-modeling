@@ -1,7 +1,7 @@
 """
 Etap 2 dla modelowania: jedno miejsce, z którego etap 3 czyta przydział do foldów, układy, foldy
-wewnętrzne, listy ukrytych chorych, foldy po imputacji, uzupełnione wartości, standaryzację i grupy
-braków. Fold testowy jest dostępny tylko po jawnym test_koncowy=True.
+wewnętrzne, listy ukrytych chorych, foldy po imputacji, profil pacjenta, uzupełnione wartości,
+standaryzację i grupy braków. Fold testowy jest dostępny tylko po jawnym test_koncowy=True.
 
     import sys
     sys.path.insert(0, "2-foldy")                         # uruchamiane z katalogu głównego repo
@@ -11,6 +11,7 @@ braków. Fold testowy jest dostępny tylko po jawnym test_koncowy=True.
     ukryci = etap2.wczytaj_ukrytych()                     # seed, patient_id, fold (foldy robocze)
     for uklad in etap2.uklady(rekordy):                   # układy robocze (domyślnie 4)
         trening, ocena = etap2.wczytaj_uklad(uklad.nazwa)            # po imputacji, 38 cech
+        X_tr, X_oc = etap2.wczytaj_profil(uklad.nazwa)               # profil: mediana na pacjenta (#30)
         wpisane = etap2.uzupelnione(rekordy, ocena)                  # które wartości wpisało MICE
         for pacjenci_tr, pacjenci_wal in etap2.foldy_wewnetrzne(rekordy, trening["patient_id"].unique()):
             ...                                                      # strojenie wewnątrz treningu
@@ -24,6 +25,7 @@ Szczegóły: 2-foldy/README.md.
 from .config import BLOKI, KOL_DATA, KOL_ETYKIETA, KOL_PACJENT, KOL_REKORD, META, ZESTAW_CECH
 from .grupy_brakow import wczytaj_grupy_brakow
 from .imputacja import imputuj_uklady, uzupelnione, wczytaj_uklad
+from .profil import profil, wczytaj_profil
 from .podzial import Uklad, foldy_wewnetrzne, kolumny_cech, uklady, wczytaj_przydzial, wczytaj_rekordy
 from .standaryzacja import standaryzuj_fold, z_standaryzacja
 from .ukrywanie import wczytaj_ukrytych
@@ -41,5 +43,5 @@ __all__ = [
     "BLOKI", "KOL_DATA", "KOL_ETYKIETA", "KOL_PACJENT", "KOL_REKORD", "META", "ZESTAW_CECH",
     "Uklad", "wczytaj_rekordy", "kolumny_cech", "wczytaj_przydzial", "uklady", "foldy_wewnetrzne",
     "wczytaj_ukrytych", "wczytaj_uklad", "uzupelnione", "imputuj_zestaw",
-    "standaryzuj_fold", "z_standaryzacja", "wczytaj_grupy_brakow",
+    "standaryzuj_fold", "z_standaryzacja", "wczytaj_grupy_brakow", "profil", "wczytaj_profil",
 ]
