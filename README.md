@@ -9,7 +9,7 @@ Czysta wersja całej ścieżki: od surowych danych, przez preprocessing i podzia
 | 0. Surowe dane | `data/raw/` | — | `kor_merged_aggregated_1W_mean.csv`, `neuro_merged_aggregated_1W_mean.csv` |
 | 1. Preprocessing | `1-preprocessing/` | `data/raw/` | `data/interim/` |
 | 2. Foldy i imputacja | `2-foldy/` | `data/interim/` | `2-foldy/results/`, `data/processed/` |
-| 3. Modelowanie | `3-modelowanie/` | wyniki etapów 1 i 2 (przez pakiet `etap2`) | `3-modelowanie/results/`, `data/processed/modelowanie/` |
+| 3. Modelowanie | `3-modelowanie/` | wyniki etapów 1 i 2 (przez pakiet `etap2`) | `3-modelowanie/<folder>/results/`, `data/processed/modelowanie/` |
 
 Każdy etap ma w swoim folderze `README.md` z wejściem, wyjściem i podjętymi decyzjami (z linkami do zadań w `aneurysm-data`)
 
@@ -33,5 +33,5 @@ Każdy etap ma w swoim folderze `README.md` z wejściem, wyjściem i podjętymi 
 | `1-preprocessing/results/` | etap 1 | słownik synonimów nazw badań, podsumowanie kroków (liczby rekordów i pacjentów) | tak |
 | `2-foldy/results/` | etap 2 | zamrożony przydział pacjent → fold z meta (odcisk `rekordy.csv`, ustawienia, wersje), porównanie foldów, listy ukrytych chorych z meta, grupy o podobnych brakach, opis imputacji z odciskami układów | tak |
 | `data/processed/foldy_imputowane/<zestaw>/` | etap 2 | foldy po imputacji, osobno dla każdego zestawu cech (domyślnie `38/`): `roboczy_{0..3}_{trening,ocena}.parquet` (układ końcowy tylko po jawnym włączeniu) z kolumnami `patient_id`, `custom_id`, `examination_date`, `label` i cechami zestawu, oraz `opis_*.json`. Etap 3 czyta je przez funkcje z `2-foldy/etap2` | nie |
-| `3-modelowanie/results/` | etap 3 | ocena kontroli i modeli: podsumowania z ziaren, wyniki ziaren, miary układów, opis przebiegu z odciskami wejścia; bez identyfikatorów pacjentów | tak |
+| `3-modelowanie/*/results/` | etap 3 | ocena kontroli (`kontrole/`) i modeli: podsumowania z ziaren, wyniki ziaren, miary układów, opis przebiegu z odciskami wejścia; bez identyfikatorów pacjentów | tak |
 | `data/processed/modelowanie/` | etap 3 | predykcje dla pacjentów puli (`*_predykcje.parquet`) | nie |

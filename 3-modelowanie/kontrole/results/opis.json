@@ -1,11 +1,14 @@
 {
   "modele": [
     "losowy ranking",
-    "kontrola: wiek i płeć",
-    "kontrola: liczba badań",
-    "kontrola: okres badań",
-    "kontrola: wzorzec braków",
-    "kontrola: wszystkie skróty",
+    "kontrola: wiek i płeć (regresja)",
+    "kontrola: liczba badań (regresja)",
+    "kontrola: okres badań (regresja)",
+    "kontrola: wzorzec braków (regresja)",
+    "kontrola: wszystkie skróty (regresja)",
+    "kontrola: wiek i płeć (HGB)",
+    "kontrola: liczba badań (HGB)",
+    "kontrola: okres badań (HGB)",
     "kontrola: wzorzec braków (HGB)",
     "kontrola: wszystkie skróty (HGB)"
   ],
@@ -28,7 +31,7 @@
     "udzial_ukrytych": 0.3,
     "regula_profilu": "mediana"
   },
-  "ustawienia": {
+  "ocena": {
     "Q": [
       0.01,
       0.05,
@@ -38,15 +41,7 @@
     "MIN_UKRYTYCH_W_GRUPIE": 5,
     "MIN_KOR_W_GRUPIE": 20,
     "ZIARNO_LOSOWEGO_RANKINGU": 1000,
-    "REGRESJA": {
-      "C": 1.0,
-      "max_iter": 1000
-    },
-    "HGB": {
-      "max_iter": 300,
-      "learning_rate": 0.05,
-      "random_state": 0
-    }
+    "ziarno_modeli": 0
   },
   "wejscie": {
     "odcisk_danych_sha256": "5533b2a275e4a82a",
@@ -65,5 +60,16 @@
     "sklearn": "1.6.1",
     "pandas": "2.3.3",
     "numpy": "2.0.2"
+  },
+  "ustawienia_modeli": {
+    "regresja": {
+      "C": 1.0,
+      "max_iter": 1000
+    },
+    "HGB": {
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "random_state": 0
+    }
   }
 }

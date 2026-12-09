@@ -1,6 +1,7 @@
 """
 Wspólna funkcja oceny (#33) i oceny bez skrótów (#29). Przeniesione z aneurysm-data (gałąź
 pu-modeling-sprint6-lk, 5-modelowanie/ocena.py, 50af72c, i 6-modelowanie-etap3 na etap3-modelowanie-lk).
+W pipeline'ie: 3-modelowanie/ocena/miary.py.
 
 Pula oceny w układzie = pacjenci z części oceny, których model widzi jako nieoznaczonych: wszyscy KOR
 i ukryci chorzy. Widoczni chorzy z części oceny nie wchodzą do puli.
