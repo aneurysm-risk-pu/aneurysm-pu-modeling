@@ -1,12 +1,12 @@
 """
-Przebieg etapu 3: dowolna lista modeli (kontrole i modele właściwe) w każdym układzie roboczym i dla każdej
-listy ukrytych, oceniana tą samą funkcją oceny.
+Przebieg etapu 3: dowolna lista modeli w każdym układzie roboczym i dla każdej listy ukrytych, oceniana
+tą samą funkcją oceny. Pakiet nie zna konkretnych modeli: dostaje je jako listę Model(...).
 
 W układzie (trening = foldy robocze bez jednego, ocena = ten jeden fold) i dla ziarna ukrywania:
   1. etykieta treningu: 1 = widoczny chory, 0 = KOR i ukryci chorzy z foldów treningu (dane.py);
   2. pula oceny: KOR i ukryci chorzy z foldu oceny;
   3. model uczy się na pacjentach treningu i daje jeden wynik każdemu pacjentowi puli;
-  4. miary: RecallHidden@q i AUC na całej puli oraz RecallHidden@5% bez części skrótów (ocena.miary).
+  4. miary: RecallHidden@q i AUC na całej puli oraz RecallHidden@5% bez części skrótów (miary.miary).
 
 Wynik ziarna łączy foldy robocze (PLAN_MODELOWANIA §13.3). W podsumowaniu pokazujemy średnią i zakres
 z ziaren. Fold testowy nie jest używany.
@@ -14,6 +14,7 @@ z ziaren. Fold testowy nie jest używany.
 
 import json
 import platform
+from typing import Callable, NamedTuple, Optional
 
 import numpy as np
 import pandas as pd
@@ -26,26 +27,44 @@ from etap2.podzial import odcisk_pliku
 
 from . import config
 from .dane import etykieta_treningu, pacjenci_robocze, pula_oceny
-from .kontrole import zestawy_cech
-from .ocena import MIARY, miary, polacz
+from .miary import MIARY, miary, polacz
+
+
+class Model(NamedTuple):
+    """Model w przebiegu: nazwa, skąd bierze cechy i jak go zbudować.
+
+    cechy: "profil" (profil pacjenta z etapu 2, 38 cech po imputacji), nazwa zestawu przekazanego do
+    przebieg(zestawy=...) albo None (losowy ranking, budowa niepotrzebna).
+    budowa: funkcja (ziarno) -> nowy estymator z fit i predict_proba; ziarno to [ziarno modeli, ziarno
+    ukrywania, fold oceny], więc model losowy różni się między układami, a drugie uruchomienie daje to samo."""
+    nazwa: str
+    cechy: Optional[str]
+    budowa: Optional[Callable] = None
+
+
+LOSOWY = Model("losowy ranking", None)
 
 
 def _pacjenci(rekordy: pd.DataFrame, pozycje) -> pd.Index:
     return pd.Index(np.sort(rekordy[KOL_PACJENT].iloc[pozycje].unique()), name=KOL_PACJENT)
 
 
-def przebieg(modele: list, ziarno_modeli: int = 0, postep=None) -> tuple:
+def przebieg(modele: list, zestawy: Optional[Callable] = None, ziarno_modeli: int = 0, postep=None) -> tuple:
     """(miary: model × ziarno × układ, predykcje: model × ziarno × pacjent puli, opis wejścia i ustawień).
 
-    modele: lista kontrole.Model. Model z cechy="profil" dostaje profil pacjenta z etapu 2
-    (etap2.wczytaj_profil), model kontrolny swój zestaw cech, a model z cechy=None jest losowym rankingiem."""
+    modele: lista Model. cechy="profil" daje profil pacjenta z etapu 2 (etap2.wczytaj_profil), cechy=None
+    losowy ranking, a inna nazwa zestaw z `zestawy`.
+    zestawy: funkcja (rekordy pacjentów foldów roboczych przed imputacją) -> {nazwa: cechy na pacjenta};
+    tak dostają swoje cechy modele kontrolne."""
     rekordy = etap2.wczytaj_rekordy()
     przydzial, meta = etap2.wczytaj_przydzial()
     ukryci = etap2.wczytaj_ukrytych()                          # tylko foldy robocze
     uklady = etap2.uklady(rekordy, przydzial)                  # tylko układy robocze
     pac = pacjenci_robocze(rekordy, przydzial)
     etykieta = pac["label"]
-    kontrole = zestawy_cech(rekordy[rekordy[KOL_PACJENT].isin(pac.index)])
+    dodatkowe = zestawy(rekordy[rekordy[KOL_PACJENT].isin(pac.index)]) if zestawy else {}
+    brak = {m.cechy for m in modele} - set(dodatkowe) - {"profil", None}
+    assert not brak, f"brak zestawów cech: {brak}"
     ziarna = sorted(int(z) for z in ukryci["seed"].unique())
     z_profilem = any(m.cechy == "profil" for m in modele)
 
@@ -54,7 +73,7 @@ def przebieg(modele: list, ziarno_modeli: int = 0, postep=None) -> tuple:
         p_tr, p_oc = _pacjenci(rekordy, uklad.trening), _pacjenci(rekordy, uklad.ocena)
         assert set(pac.loc[p_oc, "fold"]) == {uklad.fold_oceny}
         assert uklad.fold_oceny not in set(pac.loc[p_tr, "fold"])
-        cechy = dict(kontrole)
+        cechy = dict(dodatkowe)
         if z_profilem:
             X_tr, X_oc = etap2.wczytaj_profil(uklad.nazwa)
             assert X_tr.index.equals(p_tr) and X_oc.index.equals(p_oc), f"{uklad.nazwa}: profil inny niż układ"
@@ -88,11 +107,10 @@ def przebieg(modele: list, ziarno_modeli: int = 0, postep=None) -> tuple:
         "ziarna_ukrywania": ziarna,
         "etap2": {"wariant": config2.WARIANT, "liczba_foldow": config2.LICZBA_FOLDOW,
                   "udzial_ukrytych": config2.UDZIAL_UKRYTYCH, "regula_profilu": config2.REGULA_PROFILU},
-        "ustawienia": {"Q": list(config.Q), "Q_GLOWNE": config.Q_GLOWNE,
-                       "MIN_UKRYTYCH_W_GRUPIE": config.MIN_UKRYTYCH_W_GRUPIE,
-                       "MIN_KOR_W_GRUPIE": config.MIN_KOR_W_GRUPIE,
-                       "ZIARNO_LOSOWEGO_RANKINGU": config.ZIARNO_LOSOWEGO_RANKINGU,
-                       "REGRESJA": config.REGRESJA, "HGB": config.HGB},
+        "ocena": {"Q": list(config.Q), "Q_GLOWNE": config.Q_GLOWNE,
+                  "MIN_UKRYTYCH_W_GRUPIE": config.MIN_UKRYTYCH_W_GRUPIE,
+                  "MIN_KOR_W_GRUPIE": config.MIN_KOR_W_GRUPIE,
+                  "ZIARNO_LOSOWEGO_RANKINGU": config.ZIARNO_LOSOWEGO_RANKINGU, "ziarno_modeli": ziarno_modeli},
         "wejscie": {"odcisk_danych_sha256": meta["odcisk_danych_sha256"],
                     "odcisk_przydzialu_sha256": meta["odcisk_przydzialu_sha256"],
                     **{plik: odcisk_pliku(config2.WYNIKI / plik) for plik in
@@ -134,18 +152,15 @@ def przewaga(z: pd.DataFrame, model: str, kontrola: str) -> pd.DataFrame:
     return pd.DataFrame({"średnio": d.mean(), "najmniej": d.min(), "najwięcej": d.max()})
 
 
-def zapisz(m: pd.DataFrame, predykcje: pd.DataFrame, opis: dict, nazwa: str,
-           wyniki=None, katalog_predykcji=None) -> None:
-    """Miary i podsumowania (bez identyfikatorów pacjentów) do `wyniki`, predykcje dla pacjentów poza gitem.
-    Pliki nie mają znaczników czasu, więc drugie uruchomienie daje identyczne."""
-    wyniki = config.WYNIKI if wyniki is None else wyniki
-    katalog_predykcji = config.PREDYKCJE if katalog_predykcji is None else katalog_predykcji
+def zapisz(m: pd.DataFrame, predykcje: pd.DataFrame, opis: dict, wyniki, katalog_predykcji, nazwa: str) -> None:
+    """Miary i podsumowania (bez identyfikatorów pacjentów) do `wyniki`, predykcje dla pacjentów do
+    `katalog_predykcji` jako <nazwa>_predykcje.parquet (config.katalogi daje oba katalogi). Pliki nie mają
+    znaczników czasu, więc drugie uruchomienie daje identyczne."""
     wyniki.mkdir(parents=True, exist_ok=True)
     katalog_predykcji.mkdir(parents=True, exist_ok=True)
     z = wyniki_ziaren(m)
-    m.round(10).to_csv(wyniki / f"{nazwa}_miary_przebiegow.csv", index=False)
-    z.round(10).to_csv(wyniki / f"{nazwa}_wyniki_ziaren.csv", index=False)
-    podsumuj(z).round(10).to_csv(wyniki / f"{nazwa}_podsumowanie.csv")
-    (wyniki / f"{nazwa}_opis.json").write_text(json.dumps(opis, ensure_ascii=False, indent=2) + "\n",
-                                               encoding="utf-8")
+    m.round(10).to_csv(wyniki / "miary_przebiegow.csv", index=False)
+    z.round(10).to_csv(wyniki / "wyniki_ziaren.csv", index=False)
+    podsumuj(z).round(10).to_csv(wyniki / "podsumowanie.csv")
+    (wyniki / "opis.json").write_text(json.dumps(opis, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     predykcje.to_parquet(katalog_predykcji / f"{nazwa}_predykcje.parquet", index=False)

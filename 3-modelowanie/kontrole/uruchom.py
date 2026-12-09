@@ -1,39 +1,43 @@
 """
-Etap 3, część „ocena”: modele kontrolne, czyli poprzeczka dla modeli etapu 3. Z katalogu głównego repo:
+Modele kontrolne, czyli poprzeczka dla modeli etapu 3 (#31). Z katalogu głównego repo:
 
-    python 3-modelowanie/uruchom.py
+    python 3-modelowanie/kontrole/uruchom.py
 
-Liczy losowy ranking i kontrole (#31) w każdym układzie roboczym i dla każdej listy ukrytych, ocenia je
-wspólną funkcją oceny i zapisuje:
-  - 3-modelowanie/results/kontrole_*.csv, kontrole_opis.json   (w gicie, bez identyfikatorów pacjentów),
-  - data/processed/modelowanie/kontrole_predykcje.parquet      (poza gitem, wyniki dla pacjentów).
+Liczy losowy ranking i każdy zestaw skrótów z regresją i z HGB we wszystkich układach roboczych i dla
+wszystkich list ukrytych, ocenia je wspólną oceną (3-modelowanie/ocena) i zapisuje:
+  - 3-modelowanie/kontrole/results/            (w gicie, bez identyfikatorów pacjentów),
+  - data/processed/modelowanie/kontrole/       (poza gitem, wyniki dla pacjentów puli).
 
 Wariant etapu 2 (ETAP2_FOLDY, ETAP2_UDZIAL_UKRYTYCH) zapisuje się poza gitem, obok wyniku etapu 2.
-Drugie uruchomienie daje identyczne pliki. Zasady oceny: docs/3-modelowanie.md.
+Drugie uruchomienie daje identyczne pliki.
 """
 
 import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+FOLDER = Path(__file__).resolve().parent
+sys.path.insert(0, str(FOLDER.parent))
 
 import pandas as pd  # noqa: E402
 
-from etap3 import config  # noqa: E402
-from etap3.kontrole import KONTROLE  # noqa: E402
-from etap3.przebieg import podsumuj, przebieg, wyniki_ziaren, zapisz  # noqa: E402
+from ocena import config  # noqa: E402
+from ocena.przebieg import podsumuj, przebieg, wyniki_ziaren, zapisz  # noqa: E402
+from kontrole.cechy import zestawy_cech  # noqa: E402
+from kontrole.modele import KONTROLE, USTAWIENIA  # noqa: E402
 from etap2 import config as config2  # noqa: E402
 from etap2.podzial import sciezka_do_zapisu  # noqa: E402
 
 
 def main() -> None:
     start = time.time()
+    wyniki, predykcje_dir = config.katalogi(FOLDER)
     print(f"[0] Etap 2: foldy {config2.LICZBA_FOLDOW} (robocze {config2.LICZBA_FOLDOW - 1}), ukryci chorzy "
-          f"{config2.UDZIAL_UKRYTYCH:.0%}; wyniki w {sciezka_do_zapisu(config.WYNIKI)}")
+          f"{config2.UDZIAL_UKRYTYCH:.0%}; wyniki w {sciezka_do_zapisu(wyniki)}")
     print(f"[1] Kontrole ({len(KONTROLE)}) w układach roboczych × listach ukrytych:")
-    m, predykcje, opis = przebieg(KONTROLE, postep=print)
-    zapisz(m, predykcje, opis, "kontrole")
+    m, predykcje, opis = przebieg(KONTROLE, zestawy=zestawy_cech, postep=print)
+    opis["ustawienia_modeli"] = USTAWIENIA
+    zapisz(m, predykcje, opis, wyniki, predykcje_dir, "kontrole")
 
     s = podsumuj(wyniki_ziaren(m))
     pd.set_option("display.width", 250)

@@ -1,11 +1,11 @@
 """
-Testy funkcji oceny (#33, 3-modelowanie/etap3/ocena.py) na małych, ręcznie policzonych przykładach. Nie potrzebują danych.
+Testy funkcji oceny (#33, 3-modelowanie/ocena/miary.py) na małych, ręcznie policzonych przykładach. Nie potrzebują danych.
 
 Siedem pierwszych testów przeniesiono bez zmian z aneurysm-data (pu-modeling-sprint6-lk,
 5-modelowanie/tests/test_modelowanie.py). Testów układów foldów i list ukrytych nie przenosimy: te części
 liczy teraz etap 2 i ma na nie własne testy (2-foldy/tests/test_podzial.py).
 
-Uruchomienie z katalogu głównego: python 3-modelowanie/tests/test_ocena.py
+Uruchomienie z katalogu głównego: python 3-modelowanie/ocena/tests/test_miary.py
 """
 
 import sys
@@ -14,9 +14,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from etap3.ocena import ocena_w_grupach, polacz, recall_hidden, recall_w_grupach  # noqa: E402
+from ocena.miary import ocena_w_grupach, polacz, recall_hidden, recall_w_grupach  # noqa: E402
 
 # Pula 10 pacjentów A..J, wynik malejący od A do J; ukryci: B i E.
 PULA = pd.Series(np.linspace(1.0, 0.1, 10), index=list("ABCDEFGHIJ"))
