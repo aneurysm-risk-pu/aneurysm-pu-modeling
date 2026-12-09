@@ -11,7 +11,7 @@ Czysta wersja całej ścieżki: od surowych danych, przez preprocessing i podzia
 | 2. Foldy i imputacja | `2-foldy/` | `data/interim/` | `2-foldy/results/`, `data/processed/` |
 | 3. Modelowanie | `3-modelowanie/` | wyniki etapów 1 i 2 | `results/` |
 
-Każdy etap ma w swoim folderze `README.md` z wejściem, wyjściem i podjętymi decyzjami (z linkami do zadań w `aneurysm-data`).
+Każdy etap ma w swoim folderze `README.md` z wejściem, wyjściem i podjętymi decyzjami (z linkami do zadań w `aneurysm-data`)
 
 ## Zasady przenoszenia etapu
 
@@ -31,6 +31,6 @@ Każdy etap ma w swoim folderze `README.md` z wejściem, wyjściem i podjętymi 
 | `data/interim/rekordy.csv` | etap 1 | jeden wiersz = jeden rekord tygodniowy: `patient_id`, `custom_id`, `examination_date`, `label` (1 = NEURO, 0 = KOR), `patient_age`, `patient_sex`, 36 badań; brak wartości = puste pole. Ten sam układ co `aneurysm_sgkf_input.csv` w `aneurysm-data` | nie |
 | `data/interim/nazwy_badan.csv` | etap 1 | te same rekordy co `rekordy.csv`: `patient_id`, `custom_id`, `examination_date`, `label` i kolumny 0/1 dla nazw zleconych badań | nie |
 | `1-preprocessing/results/` | etap 1 | słownik synonimów nazw badań, podsumowanie kroków (liczby rekordów i pacjentów) | tak |
-| `2-foldy/results/` | etap 2 | przydział pacjent → fold, listy ukrytych chorych, zestawy cech, grupy o podobnych brakach, odciski imputacji | tak |
-| `data/processed/foldy_imputowane/` | etap 2 | foldy po imputacji: `patient_id`, `custom_id`, `examination_date`, `label` i 38 cech | nie |
+| `2-foldy/results/` | etap 2 | zamrożony przydział pacjent → fold z meta (odcisk `rekordy.csv`, ustawienia, wersje), porównanie foldów, listy ukrytych chorych z meta, grupy o podobnych brakach, opis imputacji z odciskami układów | tak |
+| `data/processed/foldy_imputowane/<zestaw>/` | etap 2 | foldy po imputacji, osobno dla każdego zestawu cech (domyślnie `38/`): `roboczy_{0..3}_{trening,ocena}.parquet` (układ końcowy tylko po jawnym włączeniu) z kolumnami `patient_id`, `custom_id`, `examination_date`, `label` i cechami zestawu, oraz `opis_*.json`. Etap 3 czyta je przez funkcje z `2-foldy/etap2` | nie |
 | `results/` | etap 3 | wyniki oceny i logi | nie |

@@ -1,0 +1,26 @@
+{
+  "udzial_ukrytych": 0.3,
+  "ziarna": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "regula_zaokraglenia": "round(udzial * liczba chorych w foldzie)",
+  "losowanie": "numpy.random.default_rng(SeedSequence([ziarno, fold])), bez zwracania",
+  "foldy": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "fold_testowy": 4,
+  "odcisk_danych_sha256": "5533b2a275e4a82a",
+  "odcisk_przydzialu_sha256": "8b1e6b58b3c73ea2",
+  "odcisk_listy_sha256": "ccc68114872a0bfe",
+  "wersje": {
+    "numpy": "2.0.2"
+  }
+}
