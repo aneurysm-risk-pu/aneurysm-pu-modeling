@@ -22,11 +22,11 @@ Ostatni fold jest testowy (`fold_testowy(przydzial)`). Przy domyślnych pięciu 
 
 ## Ukrywanie
 
-Lista ukrytych jest losowana osobno w każdym foldzie i dla każdego ziarna, bez zwracania. Domyślne ustawienie to 50% ukrytych, pięć foldów i ziarna `0–4`; liczba ukrytych jest zaokrąglana regułą `round(udział × liczba chorych w foldzie)`. Przy niezmienionym przydziale losowanie zależy od pary `(ziarno, fold)`, więc wybór pozostałych foldów do treningu lub oceny nie zmienia maski. Zmiana liczby foldów lub samego przydziału zmienia pulę pacjentów i wymaga ponownego zamrożenia.
+Lista ukrytych jest losowana osobno w każdym foldzie i dla każdego ziarna, bez zwracania. Domyślne ustawienie to 30% ukrytych, pięć foldów i ziarna `0–4`; liczba ukrytych jest zaokrąglana regułą `round(udział × liczba chorych w foldzie)`. Przy niezmienionym przydziale losowanie zależy od pary `(ziarno, fold)`, więc wybór pozostałych foldów do treningu lub oceny nie zmienia maski. Zmiana liczby foldów lub samego przydziału zmienia pulę pacjentów i wymaga ponownego zamrożenia.
 
 Zamrożone listy obejmują wszystkie foldy i są powiązane odciskami z danymi oraz przydziałem. Domyślne `wczytaj_ukrytych()` udostępnia tylko foldy robocze. Lista foldu testowego jest zwracana dopiero przez `wczytaj_ukrytych(test_koncowy=True)`. Zmiana danych lub ustawień wymaga świadomego ponownego zamrożenia.
 
-Liczba foldów i udział ukrytych są parametrami etapu 2, a nie stałą częścią algorytmu. Domyślne wartości (`DOMYSLNA_LICZBA_FOLDOW = 5`, `DOMYSLNY_UDZIAL_UKRYTYCH = 0.50`) dają wynik główny w `2-foldy/results/`. Inne ustawienia liczy się jako wariant, bez edycji kodu:
+Liczba foldów i udział ukrytych są parametrami etapu 2, a nie stałą częścią algorytmu. Domyślne wartości (`DOMYSLNA_LICZBA_FOLDOW = 5`, `DOMYSLNY_UDZIAL_UKRYTYCH = 0.30`) dają wynik główny w `2-foldy/results/`. Inne ustawienia liczy się jako wariant, bez edycji kodu:
 
 ```bash
 python 2-foldy/uruchom.py --foldy 4 --udzial-ukrytych 0.4 --zamroz

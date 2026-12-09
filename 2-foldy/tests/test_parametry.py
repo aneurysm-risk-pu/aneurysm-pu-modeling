@@ -50,7 +50,7 @@ def test_domyslnie_piec_foldow_i_wynik_glowny():
                           "domyslny": config.WARIANT_DOMYSLNY, "wyniki": str(config.WYNIKI),
                           "glowne": str(config.WYNIKI_GLOWNE)}))
     """)
-    assert (w["foldy"], w["udzial"], w["domyslny"]) == (5, 0.5, True)
+    assert (w["foldy"], w["udzial"], w["domyslny"]) == (5, 0.3, True)
     assert w["wyniki"] == w["glowne"]
 
 
@@ -90,7 +90,7 @@ def test_ustawienia_domyslne_podane_jawnie_to_wynik_glowny():
     w = w_procesie("""
         from etap2 import config
         print(json.dumps({"domyslny": config.WARIANT_DOMYSLNY}))
-    """, ETAP2_FOLDY="5", ETAP2_UDZIAL_UKRYTYCH="0.50")
+    """, ETAP2_FOLDY="5", ETAP2_UDZIAL_UKRYTYCH="0.30")
     assert w["domyslny"]
 
 

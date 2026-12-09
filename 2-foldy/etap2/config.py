@@ -49,7 +49,7 @@ GRANICE_N_REK = [0, 1, 2, 4, np.inf]       # klasy liczby rekordów pacjenta: 1 
 ETYKIETY_N_REK = ["1", "2", "3-4", "5+"]
 
 # Ukrywanie chorych (#39, #59).
-DOMYSLNY_UDZIAL_UKRYTYCH = 0.50
+DOMYSLNY_UDZIAL_UKRYTYCH = 0.30
 ZIARNA_UKRYWANIA = (0, 1, 2, 3, 4)
 
 

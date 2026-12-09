@@ -9,7 +9,7 @@ Etap 2 jednym poleceniem, z katalogu głównego repo:
                                                # roboczych, ocena na foldzie testowym; tylko do końcowego testu
 
 Liczbę foldów i odsetek ukrytych można zmienić bez edycji kodu. Wariant inny niż domyślny (5 foldów,
-50% ukrytych) trafia do data/processed/warianty_etapu2/<nazwa>/ i nie nadpisuje wyniku głównego:
+30% ukrytych) trafia do data/processed/warianty_etapu2/<nazwa>/ i nie nadpisuje wyniku głównego:
 
     python 2-foldy/uruchom.py --foldy 4 --udzial-ukrytych 0.4 --zamroz   # pierwsze uruchomienie wariantu
     python 2-foldy/uruchom.py --foldy 4 --udzial-ukrytych 0.4            # kolejne: sprawdza zamrożenie
@@ -36,7 +36,7 @@ def argumenty(argv=None) -> argparse.Namespace:
     ap.add_argument("--foldy", type=int, default=None,
                     help="liczba foldów razem z testowym (domyślnie 5: 4 robocze i 1 testowy)")
     ap.add_argument("--udzial-ukrytych", type=float, default=None,
-                    help="odsetek chorych ukrywanych w każdym foldzie, np. 0.4 (domyślnie 0.5)")
+                    help="odsetek chorych ukrywanych w każdym foldzie, np. 0.4 (domyślnie 0.3)")
     return ap.parse_args(argv)
 
 
