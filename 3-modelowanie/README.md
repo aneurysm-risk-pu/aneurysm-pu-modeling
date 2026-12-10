@@ -6,7 +6,7 @@ Etap 3 uczy modele PU na zamrożonych wynikach etapów 1 i 2 i ocenia je wszystk
 |---|---|---|---|
 | [`ocena/`](ocena/README.md) | wspólna ocena: etykiety PU, pula oceny, miara RecallHidden@5%, oceny bez skrótów, przebieg dowolnej listy modeli, sprawdzian (najsilniejsza kontrola w oknie dat z przedziałem bootstrap) | danych z etapu 2 (bez modelu) | nie liczy niczego sama; zasady zmieniamy tylko świadomie, nowym przebiegiem wszystkich modeli |
 | [`kontrole/`](kontrole/README.md) | poprzeczka: małe modele, które widzą tylko skróty (okres, liczba i rodzaj badań, demografia), a nie wyniki badań | danych z etapu 2, regresja i HGB | raz dla danego etapu 2; od nowa tylko po zmianie danych, foldów, udziału ukrytych albo zasad oceny |
-| (następny) pierwszy model | regresja logistyczna na profilu pacjenta (38 cech) | profilu z etapu 2 | — |
+| [`regresja/`](regresja/README.md) | pierwszy model: regresja logistyczna na profilu pacjenta (38 cech), model odniesienia z analizą wrażliwości; sprawdzian: nie pobija | profilu z etapu 2 (wariant bez NEUT, %NEUT, NRBC i %NRBC z osobnej imputacji 34 cech) | po zmianie etapu 2 albo zasad oceny; nowe ustawienia to nowy, osobno zapisany wariant |
 
 Każdy model daje tylko ranking pacjentów puli. Pula, ukryci, miara i podzbiory bez skrótów są wspólne, więc wynik modelu porównujemy z zapisanymi wynikami kontroli w tym samym ziarnie, bez liczenia kontroli od nowa.
 
@@ -18,11 +18,15 @@ Z katalogu głównego, Python 3.9 i biblioteki z `requirements.txt`, po etapie 2
 
 ```bash
 python 3-modelowanie/kontrole/uruchom.py
+python 3-modelowanie/regresja/uruchom.py
 python 3-modelowanie/ocena/tests/test_miary.py
 python 3-modelowanie/ocena/tests/test_przebieg.py
 python 3-modelowanie/ocena/tests/test_sprawdzian.py
 python 3-modelowanie/kontrole/tests/test_kontrole.py
+python 3-modelowanie/regresja/tests/test_regresja.py
 ```
+
+Model liczymy po kontrolach, bo jego sprawdzian czyta ich zapisane wyniki. Regresja liczy się ok. 70 s (za pierwszym razem dodatkowo ok. 5,5 min imputacji zestawu 34 cech).
 
 Kontrole razem z przedziałami bootstrap liczą się ok. 40 s, a drugie uruchomienie daje identyczne pliki. Wariant etapu 2 (`ETAP2_FOLDY`, `ETAP2_UDZIAL_UKRYTYCH`, zob. [`docs/2-foldy.md`](../docs/2-foldy.md)) zapisuje się poza gitem, obok wyniku etapu 2, i nie nadpisuje wyniku głównego.
 

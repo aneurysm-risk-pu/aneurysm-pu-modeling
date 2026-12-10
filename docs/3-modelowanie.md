@@ -50,7 +50,8 @@ print(sprawdzian(predykcje, "regresja logistyczna (38 cech)"))
 print(porownanie(wyniki_ziaren(m), "regresja logistyczna (38 cech)", wczytaj_kontrole()[0], metoda="regresja"))
 ```
 
-- `cechy="profil"`: model dostaje profil pacjenta z etapu 2 (38 cech po imputacji, mediana). Inna nazwa to zestaw z `przebieg(zestawy=...)` (tak dostają cechy kontrole), a `None` to losowy ranking.
+- `cechy="profil"`: model dostaje profil pacjenta z etapu 2 (38 cech po imputacji, mediana). Inna nazwa to wariant profilu z `przebieg(profile=...)` albo zestaw z `przebieg(zestawy=...)` (tak dostają cechy kontrole), a `None` to losowy ranking.
+- Wariant profilu do analizy wrażliwości to `{nazwa: ustawienia etap2.wczytaj_profil}`, np. `profile={"profil pierwszy": {"regula": "pierwszy_rekord"}}` albo `{"zestaw": "34_bez_NEUT_NRBC"}` dla zestawu z `etap2.imputuj_zestaw`. Liczy się w każdym układzie osobno, tak jak profil domyślny, a nazwa wariantu trafia do `opis.json`. Pełny przykład z wariantami, sprawdzianem i współczynnikami: [`3-modelowanie/regresja/`](../3-modelowanie/regresja/README.md).
 - `budowa(ziarno)` zwraca nowy estymator z `fit` i `predict_proba`. `ziarno` to `[ziarno modeli, ziarno ukrywania, fold oceny]`, więc model losowy jest powtarzalny i różny w każdym układzie.
 - Modele wymagające standaryzacji opakowujemy w `etap2.z_standaryzacja(model)`: skaler uczy się tylko na treningu.
 - Przebieg sam pilnuje, że pula zawiera wszystkich ukrytych foldu oceny, że fold testowy nie jest używany i że wynik nie ma braków.

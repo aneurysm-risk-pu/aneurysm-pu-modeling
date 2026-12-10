@@ -1,0 +1,29 @@
+model,ocena,wynik modelu,najsilniejsza kontrola,kontrola,przewaga,przewaga min,przewaga max,kontrola tą samą metodą (regresja)
+regresja: wynik główny,R@5%,0.3826530612,kontrola: wszystkie skróty (HGB),0.9704081633,-0.587755102,-0.5943877551,-0.5790816326,0.7658163265
+regresja: wynik główny,R@5% okno dat,0.145681445,kontrola: wszystkie skróty (HGB),0.5729638752,-0.4272824302,-0.5,-0.375,0.4115763547
+regresja: wynik główny,R@5% grupy braków,0.3414123038,kontrola: wszystkie skróty (HGB),0.9125235295,-0.5711112258,-0.5807560137,-0.5490196079,0.7347524899
+regresja: wynik główny,R@5% grupy liczby rekordów,0.4226418161,kontrola: wszystkie skróty (HGB),0.9607260012,-0.5380841851,-0.5661016949,-0.5204081633,0.7697262149
+regresja: C=0.01,R@5%,0.3346938776,kontrola: wszystkie skróty (HGB),0.9704081633,-0.6357142857,-0.6607142857,-0.612244898,0.7658163265
+regresja: C=0.01,R@5% okno dat,0.1130706076,kontrola: wszystkie skróty (HGB),0.5729638752,-0.4598932676,-0.5416666667,-0.3333333334,0.4115763547
+regresja: C=0.01,R@5% grupy braków,0.3020175563,kontrola: wszystkie skróty (HGB),0.9125235295,-0.6105059732,-0.6288659793,-0.5841924398,0.7347524899
+regresja: C=0.01,R@5% grupy liczby rekordów,0.3457157785,kontrola: wszystkie skróty (HGB),0.9607260012,-0.6150102227,-0.6440677966,-0.5830618892,0.7697262149
+regresja: C=0.1,R@5%,0.362244898,kontrola: wszystkie skróty (HGB),0.9704081633,-0.6081632653,-0.6198979592,-0.5918367347,0.7658163265
+regresja: C=0.1,R@5% okno dat,0.1004679803,kontrola: wszystkie skróty (HGB),0.5729638752,-0.4724958949,-0.5416666667,-0.375,0.4115763547
+regresja: C=0.1,R@5% grupy braków,0.3232191729,kontrola: wszystkie skróty (HGB),0.9125235295,-0.5893043567,-0.6063829787,-0.5670103092,0.7347524899
+regresja: C=0.1,R@5% grupy liczby rekordów,0.3951559599,kontrola: wszystkie skróty (HGB),0.9607260012,-0.5655700413,-0.5898305085,-0.5402684564,0.7697262149
+regresja: C=10,R@5%,0.3846938776,kontrola: wszystkie skróty (HGB),0.9704081633,-0.5857142857,-0.5918367347,-0.5765306123,0.7658163265
+regresja: C=10,R@5% okno dat,0.1540147783,kontrola: wszystkie skróty (HGB),0.5729638752,-0.4189490969,-0.5,-0.3333333334,0.4115763547
+regresja: C=10,R@5% grupy braków,0.3441598676,kontrola: wszystkie skróty (HGB),0.9125235295,-0.5683636619,-0.5807560137,-0.5424836602,0.7347524899
+regresja: C=10,R@5% grupy liczby rekordów,0.4306158061,kontrola: wszystkie skróty (HGB),0.9607260012,-0.5301101951,-0.5559322034,-0.5136054422,0.7697262149
+regresja: class_weight=balanced,R@5%,0.3775510204,kontrola: wszystkie skróty (HGB),0.9704081633,-0.5928571429,-0.5994897959,-0.5892857143,0.7658163265
+regresja: class_weight=balanced,R@5% okno dat,0.1228243021,kontrola: wszystkie skróty (HGB),0.5729638752,-0.4501395731,-0.5333333333,-0.375,0.4115763547
+regresja: class_weight=balanced,R@5% grupy braków,0.3490045547,kontrola: wszystkie skróty (HGB),0.9125235295,-0.5635189749,-0.5738831615,-0.545751634,0.7347524899
+regresja: class_weight=balanced,R@5% grupy liczby rekordów,0.4272435552,kontrola: wszystkie skróty (HGB),0.9607260012,-0.533482446,-0.5402684564,-0.5244299674,0.7697262149
+regresja: profil pierwszy_rekord,R@5%,0.4443877551,kontrola: wszystkie skróty (HGB),0.9704081633,-0.5260204082,-0.5484693878,-0.5127551021,0.7658163265
+regresja: profil pierwszy_rekord,R@5% okno dat,0.1299917898,kontrola: wszystkie skróty (HGB),0.5729638752,-0.4429720854,-0.5666666667,-0.2916666667,0.4115763547
+regresja: profil pierwszy_rekord,R@5% grupy braków,0.3999317589,kontrola: wszystkie skróty (HGB),0.9125235295,-0.5125917706,-0.5223367697,-0.4964539007,0.7347524899
+regresja: profil pierwszy_rekord,R@5% grupy liczby rekordów,0.4658555205,kontrola: wszystkie skróty (HGB),0.9607260012,-0.4948704807,-0.5118644068,-0.4657980456,0.7697262149
+regresja: bez NEUT %NEUT NRBC %NRBC,R@5%,0.3678571429,kontrola: wszystkie skróty (HGB),0.9704081633,-0.6025510204,-0.6122448979,-0.5841836735,0.7658163265
+regresja: bez NEUT %NEUT NRBC %NRBC,R@5% okno dat,0.1166584565,kontrola: wszystkie skróty (HGB),0.5729638752,-0.4563054187,-0.5416666667,-0.375,0.4115763547
+regresja: bez NEUT %NEUT NRBC %NRBC,R@5% grupy braków,0.3325598866,kontrola: wszystkie skróty (HGB),0.9125235295,-0.579963643,-0.6028368794,-0.5635738831,0.7347524899
+regresja: bez NEUT %NEUT NRBC %NRBC,R@5% grupy liczby rekordów,0.4072207373,kontrola: wszystkie skróty (HGB),0.9607260012,-0.5535052639,-0.5694915254,-0.5407166123,0.7697262149

@@ -6,7 +6,7 @@ Wszystko, co trzeba ustalić przed pierwszym modelem, żeby jego wynik dało si�
 |---|---|
 | `dane.py` | etykiety PU w treningu i pula oceny; tabela pacjentów foldów roboczych (`w_oknie`, `n_rek`, grupa braków) |
 | `miary.py` | RecallHidden@q, AUC, oceny bez skrótów, łączenie foldów w wynik ziarna |
-| `przebieg.py` | `Model(nazwa, cechy, budowa)`, `przebieg()` listy modeli po układach × listach ukrytych, `podsumuj()`, `przewaga()`, `zapisz()` |
+| `przebieg.py` | `Model(nazwa, cechy, budowa)`, `przebieg()` listy modeli po układach × listach ukrytych (także z wariantami profilu, `profile=`), `podsumuj()`, `przewaga()`, `zapisz()` |
 | `sprawdzian.py` | sprawdzian z decyzji 7 i 8: najsilniejsza kontrola, przedział bootstrap w oknie dat, werdykt; `porownanie()` dla wszystkich ocen |
 | `config.py` | zasady oceny (q, progi grup, bootstrap) i katalogi wyjścia |
 

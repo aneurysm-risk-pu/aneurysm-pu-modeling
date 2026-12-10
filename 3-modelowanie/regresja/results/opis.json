@@ -1,0 +1,128 @@
+{
+  "modele": [
+    "regresja: wynik główny",
+    "regresja: C=0.01",
+    "regresja: C=0.1",
+    "regresja: C=10",
+    "regresja: class_weight=balanced",
+    "regresja: profil pierwszy_rekord",
+    "regresja: bez NEUT %NEUT NRBC %NRBC"
+  ],
+  "uklady": [
+    "roboczy_0",
+    "roboczy_1",
+    "roboczy_2",
+    "roboczy_3"
+  ],
+  "ziarna_ukrywania": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "etap2": {
+    "wariant": "foldy5_ukryci30",
+    "liczba_foldow": 5,
+    "udzial_ukrytych": 0.3,
+    "regula_profilu": "mediana"
+  },
+  "ocena": {
+    "Q": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "Q_GLOWNE": 0.05,
+    "MIN_UKRYTYCH_W_GRUPIE": 5,
+    "MIN_KOR_W_GRUPIE": 20,
+    "ZIARNO_LOSOWEGO_RANKINGU": 1000,
+    "ziarno_modeli": 0
+  },
+  "wejscie": {
+    "odcisk_danych_sha256": "5533b2a275e4a82a",
+    "odcisk_przydzialu_sha256": "8b1e6b58b3c73ea2",
+    "ukryci_pacjenci.csv": "ccc68114872a0bfe",
+    "grupy_brakow_pacjenci.csv": "df40e9950461d58c",
+    "imputacja_38.json": "8a918bc2d56e8d25"
+  },
+  "liczebnosci": {
+    "pacjenci_foldow_roboczych": 32488,
+    "chorzy": 1305,
+    "KOR": 31183
+  },
+  "wersje": {
+    "python": "3.9.6",
+    "sklearn": "1.6.1",
+    "pandas": "2.3.3",
+    "numpy": "2.0.2"
+  },
+  "profile": {
+    "profil regula=pierwszy_rekord": {
+      "regula": "pierwszy_rekord"
+    },
+    "profil zestaw=34_bez_NEUT_NRBC": {
+      "zestaw": "34_bez_NEUT_NRBC"
+    }
+  },
+  "ustawienia_modeli": {
+    "data_zapisu": "2026-12-10",
+    "wynik_glowny": "regresja: wynik główny",
+    "regresja": {
+      "C": 1.0,
+      "max_iter": 1000
+    },
+    "warianty": {
+      "regresja: C=0.01": {
+        "regresja": {
+          "C": 0.01
+        }
+      },
+      "regresja: C=0.1": {
+        "regresja": {
+          "C": 0.1
+        }
+      },
+      "regresja: C=10": {
+        "regresja": {
+          "C": 10.0
+        }
+      },
+      "regresja: class_weight=balanced": {
+        "regresja": {
+          "class_weight": "balanced"
+        }
+      },
+      "regresja: profil pierwszy_rekord": {
+        "profil": {
+          "regula": "pierwszy_rekord"
+        }
+      },
+      "regresja: bez NEUT %NEUT NRBC %NRBC": {
+        "profil": {
+          "zestaw": "34_bez_NEUT_NRBC"
+        }
+      }
+    },
+    "standaryzacja": "StandardScaler dopasowany tylko na treningu (etap2.z_standaryzacja)"
+  },
+  "imputacja_wariantow": {
+    "34_bez_NEUT_NRBC": "70ac4470f4ed55c1"
+  },
+  "sprawdzian": {
+    "miara": "R@5% okno dat",
+    "losowan": 1000,
+    "poziom": 0.95,
+    "ziarno": 3000,
+    "kontrola_ta_sama_metoda": "kontrola: wszystkie skróty (regresja)"
+  },
+  "iteracje_solvera_najwiecej": {
+    "regresja: wynik główny": 59,
+    "regresja: C=0.01": 19,
+    "regresja: C=0.1": 32,
+    "regresja: C=10": 67,
+    "regresja: class_weight=balanced": 98,
+    "regresja: profil pierwszy_rekord": 76,
+    "regresja: bez NEUT %NEUT NRBC %NRBC": 41
+  }
+}
