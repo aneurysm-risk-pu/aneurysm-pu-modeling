@@ -8,6 +8,7 @@ Uruchomienie z katalogu głównego: python 3-modelowanie/ocena/tests/test_przebi
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 
@@ -17,7 +18,7 @@ import ocena  # noqa: E402,F401  (dodaje 2-foldy do ścieżki)
 import etap2  # noqa: E402
 from etap2 import config as config2  # noqa: E402
 from ocena.dane import etykieta_treningu, pula_oceny  # noqa: E402
-from ocena.przebieg import LOSOWY, Model, przebieg, przewaga, wyniki_ziaren  # noqa: E402
+from ocena.przebieg import LOSOWY, PROFIL, Model, przebieg, przewaga, wyniki_ziaren  # noqa: E402
 
 # 8 pacjentów: 1-3 KOR, 4-8 chorzy; ukryci: 5 (trening) i 8 (ocena).
 ETYKIETA = pd.Series([0, 0, 0, 1, 1, 1, 1, 1], index=range(1, 9))
@@ -69,6 +70,41 @@ def test_przebieg_na_zamrozonych_wynikach_etapu_2():
     assert abs(z.loc[z["model"] == LOSOWY.nazwa, "R@5%"].mean() - 0.05) < 0.02
     assert (przewaga(z, profil.nazwa, profil.nazwa).abs() < 1e-12).all().all()
     assert opis["etap2"]["regula_profilu"] == "mediana"
+    assert "profile" not in opis, "bez wariantów profilu opis przebiegu ma być taki jak wcześniej"
+
+
+def test_wariant_profilu_nie_moze_nazywac_sie_profil():
+    try:
+        przebieg([Model("x", PROFIL, None)], profile={PROFIL: {"regula": "srednia"}})
+    except AssertionError as e:
+        assert "profil domyślny" in str(e)
+        return
+    raise AssertionError("wariant nazwany jak profil domyślny został przyjęty")
+
+
+def test_przebieg_z_wariantem_profilu():
+    """Wariant profilu (pierwszy rekord) liczy się w każdym układzie z tych samych foldów po imputacji, ma te
+    same pule co profil domyślny i trafia do opisu przebiegu."""
+    try:
+        etap2.wczytaj_profil(etap2.uklady(etap2.wczytaj_rekordy())[0].nazwa, regula="pierwszy_rekord")
+    except (FileNotFoundError, RuntimeError) as e:
+        print(f"    [pominięty] brak zamrożonych wyników etapu 2: {e}")
+        return
+    budowa = lambda ziarno: etap2.z_standaryzacja(LogisticRegression(max_iter=1000))  # noqa: E731
+    wariant = {"profil pierwszy": {"regula": "pierwszy_rekord"}}
+    m, predykcje, opis = przebieg([Model("mediana", PROFIL, budowa), Model("pierwszy", "profil pierwszy", budowa)],
+                                  profile=wariant)
+    assert opis["profile"] == wariant
+    klucz = ["uklad", "ziarno", config2.KOL_PACJENT]
+    a, b = (predykcje[predykcje["model"] == n].sort_values(klucz).reset_index(drop=True) for n in ("mediana", "pierwszy"))
+    assert a[klucz].equals(b[klucz]), "te same pule oceny"
+    assert not np.allclose(a["wynik"], b["wynik"]), "wariant profilu dał te same wyniki co mediana"
+    try:
+        przebieg([Model("x", "profil pierwszy", budowa)])
+    except AssertionError as e:
+        assert "brak zestawów cech" in str(e)
+    else:
+        raise AssertionError("wariant profilu użyty bez przekazania go w profile=")
 
 
 if __name__ == "__main__":

@@ -33,8 +33,9 @@ from .miary import MIARY, miary, polacz
 class Model(NamedTuple):
     """Model w przebiegu: nazwa, skąd bierze cechy i jak go zbudować.
 
-    cechy: "profil" (profil pacjenta z etapu 2, 38 cech po imputacji), nazwa zestawu przekazanego do
-    przebieg(zestawy=...) albo None (losowy ranking, budowa niepotrzebna).
+    cechy: "profil" (profil pacjenta z etapu 2, 38 cech po imputacji), nazwa wariantu profilu przekazanego
+    do przebieg(profile=...), nazwa zestawu przekazanego do przebieg(zestawy=...) albo None (losowy ranking,
+    budowa niepotrzebna).
     budowa: funkcja (ziarno) -> nowy estymator z fit i predict_proba; ziarno to [ziarno modeli, ziarno
     ukrywania, fold oceny], więc model losowy różni się między układami, a drugie uruchomienie daje to samo."""
     nazwa: str
@@ -43,6 +44,7 @@ class Model(NamedTuple):
 
 
 LOSOWY = Model("losowy ranking", None)
+PROFIL = "profil"     # profil pacjenta z etapu 2 w ustawieniach domyślnych (38 cech, mediana)
 
 
 def wejscie(meta: dict = None) -> dict:
@@ -60,13 +62,19 @@ def _pacjenci(rekordy: pd.DataFrame, pozycje) -> pd.Index:
     return pd.Index(np.sort(rekordy[KOL_PACJENT].iloc[pozycje].unique()), name=KOL_PACJENT)
 
 
-def przebieg(modele: list, zestawy: Optional[Callable] = None, ziarno_modeli: int = 0, postep=None) -> tuple:
+def przebieg(modele: list, zestawy: Optional[Callable] = None, ziarno_modeli: int = 0, postep=None,
+             profile: Optional[dict] = None) -> tuple:
     """(miary: model × ziarno × układ, predykcje: model × ziarno × pacjent puli, opis wejścia i ustawień).
 
     modele: lista Model. cechy="profil" daje profil pacjenta z etapu 2 (etap2.wczytaj_profil), cechy=None
-    losowy ranking, a inna nazwa zestaw z `zestawy`.
+    losowy ranking, a inna nazwa wariant profilu z `profile` albo zestaw z `zestawy`.
     zestawy: funkcja (rekordy pacjentów foldów roboczych przed imputacją) -> {nazwa: cechy na pacjenta};
-    tak dostają swoje cechy modele kontrolne."""
+    tak dostają swoje cechy modele kontrolne.
+    profile: warianty profilu do analizy wrażliwości, {nazwa: ustawienia etap2.wczytaj_profil}, np.
+    {"profil pierwszy_rekord": {"regula": "pierwszy_rekord"}} albo {"profil 34": {"zestaw": "34"}}. Jak
+    "profil", liczą się w każdym układzie osobno, z foldów po imputacji tego układu."""
+    assert PROFIL not in (profile or {}), f"'{PROFIL}' to profil domyślny etapu 2; wariant nazwij inaczej"
+    profile = {PROFIL: {}, **(profile or {})}
     rekordy = etap2.wczytaj_rekordy()
     przydzial, meta = etap2.wczytaj_przydzial()
     ukryci = etap2.wczytaj_ukrytych()                          # tylko foldy robocze
@@ -74,10 +82,11 @@ def przebieg(modele: list, zestawy: Optional[Callable] = None, ziarno_modeli: in
     pac = pacjenci_robocze(rekordy, przydzial)
     etykieta = pac["label"]
     dodatkowe = zestawy(rekordy[rekordy[KOL_PACJENT].isin(pac.index)]) if zestawy else {}
-    brak = {m.cechy for m in modele} - set(dodatkowe) - {"profil", None}
+    assert not set(dodatkowe) & set(profile), "ta sama nazwa w zestawach cech i w wariantach profilu"
+    brak = {m.cechy for m in modele} - set(dodatkowe) - set(profile) - {None}
     assert not brak, f"brak zestawów cech: {brak}"
     ziarna = sorted(int(z) for z in ukryci["seed"].unique())
-    z_profilem = any(m.cechy == "profil" for m in modele)
+    uzyte_profile = [p for p in profile if any(m.cechy == p for m in modele)]
 
     wiersze, predykcje = [], []
     for uklad in uklady:
@@ -85,10 +94,10 @@ def przebieg(modele: list, zestawy: Optional[Callable] = None, ziarno_modeli: in
         assert set(pac.loc[p_oc, "fold"]) == {uklad.fold_oceny}
         assert uklad.fold_oceny not in set(pac.loc[p_tr, "fold"])
         cechy = dict(dodatkowe)
-        if z_profilem:
-            X_tr, X_oc = etap2.wczytaj_profil(uklad.nazwa)
-            assert X_tr.index.equals(p_tr) and X_oc.index.equals(p_oc), f"{uklad.nazwa}: profil inny niż układ"
-            cechy["profil"] = pd.concat([X_tr, X_oc])
+        for p in uzyte_profile:
+            X_tr, X_oc = etap2.wczytaj_profil(uklad.nazwa, **profile[p])
+            assert X_tr.index.equals(p_tr) and X_oc.index.equals(p_oc), f"{uklad.nazwa}: {p} inny niż układ"
+            cechy[p] = pd.concat([X_tr, X_oc])
         for z in ziarna:
             ukr = set(ukryci.loc[ukryci["seed"] == z, KOL_PACJENT])
             y = etykieta_treningu(p_tr, etykieta, ukr)
@@ -128,6 +137,9 @@ def przebieg(modele: list, zestawy: Optional[Callable] = None, ziarno_modeli: in
         "wersje": {"python": platform.python_version(), "sklearn": sklearn.__version__,
                    "pandas": pd.__version__, "numpy": np.__version__},
     }
+    warianty_profilu = {p: profile[p] for p in uzyte_profile if p != PROFIL}
+    if warianty_profilu:                    # tylko wtedy, żeby opis przebiegów bez wariantów się nie zmienił
+        opis["profile"] = warianty_profilu
     return pd.DataFrame(wiersze), pd.concat(predykcje, ignore_index=True), opis
 
 
