@@ -11,7 +11,7 @@ Czysta wersja całej ścieżki: od surowych danych, przez preprocessing i podzia
 | 2. Foldy i imputacja | `2-foldy/` | `data/interim/` | `2-foldy/results/`, `data/processed/` |
 | 3. Modelowanie | `3-modelowanie/` | wyniki etapów 1 i 2 (przez pakiet `etap2`) | `3-modelowanie/<folder>/results/`, `data/processed/modelowanie/` |
 
-Każdy etap ma w swoim folderze `README.md` z wejściem, wyjściem i podjętymi decyzjami (z linkami do zadań w `aneurysm-data`)
+Każdy etap ma w swoim folderze `README.md` z wejściem, wyjściem i podjętymi decyzjami (z linkami do zadań w `aneurysm-data`). Przewodnik po modelowaniu krok po kroku: [`3-modelowanie/RAPORT.md`](3-modelowanie/RAPORT.md).
 
 ## Zasady przenoszenia etapu
 

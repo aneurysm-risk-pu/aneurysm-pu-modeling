@@ -1,6 +1,6 @@
 # Etap 3: modelowanie
 
-Etap 3 uczy modele PU na zamrożonych wynikach etapów 1 i 2 i ocenia je wszystkie w ten sam sposób. Kod przeniesiony z `aneurysm-data` w zadaniu [#55], z prac nad [#29]–[#33] (gałęzie `pu-modeling-sprint6-lk` i `etap3-modelowanie-lk`).
+Etap 3 uczy modele PU na zamrożonych wynikach etapów 1 i 2 i ocenia je wszystkie w ten sam sposób. **Od czego zacząć:** [`RAPORT.md`](RAPORT.md) opisuje etap krok po kroku (wejście, przebieg, miara, kontrole, sprawdzian, wyniki, plan modeli i jak dodać model). Kod przeniesiony z `aneurysm-data` w zadaniu [#55], z prac nad [#29]–[#33] (gałęzie `pu-modeling-sprint6-lk` i `etap3-modelowanie-lk`).
 
 | Folder | Co robi | Liczy się z | Kiedy liczymy od nowa |
 |---|---|---|---|
