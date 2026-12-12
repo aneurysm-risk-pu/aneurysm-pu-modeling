@@ -106,7 +106,10 @@ Predykcje dla pacjentów puli są poza gitem, w `data/processed/modelowanie/xgb/
 - Ustawienia i kod: commit „feat(etap3): XGBoost na profilu: ustawienia, kod i strojenie”. Testy: 12/12.
 - **Przebieg domyślny** (`uruchom.py`) policzył się lokalnie 12.12.2026, przypadkiem przed commitem ustawień, przy próbie na sucho. Użył dokładnie ustawień z `config.py` (zgodny `opis.json`); po nim ustawień wyniku głównego nie zmieniano. Główny werdykt tego przebiegu: nie pobija poprzeczki. Wyniki usunięto, a przebieg liczymy od nowa po commicie ustawień.
 - **Budżet strojenia: 100 prób zamiast 40** (13.12.2026, przed pierwszym strojeniem). Powód: prowadzący mówił, że modelowanie może trwać nawet kilka dni, a 40 prób to tylko 30 prób TPE po 10 losowych na 7 parametrów. Zmiana zapada już po obejrzeniu werdyktu przypadkowego przebiegu domyślnego, dlatego ją tu ujawniamy. Pozostałe zasady strojenia (przestrzeń, cel, reguła wyboru, przyjęcie) bez zmian.
-- **Strojenie:** do uruchomienia (lokalnie albo w Colabie). Kod przeszedł próbę na sucho na prawdziwych danych z okrojonym modelem (2 próby), z wynikami poza repo.
+- **Przebieg 13.12.2026** (lokalnie, Mac, 10 rdzeni), po commicie ze zmianą budżetu: `uruchom.py` 106 s, `stroj.py` 33,6 min (800 prób). Testy 12/12.
+- **Wynik główny: nie pobija.** R@5% w oknie dat 27,0% (95% przedział 16,9–38,4%) wobec poprzeczki 57,3% (44,7–69,8%, HGB na wszystkich skrótach); różnica −30,3 p.p. (−43,6 do −16,9). Na całej puli 67,3%, ale to w dużej części skróty okresu badań: najważniejsze cechy to NRBC, INR i WPT. Kontrola XGBoost na wszystkich skrótach: 52,3% w oknie. Dla porównania regresja: 14,6% w oknie.
+- **Warianty:** żaden nie pobija. Najlepszy w oknie jest XGBoost bez imputacji (braki natywnie): 29,3% (19,0–40,4%).
+- **Strojenie: ustawienia odrzucone, zostaje wynik główny.** Po strojeniu 20,3% w oknie (10,4–30,7%), różnica wobec wyniku głównego −6,7 p.p. (−14,3 do −0,7), czyli cały przedział poniżej zera. Na całej puli strojenie dało tylko 67,8% wobec 67,3%. Reguła jednego odchylenia miała 83–100 kandydatów na 100 prób w każdym badaniu: różnice między ustawieniami są mniejsze niż rozrzut między listami ukrytych, więc strojenie nie ma tu z czego wybierać.
 
 [#32]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/32
 [#61]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/61

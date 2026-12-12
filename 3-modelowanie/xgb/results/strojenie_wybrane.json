@@ -1,0 +1,212 @@
+{
+  "data_zapisu": "2026-12-12",
+  "regula": "reguła jednego odchylenia: spośród prób z celem nie niższym niż najlepszy cel minus odchylenie standardowe (ddof=1) najlepszej próby między 5 listami ukrytych wybieramy najprostszą, czyli z najmniejszą największą możliwą liczbą liści n_estimators × 2^max_depth; przy remisie wcześniejszą próbę",
+  "strojenie": {
+    "proby": 100,
+    "foldy_wewnetrzne": 3,
+    "ziarno_foldow_wewnetrznych": 42,
+    "ziarno_samplera": 2026,
+    "proby_losowe_na_start": 10,
+    "sampler": "TPESampler(multivariate=True)",
+    "cel": "R@5%",
+    "przycinanie": null
+  },
+  "przestrzen": {
+    "n_estimators": {
+      "typ": "int",
+      "od": 100,
+      "do": 1000,
+      "krok": 50
+    },
+    "learning_rate": {
+      "typ": "float",
+      "od": 0.01,
+      "do": 0.3,
+      "log": true
+    },
+    "max_depth": {
+      "typ": "int",
+      "od": 2,
+      "do": 8
+    },
+    "min_child_weight": {
+      "typ": "float",
+      "od": 1.0,
+      "do": 100.0,
+      "log": true
+    },
+    "reg_lambda": {
+      "typ": "float",
+      "od": 0.01,
+      "do": 100.0,
+      "log": true
+    },
+    "subsample": {
+      "typ": "float",
+      "od": 0.5,
+      "do": 1.0
+    },
+    "colsample_bytree": {
+      "typ": "float",
+      "od": 0.5,
+      "do": 1.0
+    }
+  },
+  "wejscie": {
+    "odcisk_danych_sha256": "5533b2a275e4a82a",
+    "odcisk_przydzialu_sha256": "8b1e6b58b3c73ea2",
+    "ukryci_pacjenci.csv": "ccc68114872a0bfe",
+    "grupy_brakow_pacjenci.csv": "df40e9950461d58c",
+    "imputacja_38.json": "8a918bc2d56e8d25"
+  },
+  "wybrane": {
+    "model": {
+      "roboczy_0": {
+        "numer": 90,
+        "parametry": {
+          "n_estimators": 850,
+          "learning_rate": 0.011339436304583051,
+          "max_depth": 3,
+          "min_child_weight": 1.4913403365116116,
+          "reg_lambda": 0.030716534249886844,
+          "subsample": 0.7436293351764182,
+          "colsample_bytree": 0.5834629351396592
+        },
+        "cel": 0.6727891156462584,
+        "R@5% sd": 0.01757552473845419,
+        "najlepsza próba": 70,
+        "najlepszy cel": 0.6802721088435375,
+        "próg": 0.6588948893027611,
+        "kandydatów": 89
+      },
+      "roboczy_1": {
+        "numer": 10,
+        "parametry": {
+          "n_estimators": 650,
+          "learning_rate": 0.03484927776406668,
+          "max_depth": 2,
+          "min_child_weight": 4.133581212395916,
+          "reg_lambda": 12.835738128684621,
+          "subsample": 0.9802337783560398,
+          "colsample_bytree": 0.6063633578244075
+        },
+        "cel": 0.6843537414965987,
+        "R@5% sd": 0.013899875334491546,
+        "najlepsza próba": 28,
+        "najlepszy cel": 0.6993197278911565,
+        "próg": 0.6813858145218176,
+        "kandydatów": 88
+      },
+      "roboczy_2": {
+        "numer": 8,
+        "parametry": {
+          "n_estimators": 250,
+          "learning_rate": 0.02884273912317375,
+          "max_depth": 3,
+          "min_child_weight": 1.309474038528487,
+          "reg_lambda": 0.4974050039344698,
+          "subsample": 0.5669811919564598,
+          "colsample_bytree": 0.6997597849752324
+        },
+        "cel": 0.6748299319727892,
+        "R@5% sd": 0.029613331781876077,
+        "najlepsza próba": 34,
+        "najlepszy cel": 0.6972789115646258,
+        "próg": 0.6697509965029955,
+        "kandydatów": 88
+      },
+      "roboczy_3": {
+        "numer": 9,
+        "parametry": {
+          "n_estimators": 500,
+          "learning_rate": 0.09340465517514021,
+          "max_depth": 2,
+          "min_child_weight": 13.959087096364625,
+          "reg_lambda": 34.75218196465768,
+          "subsample": 0.8684508773027964,
+          "colsample_bytree": 0.8159537574640954
+        },
+        "cel": 0.6625850340136055,
+        "R@5% sd": 0.02349156006779864,
+        "najlepsza próba": 49,
+        "najlepszy cel": 0.6877551020408164,
+        "próg": 0.6549183173166063,
+        "kandydatów": 94
+      }
+    },
+    "kontrola": {
+      "roboczy_0": {
+        "numer": 30,
+        "parametry": {
+          "n_estimators": 200,
+          "learning_rate": 0.061004434494501866,
+          "max_depth": 5,
+          "min_child_weight": 6.5094010958462345,
+          "reg_lambda": 5.177310683135185,
+          "subsample": 0.9211555997871024,
+          "colsample_bytree": 0.9234237761979699
+        },
+        "cel": 0.9734693877551021,
+        "R@5% sd": 0.0037260037925521544,
+        "najlepsza próba": 19,
+        "najlepszy cel": 0.9741496598639456,
+        "próg": 0.9711073905068031,
+        "kandydatów": 91
+      },
+      "roboczy_1": {
+        "numer": 3,
+        "parametry": {
+          "n_estimators": 450,
+          "learning_rate": 0.019204389404997572,
+          "max_depth": 2,
+          "min_child_weight": 68.74233513419763,
+          "reg_lambda": 1.8314898514430826,
+          "subsample": 0.9177292077775832,
+          "colsample_bytree": 0.7314899590745482
+        },
+        "cel": 0.9557823129251701,
+        "R@5% sd": 0.0129519950779998,
+        "najlepsza próba": 63,
+        "najlepszy cel": 0.9653061224489796,
+        "próg": 0.9531846736862548,
+        "kandydatów": 100
+      },
+      "roboczy_2": {
+        "numer": 16,
+        "parametry": {
+          "n_estimators": 450,
+          "learning_rate": 0.06551922543172722,
+          "max_depth": 2,
+          "min_child_weight": 5.174250950635112,
+          "reg_lambda": 0.6902948379443883,
+          "subsample": 0.9430142266205803,
+          "colsample_bytree": 0.5978329348312048
+        },
+        "cel": 0.9673469387755101,
+        "R@5% sd": 0.011684057168243325,
+        "najlepsza próba": 53,
+        "najlepszy cel": 0.9741496598639456,
+        "próg": 0.9659580989259917,
+        "kandydatów": 98
+      },
+      "roboczy_3": {
+        "numer": 18,
+        "parametry": {
+          "n_estimators": 200,
+          "learning_rate": 0.05067750263977567,
+          "max_depth": 5,
+          "min_child_weight": 6.694443303570969,
+          "reg_lambda": 0.0313993762950767,
+          "subsample": 0.9431861601448019,
+          "colsample_bytree": 0.7440251725816356
+        },
+        "cel": 0.9693877551020407,
+        "R@5% sd": 0.007605673392856436,
+        "najlepsza próba": 89,
+        "najlepszy cel": 0.9727891156462585,
+        "próg": 0.9686233167639742,
+        "kandydatów": 83
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+model,ocena,wynik modelu,najsilniejsza kontrola,kontrola,przewaga,przewaga min,przewaga max,kontrola tą samą metodą (XGBoost)
+xgboost: wynik główny,R@5%,0.6734693878,kontrola: wszystkie skróty (HGB),0.9704081633,-0.2969387755,-0.3035714286,-0.2908163265,0.9663265306
+xgboost: wynik główny,R@5% okno dat,0.2699425287,kontrola: wszystkie skróty (HGB),0.5729638752,-0.3030213465,-0.4666666667,-0.1666666667,0.5229638752
+xgboost: wynik główny,R@5% grupy braków,0.5869172089,kontrola: wszystkie skróty (HGB),0.9125235295,-0.3256063206,-0.3431372549,-0.3161512027,0.9099091505
+xgboost: wynik główny,R@5% grupy liczby rekordów,0.6902296817,kontrola: wszystkie skróty (HGB),0.9607260012,-0.2704963195,-0.2823129252,-0.259868421,0.9573073723
+xgboost: scale_pos_weight=balanced,R@5%,0.6285714286,kontrola: wszystkie skróty (HGB),0.9704081633,-0.3418367347,-0.3520408163,-0.3265306122,0.9663265306
+xgboost: scale_pos_weight=balanced,R@5% okno dat,0.2192528736,kontrola: wszystkie skróty (HGB),0.5729638752,-0.3537110016,-0.5333333333,-0.2380952381,0.5229638752
+xgboost: scale_pos_weight=balanced,R@5% grupy braków,0.5542659997,kontrola: wszystkie skróty (HGB),0.9125235295,-0.3582575298,-0.3823529412,-0.3333333333,0.9099091505
+xgboost: scale_pos_weight=balanced,R@5% grupy liczby rekordów,0.6342170826,kontrola: wszystkie skróty (HGB),0.9607260012,-0.3265089186,-0.3457627119,-0.309446254,0.9573073723
+xgboost: profil pierwszy_rekord,R@5%,0.7265306122,kontrola: wszystkie skróty (HGB),0.9704081633,-0.243877551,-0.2678571429,-0.2142857143,0.9663265306
+xgboost: profil pierwszy_rekord,R@5% okno dat,0.2313957307,kontrola: wszystkie skróty (HGB),0.5729638752,-0.3415681445,-0.4666666667,-0.1666666667,0.5229638752
+xgboost: profil pierwszy_rekord,R@5% grupy braków,0.6563423351,kontrola: wszystkie skróty (HGB),0.9125235295,-0.2561811944,-0.295532646,-0.2302405498,0.9099091505
+xgboost: profil pierwszy_rekord,R@5% grupy liczby rekordów,0.7323134225,kontrola: wszystkie skróty (HGB),0.9607260012,-0.2284125787,-0.2711864407,-0.1940789473,0.9573073723
+xgboost: bez NEUT %NEUT NRBC %NRBC,R@5%,0.6341836735,kontrola: wszystkie skróty (HGB),0.9704081633,-0.3362244898,-0.3494897959,-0.3214285714,0.9663265306
+xgboost: bez NEUT %NEUT NRBC %NRBC,R@5% okno dat,0.2251888342,kontrola: wszystkie skróty (HGB),0.5729638752,-0.347775041,-0.5666666667,-0.25,0.5229638752
+xgboost: bez NEUT %NEUT NRBC %NRBC,R@5% grupy braków,0.5717209513,kontrola: wszystkie skróty (HGB),0.9125235295,-0.3408025782,-0.3573883161,-0.3298969072,0.9099091505
+xgboost: bez NEUT %NEUT NRBC %NRBC,R@5% grupy liczby rekordów,0.6609528166,kontrola: wszystkie skróty (HGB),0.9607260012,-0.2997731846,-0.3288135593,-0.2823129252,0.9573073723
+xgboost: bez imputacji (braki natywnie),R@5%,0.7316326531,kontrola: wszystkie skróty (HGB),0.9704081633,-0.2387755102,-0.2551020408,-0.2270408163,0.9663265306
+xgboost: bez imputacji (braki natywnie),R@5% okno dat,0.2932594417,kontrola: wszystkie skróty (HGB),0.5729638752,-0.2797044335,-0.4666666667,-0.1904761904,0.5229638752
+xgboost: bez imputacji (braki natywnie),R@5% grupy braków,0.6499005773,kontrola: wszystkie skróty (HGB),0.9125235295,-0.2626229522,-0.2749140893,-0.2482269503,0.9099091505
+xgboost: bez imputacji (braki natywnie),R@5% grupy liczby rekordów,0.7524898469,kontrola: wszystkie skróty (HGB),0.9607260012,-0.2082361543,-0.2237288136,-0.1946308725,0.9573073723
