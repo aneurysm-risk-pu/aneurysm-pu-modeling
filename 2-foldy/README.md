@@ -2,7 +2,7 @@
 
 Z wyniku etapu 1 robi zamrożony przydział pacjentów do foldów, stałe listy ukrytych chorych, grupy pacjentów o podobnych brakach, foldy po imputacji MICE i profil pacjenta (jeden wiersz na pacjenta). Kod przeniesiony z `aneurysm-data` w zadaniu [#54], z gałęzi `sprint6-dm-lk` ([f45008c][zrodlo]): podział i listy ukrytych z zadań [#36]–[#40] (Adrian, gałąź `26_11_Meredyk4`), imputacja, standaryzacja i grupy braków z [#47]–[#51] (opis wyników: [`47_51_wyniki.md`][wyniki4751]).
 
-Opis funkcji i zasad korzystania z wyników etapu: [`docs/2-foldy.md`](../docs/2-foldy.md).
+Opis funkcji i zasad korzystania z wyników etapu: [`docs/2-foldy.md`](../docs/2-foldy.md). Podsumowanie etapu do raportu końcowego: [`RAPORT.md`](RAPORT.md).
 
 ## Uruchomienie
 
@@ -16,6 +16,7 @@ python 2-foldy/tests/test_imputacja_standaryzacja.py
 python 2-foldy/tests/test_grupy_brakow.py
 python 2-foldy/tests/test_parametry.py
 python 2-foldy/tests/test_profil.py
+python 2-foldy/rozklad_foldow.py
 ```
 
 - `--zamroz` zapisuje przydział i listy ukrytych od nowa. Potrzebny przy pierwszym uruchomieniu i po każdej zmianie `rekordy.csv`.
@@ -37,6 +38,7 @@ python 2-foldy/tests/test_profil.py
 - **`results/`** (w gicie):
   - `pacjent_fold.csv` (`patient_id`, `fold`, `label`, `warstwa`) i `podzial_meta.json`. Meta zawiera odciski `rekordy.csv` i przydziału, odwołanie do `1-preprocessing/results/podsumowanie.json` z jego odciskiem, ustawienia, wspólne okno dat, liczebności warstw, rozstępy między foldami i wersje bibliotek.
   - `podzial_diagnostyka.csv`: porównanie foldów ([#40]).
+  - `rozklad_foldow.csv` (z `rozklad_foldow.py`): płeć, wiek, liczba rekordów, okno dat i lata badań w każdym foldzie i w teście, z SMD wobec testu oraz testami chi-kwadrat i Kruskala–Wallisa (uwaga prowadzącego z 11.12.2026). Fold testowy jest tu tylko w demografii i zmiennych podziału.
   - `ukryci_pacjenci.csv` (`seed`, `patient_id`, `fold`) i `ukryci_pacjenci_meta.json` (reguła, ziarna, odciski).
   - `grupy_brakow_pacjenci.csv` (`patient_id`, `grupa`) i `grupy_brakow.csv` (grupy w foldach roboczych).
   - `imputacja_38.json`: opis imputacji układów roboczych, czyli dane, przydział, parametry, wersje i odcisk każdego układu.

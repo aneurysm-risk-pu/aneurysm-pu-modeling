@@ -1,6 +1,6 @@
 # Etap 1: preprocessing
 
-Z surowych plików KOR i NEURO robi jedną tabelę rekordów tygodniowych z etykietą. Kod przeniesiony z `aneurysm-data` w zadaniu [#53]: kroki z [`final_preprocessing.py`][liwia] Liwii (gałąź `fix/data-lf`) i reguły wartości niemożliwych z [`przygotuj_dane.py`][przygotuj] (`master`), z decyzjami z 02.12.2026 opisanymi niżej.
+Z surowych plików KOR i NEURO robi jedną tabelę rekordów tygodniowych z etykietą. Podsumowanie etapu do raportu końcowego: [`RAPORT.md`](RAPORT.md). Kod przeniesiony z `aneurysm-data` w zadaniu [#53]: kroki z [`final_preprocessing.py`][liwia] Liwii (gałąź `fix/data-lf`) i reguły wartości niemożliwych z [`przygotuj_dane.py`][przygotuj] (`master`), z decyzjami z 02.12.2026 opisanymi niżej.
 
 ## Uruchomienie
 
