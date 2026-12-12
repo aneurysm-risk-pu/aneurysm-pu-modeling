@@ -169,10 +169,13 @@ Wzorem jest [`regresja/`](regresja/README.md). Kolejność ma znaczenie: ustawie
 6. **Zapis, sprawdzian i porównanie.** `zapisz()` zapisuje miary do `results/` (w gicie) i predykcje do `data/processed/modelowanie/` (poza gitem). Kontroli tą samą metodą nie ma w `kontrole/`, więc dołączasz ją z własnego przebiegu. Liczy się wtedy także przy wyborze najsilniejszej kontroli, tak jak kontrola z regresją przy regresji:
 
    ```python
+   from pathlib import Path
+   import pandas as pd
    from ocena import config
    from ocena.przebieg import wyniki_ziaren, zapisz
    from ocena.sprawdzian import porownanie, sprawdzian, wczytaj_kontrole
 
+   FOLDER = Path(__file__).resolve().parent                              # folder modelu, np. 3-modelowanie/lgbm
    zapisz(m, predykcje, opis, *config.katalogi(FOLDER), "lgbm")
    z, k = wyniki_ziaren(m), "kontrola: wszystkie skróty (LightGBM)"
    wlasne = (z[z["model"] == k], predykcje[predykcje["model"] == k])
