@@ -147,11 +147,21 @@ def werdykt(dolna: float, gorna: float) -> str:
 
 
 def sprawdzian(predykcje_modelu: pd.DataFrame, model: str, kontrola: str = None,
-               liczba: int = config.LICZBA_BOOTSTRAPOW) -> dict:
+               liczba: int = config.LICZBA_BOOTSTRAPOW, kontrole_przebiegu: tuple = None) -> dict:
     """Sprawdzian modelu: R@5% w oknie dat modelu i najsilniejszej kontroli (albo podanej), ich różnica
     z przedziałem bootstrap i werdykt. predykcje_modelu: wynik przebieg() (kolumny model, ziarno, uklad,
-    patient_id, wynik), na tym samym wyniku etapu 2 co kontrole."""
+    patient_id, wynik), na tym samym wyniku etapu 2 co kontrole.
+
+    kontrole_przebiegu: (wyniki ziaren, predykcje) kontroli policzonych w przebiegu modelu, np. kontroli tą
+    samą metodą, której nie ma w kontrole/ („kontrola: wszystkie skróty (XGBoost)”). Dołączają do zapisanych
+    kontroli, także przy wyborze najsilniejszej, tak jak kontrola z regresją przy regresji."""
     z_k, pred_k = wczytaj_kontrole()
+    if kontrole_przebiegu is not None:
+        z_p, pred_p = kontrole_przebiegu
+        assert set(z_p["model"]) == set(pred_p["model"]), "kontrole przebiegu: inne modele w wynikach i predykcjach"
+        assert not set(z_p["model"]) & set(z_k["model"]), "kontrola przebiegu ma nazwę zapisanej kontroli"
+        z_k = pd.concat([z_k, z_p], ignore_index=True)
+        pred_k = pd.concat([pred_k, pred_p], ignore_index=True)
     kontrola = kontrola or najsilniejsza(z_k)
     pm = predykcje_modelu[predykcje_modelu["model"] == model]
     pk = pred_k[pred_k["model"] == kontrola]

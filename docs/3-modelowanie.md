@@ -55,6 +55,7 @@ print(porownanie(wyniki_ziaren(m), "regresja logistyczna (38 cech)", wczytaj_kon
 - `budowa(ziarno)` zwraca nowy estymator z `fit` i `predict_proba`. `ziarno` to `[ziarno modeli, ziarno ukrywania, fold oceny]`, więc model losowy jest powtarzalny i różny w każdym układzie.
 - Modele wymagające standaryzacji opakowujemy w `etap2.z_standaryzacja(model)`: skaler uczy się tylko na treningu.
 - Przebieg sam pilnuje, że pula zawiera wszystkich ukrytych foldu oceny, że fold testowy nie jest używany i że wynik nie ma braków.
+- Kontrolę tą samą metodą co model (np. „kontrola: wszystkie skróty (XGBoost)”) liczymy w tym samym przebiegu: `Model(nazwa, "wszystkie skróty", budowa)` i `przebieg(..., zestawy=kontrole.cechy.zestawy_cech)`. Do sprawdzianu dołącza ją `sprawdzian(..., kontrole_przebiegu=(wyniki ziaren, predykcje))`, więc liczy się też przy wyborze najsilniejszej kontroli. Przykład: [`3-modelowanie/RAPORT.md`](../3-modelowanie/RAPORT.md#9-jak-dodać-własny-model).
 
 ## Ograniczenie
 

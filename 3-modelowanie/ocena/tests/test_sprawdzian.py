@@ -111,6 +111,32 @@ def test_zapisane_kontrole():
     assert w["kontrola"] == k and w["różnica"] == 0 and w["werdykt"] == "nierozstrzygnięte"
 
 
+def test_kontrola_z_przebiegu_dolacza_do_zapisanych():
+    """Kontrola policzona w przebiegu modelu (np. tą samą metodą) liczy się także przy wyborze najsilniejszej;
+    nazwa zapisanej kontroli jest zabroniona. Kontrola testowa daje 1 ukrytym, więc w oknie ma 100%."""
+    try:
+        z, pred = wczytaj_kontrole()
+    except (FileNotFoundError, RuntimeError) as e:
+        print(f"    [pominięty] {e}")
+        return
+    ukryci = etap2.wczytaj_ukrytych()
+    ukr = set(zip(ukryci["seed"], ukryci[KOL_PACJENT]))
+    nazwa = "kontrola: idealna (test)"
+    p = pred[pred["model"] == LOSOWY.nazwa].assign(model=nazwa)
+    p["wynik"] = [float((s, i) in ukr) for s, i in zip(p["ziarno"], p[KOL_PACJENT])]
+    zp = z[z["model"] == LOSOWY.nazwa].assign(model=nazwa)
+    zp["R@5% okno dat"] = 1.0
+    k = najsilniejsza(z)
+    w = sprawdzian(pred, k, liczba=20, kontrole_przebiegu=(zp, p))
+    assert w["kontrola"] == nazwa and w["wynik kontroli"] == 1.0 and w["werdykt"] == "nie pobija"
+    assert sprawdzian(pred, k, liczba=20, kontrola=k, kontrole_przebiegu=(zp, p))["różnica"] == 0
+    try:
+        sprawdzian(pred, k, liczba=1, kontrole_przebiegu=(z[z["model"] == k], pred[pred["model"] == k]))
+    except AssertionError:
+        return
+    raise AssertionError("kontrola przebiegu o nazwie zapisanej kontroli powinna zatrzymać sprawdzian")
+
+
 if __name__ == "__main__":
     testy = [(nazwa, fn) for nazwa, fn in dict(globals()).items() if nazwa.startswith("test_")]
     bledy = 0
