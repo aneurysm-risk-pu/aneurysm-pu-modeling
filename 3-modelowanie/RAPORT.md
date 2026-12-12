@@ -142,7 +142,7 @@ Nazwa folderu nie może być nazwą biblioteki (`xgboost`, `lightgbm`, `autogluo
 **Strojenie** (propozycja decyzji 10 w [#61], do potwierdzenia):
 - osobno w każdym układzie, na 3 foldach wewnętrznych jego treningu (`etap2.foldy_wewnetrzne`), więc fold oceny i fold testowy nie biorą w nim udziału;
 - cel: R@5% na połączonych walidacjach wewnętrznych, średnia z 5 list ukrytych;
-- Optuna (TPE), 40 prób na model i układ; kontrola tą samą metodą dostaje ten sam budżet;
+- Optuna (TPE), 100 prób na model i układ; kontrola tą samą metodą dostaje ten sam budżet;
 - ustawienia po strojeniu przyjmujemy tylko wtedy, gdy w oknie dat nie są wyraźnie gorsze od ustawień domyślnych.
 
 ## 9. Jak dodać własny model

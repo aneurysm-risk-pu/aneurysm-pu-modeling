@@ -11,7 +11,7 @@ Walidacja zagnieżdżona 4 × 3. W każdym układzie roboczym osobno i tylko na 
      Obok zapisujemy odchylenie między listami i miary pomocnicze (okno dat, grupy, AUC, przewaga nad
      kontrolą w ustawieniach domyślnych); nie wpływają na wybór;
   4. Optuna (TPE, multivariate) proponuje kolejne ustawienia; próba 0 to ustawienia wyniku głównego;
-  5. po 40 próbach wybieramy ustawienia regułą jednego odchylenia (config.REGULA_WYBORU).
+  5. po config.STROJENIE["proby"] próbach (100) wybieramy ustawienia regułą jednego odchylenia (config.REGULA_WYBORU).
 Kontrola tą samą metodą (wszystkie skróty) przechodzi to samo z tym samym budżetem.
 
 Imputacja układu zostaje (uczona bez etykiet na całym treningu układu); foldy wewnętrzne dzielą tylko

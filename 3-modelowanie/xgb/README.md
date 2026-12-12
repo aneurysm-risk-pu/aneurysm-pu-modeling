@@ -46,7 +46,7 @@ Propozycja decyzji 10 w [#61] (schemat z notatki do [#32]); do potwierdzenia, za
 1. **Osobno w każdym układzie roboczym**, tylko na jego treningu (24 366 pacjentów). Fold oceny układu i fold testowy nie biorą udziału.
 2. **3 foldy wewnętrzne** (`etap2.foldy_wewnetrzne`, ta sama metoda i warstwy co podział): model uczy się na dwóch i układa w ranking pulę trzeciego (KOR i ukryci chorzy tego foldu, ok. 8 tys. pacjentów).
 3. **Cel próby:** R@5% z 3 walidacji połączonych, średnia z 5 list ukrytych. Obok zapisujemy odchylenie między listami i miary pomocnicze: okno dat, grupy, AUC, przewagę nad kontrolą. Nie wpływają na wybór.
-4. **Optuna (TPE, multivariate), 40 prób:** próba 0 to ustawienia wyniku głównego, próby 1–9 losowe, potem TPE. Przestrzeń: `n_estimators` 100–1000, `learning_rate` 0,01–0,3, `max_depth` 2–8, `min_child_weight` 1–100, `reg_lambda` 0,01–100, `subsample` i `colsample_bytree` 0,5–1.
+4. **Optuna (TPE, multivariate), 100 prób:** próba 0 to ustawienia wyniku głównego, próby 1–9 losowe, potem TPE. Przestrzeń: `n_estimators` 100–1000, `learning_rate` 0,01–0,3, `max_depth` 2–8, `min_child_weight` 1–100, `reg_lambda` 0,01–100, `subsample` i `colsample_bytree` 0,5–1.
 5. **Wybór: reguła jednego odchylenia.** Spośród prób nie gorszych od najlepszej o więcej niż jej odchylenie między listami wybieramy najprostszą (najmniej możliwych liści: `n_estimators × 2^max_depth`).
 6. **Ten sam budżet dla kontroli:** kontrola „wszystkie skróty” z XGBoost przechodzi kroki 1–5 osobno.
 7. **Ocena:** jeden przebieg wspólnej oceny, w którym każdy układ ma swoje ustawienia, razem z wynikiem głównym i kontrolą przed strojeniem.
@@ -61,12 +61,12 @@ Z katalogu głównego repo, Python 3.9 i biblioteki z `requirements.txt` (`xgboo
 ```bash
 python 3-modelowanie/xgb/tests/test_xgb.py     # ok. 10 s
 python 3-modelowanie/xgb/uruchom.py            # wynik domyślny i warianty: ok. 2 min (10 rdzeni)
-python 3-modelowanie/xgb/stroj.py              # strojenie i ocena po nim: ok. 20–30 min (10 rdzeni)
+python 3-modelowanie/xgb/stroj.py              # strojenie i ocena po nim: ok. 1–1,5 h (10 rdzeni)
 ```
 
 - **macOS:** XGBoost potrzebuje biblioteki OpenMP. Bez `brew install libomp` skrypty same uruchamiają się ponownie z `libomp` z scikit-learn (`srodowisko.py`).
 - **Wątki:** `XGB_WATKI` (dla `uruchom.py`) i `--watki` (dla `stroj.py`) nie zmieniają wyniku, tylko czas.
-- **Czas strojenia:** jedna próba to 15 dopasowań (3 foldy wewnętrzne × 5 list). Na 10 rdzeniach trwa 3–7 s, na jednym 8–26 s. Razem 8 badań × 40 prób, więc w Colabie na 2 rdzeniach ok. 1–2 h.
+- **Czas strojenia:** jedna próba to 15 dopasowań (3 foldy wewnętrzne × 5 list). Na 10 rdzeniach trwa 3–7 s, na jednym 8–26 s. Razem 8 badań × 100 prób, więc w Colabie na 2 rdzeniach ok. 2–4 h.
 - **Podział pracy:** `--uklady roboczy_0,roboczy_1` stroi tylko wybrane układy. Ocena po strojeniu rusza, gdy w dziennikach są wszystkie układy. `--bez-oceny` kończy po wyborze ustawień.
 
 ### W Colabie
@@ -101,11 +101,12 @@ W `results/` (w gicie, bez identyfikatorów pacjentów):
 
 Predykcje dla pacjentów puli są poza gitem, w `data/processed/modelowanie/xgb/`, razem z dziennikami strojenia (`strojenie/`).
 
-## Stan (12.12.2026)
+## Stan (13.12.2026)
 
 - Ustawienia i kod: commit „feat(etap3): XGBoost na profilu: ustawienia, kod i strojenie”. Testy: 12/12.
-- **Przebieg domyślny** (`uruchom.py`) policzył się lokalnie 12.12.2026, przypadkiem przed commitem ustawień, przy próbie na sucho. Użył dokładnie ustawień z `config.py` (zgodny `opis.json`); po nim ustawień nie zmieniano. Wyniki czekają na przegląd i nie są jeszcze w gicie.
-- **Strojenie:** do uruchomienia (Colab albo lokalnie). Kod przeszedł próbę na sucho na prawdziwych danych z okrojonym modelem (2 próby), z wynikami poza repo.
+- **Przebieg domyślny** (`uruchom.py`) policzył się lokalnie 12.12.2026, przypadkiem przed commitem ustawień, przy próbie na sucho. Użył dokładnie ustawień z `config.py` (zgodny `opis.json`); po nim ustawień wyniku głównego nie zmieniano. Główny werdykt tego przebiegu: nie pobija poprzeczki. Wyniki usunięto, a przebieg liczymy od nowa po commicie ustawień.
+- **Budżet strojenia: 100 prób zamiast 40** (13.12.2026, przed pierwszym strojeniem). Powód: prowadzący mówił, że modelowanie może trwać nawet kilka dni, a 40 prób to tylko 30 prób TPE po 10 losowych na 7 parametrów. Zmiana zapada już po obejrzeniu werdyktu przypadkowego przebiegu domyślnego, dlatego ją tu ujawniamy. Pozostałe zasady strojenia (przestrzeń, cel, reguła wyboru, przyjęcie) bez zmian.
+- **Strojenie:** do uruchomienia (lokalnie albo w Colabie). Kod przeszedł próbę na sucho na prawdziwych danych z okrojonym modelem (2 próby), z wynikami poza repo.
 
 [#32]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/32
 [#61]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/61

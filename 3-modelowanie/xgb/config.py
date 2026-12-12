@@ -80,7 +80,9 @@ PO_STROJENIU = "xgboost: po strojeniu"
 KONTROLA_PO_STROJENIU = f"kontrola: {ZESTAW_KONTROLI} ({METODA}, po strojeniu)"
 
 STROJENIE = {
-    "proby": 40,                    # na model i układ; kontrola dostaje ten sam budżet
+    "proby": 100,                   # na model i układ; kontrola dostaje ten sam budżet. 13.12.2026 zmiana
+                                    # z 40 przed pierwszym strojeniem, po uwadze prowadzącego o czasie
+                                    # strojenia: 30 prób TPE na 7 parametrów to mało (README, „Stan”)
     "foldy_wewnetrzne": 3,          # etap2.foldy_wewnetrzne: ta sama metoda i te same warstwy co podział
     "ziarno_foldow_wewnetrznych": 42,
     "ziarno_samplera": 2026,        # próba n: TPESampler(seed=SeedSequence([ziarno, fold oceny, rodzaj, n])),
