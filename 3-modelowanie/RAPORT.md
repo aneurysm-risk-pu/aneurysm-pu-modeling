@@ -204,7 +204,7 @@ Wzorem jest [`regresja/`](regresja/README.md). Kolejność ma znaczenie: ustawie
 | [`ocena/`](ocena/README.md) | wspólna ocena: etykiety PU, pula, R@q, oceny bez skrótów, `przebieg()`, sprawdzian |
 | [`kontrole/`](kontrole/README.md) | modele kontrolne na skrótach: poprzeczka |
 | [`regresja/`](regresja/README.md) | model odniesienia z analizą wrażliwości |
-| `xgb/` | XGBoost: ustawienia domyślne, warianty i strojenie (gałąź `etap3-xgboost`, w przygotowaniu) |
+| [`xgb/`](xgb/README.md) | XGBoost: ustawienia domyślne, warianty, ważność cech i strojenie Optuną (także w Colabie) |
 
 Z katalogu głównego repo, Python 3.9 i biblioteki z `requirements.txt`. Etapy 1 i 2 raz, potem kontrole, potem modele:
 
