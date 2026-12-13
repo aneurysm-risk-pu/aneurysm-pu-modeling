@@ -61,7 +61,7 @@ Z katalogu głównego repo, Python 3.9 i biblioteki z `requirements.txt` (`xgboo
 ```bash
 python 3-modelowanie/xgb/tests/test_xgb.py     # ok. 10 s
 python 3-modelowanie/xgb/uruchom.py            # wynik domyślny i warianty: ok. 2 min (10 rdzeni)
-python 3-modelowanie/xgb/stroj.py              # strojenie i ocena po nim: ok. 1–1,5 h (10 rdzeni)
+python 3-modelowanie/xgb/stroj.py              # strojenie i ocena po nim: ok. 35 min (10 rdzeni)
 ```
 
 - **macOS:** XGBoost potrzebuje biblioteki OpenMP. Bez `brew install libomp` skrypty same uruchamiają się ponownie z `libomp` z scikit-learn (`srodowisko.py`).
@@ -73,7 +73,7 @@ python 3-modelowanie/xgb/stroj.py              # strojenie i ocena po nim: ok. 1
 
 Notatnik [`colab.ipynb`](colab.ipynb), krok po kroku:
 
-1. Otwórz w Colabie: *Plik → Otwórz notatnik → GitHub*, repo `aneurysm-risk-pu/aneurysm-pu-modeling`, gałąź `etap3-xgboost`, plik `3-modelowanie/xgb/colab.ipynb`. Gałąź musi być wypchnięta.
+1. Otwórz w Colabie: *Plik → Otwórz notatnik → GitHub*, repo `aneurysm-risk-pu/aneurysm-pu-modeling`, gałąź `main`, plik `3-modelowanie/xgb/colab.ipynb`.
 2. *Środowisko wykonawcze → Zmień typ*: CPU (GPU się nie przyda; więcej rdzeni skraca strojenie).
 3. Uruchamiaj komórki po kolei:
    - podłączenie Dysku Google (dzienniki strojenia, żeby przetrwały rozłączenie);

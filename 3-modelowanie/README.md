@@ -21,7 +21,7 @@ Z katalogu głównego, Python 3.9 i biblioteki z `requirements.txt`, po etapie 2
 python 3-modelowanie/kontrole/uruchom.py
 python 3-modelowanie/regresja/uruchom.py
 python 3-modelowanie/xgb/uruchom.py              # XGBoost: xgboost i optuna z requirements.txt
-python 3-modelowanie/xgb/stroj.py                # strojenie, ok. 1–1,5 h na 10 rdzeniach
+python 3-modelowanie/xgb/stroj.py                # strojenie, ok. 35 min na 10 rdzeniach
 python 3-modelowanie/ocena/tests/test_miary.py
 python 3-modelowanie/ocena/tests/test_przebieg.py
 python 3-modelowanie/ocena/tests/test_sprawdzian.py
