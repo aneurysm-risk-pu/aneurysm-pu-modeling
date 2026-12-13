@@ -2,7 +2,7 @@
 
 Z wyniku etapu 1 robi zamrożony przydział pacjentów do foldów, stałe listy ukrytych chorych, grupy pacjentów o podobnych brakach, foldy po imputacji MICE i profil pacjenta (jeden wiersz na pacjenta). Kod przeniesiony z `aneurysm-data` w zadaniu [#54], z gałęzi `sprint6-dm-lk` ([f45008c][zrodlo]): podział i listy ukrytych z zadań [#36]–[#40] (Adrian, gałąź `26_11_Meredyk4`), imputacja, standaryzacja i grupy braków z [#47]–[#51] (opis wyników: [`47_51_wyniki.md`][wyniki4751]).
 
-Opis funkcji i zasad korzystania z wyników etapu: [`docs/2-foldy.md`](../docs/2-foldy.md). Podsumowanie etapu do raportu końcowego: [`RAPORT.md`](RAPORT.md).
+Opis funkcji i zasad korzystania z wyników etapu: [`docs/2-foldy.md`](../docs/2-foldy.md). Podsumowanie etapu do raportu końcowego: [`RAPORT.md`](RAPORT.md), a prace wcześniejsze, z których wzięła się imputacja i podział: [`DODATEK_IMPUTACJA.md`](DODATEK_IMPUTACJA.md).
 
 ## Uruchomienie
 

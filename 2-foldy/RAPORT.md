@@ -5,6 +5,7 @@ Stan na 12.12.2026, kod etapu jak na `main` (6ae4075), uzupełniony o analizę r
 Gdzie są szczegóły:
 - kroki, funkcje i decyzje: [`README.md`](README.md);
 - zasady korzystania z wyników: [`docs/2-foldy.md`](../docs/2-foldy.md).
+- skąd wzięła się imputacja i podział (prace wcześniejsze z `aneurysm-data`: porównanie metod, parametry, ocena jakości poza foldem): [`DODATEK_IMPUTACJA.md`](DODATEK_IMPUTACJA.md).
 
 ## W skrócie
 
@@ -111,6 +112,8 @@ W foldach 0–3 powstaje 56 grup:
 W etapie 3 grupy mieszane służą do oceny, w której wzorzec braków przestaje odróżniać chorych od KOR.
 
 ## 6. Imputacja
+
+Skąd ta metoda i te parametry, i jak dobrze imputacja działa przy brakach całymi panelami badań: [`DODATEK_IMPUTACJA.md`](DODATEK_IMPUTACJA.md).
 
 - **Metoda:** MICE (`IterativeImputer`) z ExtraTrees: 7 iteracji, 78 drzew, głębokość 10, ziarno 42.
   - Skaler MinMax uczy się na kompletnych wierszach treningu, ok. 11 tys.
