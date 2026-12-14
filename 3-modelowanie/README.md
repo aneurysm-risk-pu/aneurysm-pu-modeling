@@ -9,6 +9,7 @@ Etap 3 uczy modele PU na zamrożonych wynikach etapów 1 i 2 i ocenia je wszystk
 | [`regresja/`](regresja/README.md) | pierwszy model: regresja logistyczna na profilu pacjenta (38 cech), model odniesienia z analizą wrażliwości; sprawdzian: nie pobija | profilu z etapu 2 (wariant bez NEUT, %NEUT, NRBC i %NRBC z osobnej imputacji 34 cech) | po zmianie etapu 2 albo zasad oceny; nowe ustawienia to nowy, osobno zapisany wariant |
 | [`xgb/`](xgb/README.md) | XGBoost na profilu pacjenta: ustawienia domyślne z 4 wariantami i kontrolą XGBoost na skrótach, ważność cech (zysk, SHAP), strojenie Optuną na foldach wewnętrznych (notatnik Colab) | profilu z etapu 2 (także bez imputacji i bez NEUT, %NEUT, NRBC i %NRBC) | jak regresja; strojenie wznawia się z dziennika |
 | [Wartość badań](wartosc_badan/README.md) | porównanie skrótów z tymi samymi skrótami po dodaniu 36 badań, profil z jednego tygodnia i wrażliwość na definicję okna dat | rekordów i profilu 38 cech z etapu 2 | osobna analiza eksploracyjna |
+| [`sprawdzian2/`](sprawdzian2/README.md) | sprawdzian 2 zapisany przed uruchomieniem: pary skróty / skróty i wartości z pierwszego tygodnia (regresja odcinkowa, XGBoost), pula wszystkich chorych foldu oceny; wynik główny +7,2 p.p. (+1,8 do +12,7) | rekordów z etapu 2 | po zmianie etapu 2 albo zasad oceny; nowe modele dopisują własną parę |
 
 Każdy model daje tylko ranking pacjentów puli. Pula, ukryci, miara i podzbiory bez skrótów są wspólne, więc wynik modelu porównujemy z zapisanymi wynikami kontroli w tym samym ziarnie, bez liczenia kontroli od nowa.
 

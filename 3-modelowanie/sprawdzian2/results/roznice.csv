@@ -1,0 +1,13 @@
+okno,pula,porównanie,różnica,od,do,werdykt
+co najmniej połowa,wszyscy chorzy,regresja odcinkowa,0.0292682927,-0.0244512195,0.0927439024,nierozstrzygnięte
+co najmniej połowa,wszyscy chorzy,XGBoost,0.1146341463,0.041402439,0.1854268293,wartości pomagają
+co najmniej połowa,wszyscy chorzy,średnia par (wynik główny),0.0719512195,0.0182621951,0.1268292683,wartości pomagają
+co najmniej połowa,ukryci chorzy,regresja odcinkowa,0.0797619048,-0.0116467977,0.1898165726,nierozstrzygnięte
+co najmniej połowa,ukryci chorzy,XGBoost,0.1330706076,0.0059331933,0.2362943474,wartości pomagają
+co najmniej połowa,ukryci chorzy,średnia par (wynik główny),0.1064162562,0.016876166,0.1927500102,wartości pomagają
+wszystkie rekordy,wszyscy chorzy,regresja odcinkowa,0.012244898,-0.0734693878,0.1021428571,nierozstrzygnięte
+wszystkie rekordy,wszyscy chorzy,XGBoost,0.1183673469,0.0244897959,0.2245918367,wartości pomagają
+wszystkie rekordy,wszyscy chorzy,średnia par (wynik główny),0.0653061224,-0.006122449,0.1429081633,nierozstrzygnięte
+wszystkie rekordy,ukryci chorzy,regresja odcinkowa,0.0511111111,-0.0712527473,0.2104413306,nierozstrzygnięte
+wszystkie rekordy,ukryci chorzy,XGBoost,0.1455555556,0.0094736842,0.2810090469,wartości pomagają
+wszystkie rekordy,ukryci chorzy,średnia par (wynik główny),0.0983333333,-0.0029115741,0.2005179381,nierozstrzygnięte
