@@ -1,0 +1,49 @@
+okno,model,R@5%,od,do
+co najmniej połowa,losowy ranking,0.0330870279,0.0062452652,0.0638402909
+co najmniej połowa,kontrola: wiek i płeć (regresja),0.0166666667,0.0,0.0558502259
+co najmniej połowa,kontrola: liczba badań (regresja),0.2722503287,0.1634287747,0.3724845085
+co najmniej połowa,kontrola: okres badań (regresja),0.3680131363,0.256133313,0.4966385247
+co najmniej połowa,kontrola: wzorzec braków (regresja),0.3060507303,0.1911322171,0.4291378004
+co najmniej połowa,kontrola: wszystkie skróty (regresja),0.4115763547,0.2854851474,0.5361246706
+co najmniej połowa,kontrola: wiek i płeć (HGB),0.1078243021,0.0507807846,0.1782120822
+co najmniej połowa,kontrola: liczba badań (HGB),0.2897824645,0.1918331703,0.3903659512
+co najmniej połowa,kontrola: okres badań (HGB),0.4375205255,0.3171438826,0.5732178449
+co najmniej połowa,kontrola: wzorzec braków (HGB),0.3851665789,0.2763942864,0.5065537512
+co najmniej połowa,kontrola: wszystkie skróty (HGB),0.5729638752,0.44651093,0.697739927
+co najmniej połowa,regresja: wynik główny,0.145681445,0.0564034873,0.2444378175
+co najmniej połowa,xgboost: wynik główny,0.2699425287,0.1690693699,0.3840957506
+co najmniej połowa,regresja odcinkowa: profil zmierzony,0.1475779967,0.0740381907,0.2273500708
+co najmniej połowa,regresja odcinkowa: skróty,0.3222988506,0.2186384035,0.456778317
+co najmniej połowa,regresja odcinkowa: skróty i wartości,0.3594499179,0.2526140961,0.4821773158
+co najmniej połowa,kontrola: wszystkie skróty (XGBoost),0.5229638752,0.4038251354,0.6402623577
+co najmniej połowa,xgboost: skróty i wartości,0.5499014778,0.4249066224,0.6711096883
+co najmniej połowa,jeden tydzień: regresja odcinkowa na profilu,0.2428078818,0.1419430825,0.3617201713
+co najmniej połowa,jeden tydzień: regresja odcinkowa na skrótach,0.3011083744,0.179744356,0.4090618288
+co najmniej połowa,jeden tydzień: regresja odcinkowa na skrótach i wartościach,0.3808702791,0.2579760307,0.4968287253
+co najmniej połowa,jeden tydzień: XGBoost na profilu,0.3256321839,0.2090396141,0.4433225911
+co najmniej połowa,jeden tydzień: XGBoost na skrótach,0.2116256158,0.1341587718,0.3167161256
+co najmniej połowa,jeden tydzień: XGBoost na skrótach i wartościach,0.3446962233,0.2221239973,0.4613156782
+wszystkie rekordy,losowy ranking,0.0311111111,0.0,0.0784714627
+wszystkie rekordy,kontrola: wiek i płeć (regresja),0.0277777778,0.0,0.0875094697
+wszystkie rekordy,kontrola: liczba badań (regresja),0.0465207002,0.0,0.0922945491
+wszystkie rekordy,kontrola: okres badań (regresja),0.1044444444,0.0124816176,0.2160588872
+wszystkie rekordy,kontrola: wzorzec braków (regresja),0.2784444444,0.1439827211,0.4515501778
+wszystkie rekordy,kontrola: wszystkie skróty (regresja),0.1288888889,0.0445115239,0.225859615
+wszystkie rekordy,kontrola: wiek i płeć (HGB),0.1066666667,0.0296666667,0.1976844544
+wszystkie rekordy,kontrola: liczba badań (HGB),0.0458241265,0.0175862762,0.0840193492
+wszystkie rekordy,kontrola: okres badań (HGB),0.0111111111,0.0,0.0375
+wszystkie rekordy,kontrola: wzorzec braków (HGB),0.2547363926,0.1303412592,0.3870461599
+wszystkie rekordy,kontrola: wszystkie skróty (HGB),0.25,0.1317439789,0.3959713346
+wszystkie rekordy,regresja: wynik główny,0.0877777778,0.0142857143,0.1694849865
+wszystkie rekordy,xgboost: wynik główny,0.2,0.0960268246,0.3213012955
+wszystkie rekordy,regresja odcinkowa: profil zmierzony,0.1688888889,0.0658069879,0.2861514644
+wszystkie rekordy,regresja odcinkowa: skróty,0.0133333333,0.0,0.04
+wszystkie rekordy,regresja odcinkowa: skróty i wartości,0.03,0.0,0.072754329
+wszystkie rekordy,kontrola: wszystkie skróty (XGBoost),0.1988888889,0.0888800965,0.3166907051
+wszystkie rekordy,xgboost: skróty i wartości,0.2211111111,0.118014234,0.3448495196
+wszystkie rekordy,jeden tydzień: regresja odcinkowa na profilu,0.2788888889,0.1340877415,0.439346443
+wszystkie rekordy,jeden tydzień: regresja odcinkowa na skrótach,0.3033333333,0.1613815808,0.4724095696
+wszystkie rekordy,jeden tydzień: regresja odcinkowa na skrótach i wartościach,0.3544444444,0.2099864719,0.5244822577
+wszystkie rekordy,jeden tydzień: XGBoost na profilu,0.3255555556,0.187104015,0.4792646208
+wszystkie rekordy,jeden tydzień: XGBoost na skrótach,0.18,0.078521663,0.2964625934
+wszystkie rekordy,jeden tydzień: XGBoost na skrótach i wartościach,0.3255555556,0.1903305389,0.4760335498

@@ -18,7 +18,7 @@ Wszystko, co trzeba ustalić przed pierwszym modelem, żeby jego wynik dało si�
 
 **2. Miara** (`miary.py`, [#33]). RecallHidden@5%: jaka część ukrytych chorych trafia do górnych 5% rankingu puli. Losowy ranking daje średnio 5%. Obok R@1%, R@10% i AUC. Remis na granicy liczymy jako wartość oczekiwaną. Wynik ziarna łączy 4 układy robocze (suma odnalezionych ukrytych przez sumę ukrytych), a podajemy średnią oraz najmniejszą i największą wartość z 5 ziaren.
 
-**3. Oceny bez skrótów** (`miary.py`, [#29], [#45], [#50]). Ta sama miara w podzbiorach, w których skrót przestaje działać:
+**3. Oceny w podzbiorach** (`miary.py`, [#29], [#45], [#50]). Każdy podzbiór ogranicza wpływ wybranego skrótu.
 - we wspólnym oknie dat (co najmniej połowa rekordów pacjenta w 29.12.2019–26.12.2021). Obejmuje tylko 6,5% ukrytych, ok. 25 na ziarno;
 - średnio w grupach z tym samym wzorcem braków (8 bloków badań, z etapu 2). Obejmuje 74,5% ukrytych;
 - średnio w grupach z tą samą liczbą rekordów. Obejmuje 76,4% ukrytych (pacjenci z 4–7 rekordami to sami chorzy, więc nie ma ich z kim porównać).
@@ -31,7 +31,7 @@ Wszystko, co trzeba ustalić przed pierwszym modelem, żeby jego wynik dało si�
 - Werdykt: **pobija**, gdy cały 95% przedział różnicy model − kontrola jest powyżej zera; **nie pobija**, gdy cały jest poniżej; inaczej **nierozstrzygnięte**.
 - `porownanie()` podaje obok całą pulę i grupy bez skrótów: wynik modelu, najsilniejszą kontrolę w tej ocenie, przewagę w tym samym ziarnie i kontrolę tą samą metodą co model.
 
-Przedział jest szeroki (dla najsilniejszej kontroli 44,7–69,8%), bo w oknie jest ok. 25 ukrytych na ziarno. To cena tego, że skrót okresu badań działa wszędzie poza oknem.
+Przedział jest szeroki (dla najsilniejszej kontroli 44,7–69,8%), bo w oknie jest ok. 25 ukrytych na ziarno. U 33 z 82 chorych w tym oknie część historii wykracza poza wspólne daty. Wynik przy wymogu, aby mieściła się w nich cała historia, podaje [analiza wartości badań](../wartosc_badan/README.md).
 
 Jak dodać model: [`docs/3-modelowanie.md`](../../docs/3-modelowanie.md#jak-dodać-model).
 
