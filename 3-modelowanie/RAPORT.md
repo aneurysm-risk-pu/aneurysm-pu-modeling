@@ -1,6 +1,6 @@
 # Etap 3: modelowanie krok po kroku
 
-Stan na 12.12.2026. Przewodnik dla zespołu: czym jest etap 3, jak liczymy i czytamy wynik, co już wiemy i jak dodać własny model. Jest też podsumowaniem etapu do raportu końcowego. Szczegóły techniczne są w README folderów (linki w tekście), a zasady oceny w [`docs/3-modelowanie.md`](../docs/3-modelowanie.md).
+Stan na 13.12.2026. Przewodnik dla zespołu: czym jest etap 3, jak liczymy i czytamy wynik, co już wiemy i jak dodać własny model. Jest też podsumowaniem etapu do raportu końcowego. Szczegóły techniczne są w README folderów (linki w tekście), a zasady oceny w [`docs/3-modelowanie.md`](../docs/3-modelowanie.md).
 
 ## W skrócie
 
@@ -9,7 +9,8 @@ Stan na 12.12.2026. Przewodnik dla zespołu: czym jest etap 3, jak liczymy i czy
 - **Problem.** Chorych od KOR odróżniają nie tylko wyniki badań, ale i skróty: KOR ma badania tylko z lat 2020–2021, a NEURO z lat 2010–2024. Model, który nauczy się samego okresu badań, znajdzie prawie wszystkich ukrytych i nic nie powie o chorobie.
 - **Poprzeczka.** Model kontrolny, który widzi tylko skróty (HGB na „wszystkich skrótach”), ma we wspólnym oknie dat R@5% 57,3% (95% przedział 44,7–69,8%). Model właściwy musi go pobić właśnie tam, bo tylko w oknie dat skrót okresu badań przestaje działać.
 - **Pierwszy model.** Regresja logistyczna na profilu pacjenta (model odniesienia) ma w oknie dat 14,6% (5,6–24,4%): **nie pobija**.
-- **Dalej** (spotkanie z prowadzącym 11.12.2026): XGBoost (Łukasz), AutoGluon (Liwia), LightGBM i TabNet (Adrian). Regresja zostaje modelem odniesienia i kontrolą tą samą metodą.
+- **XGBoost** na profilu pacjenta ma w oknie dat 27,0% (16,9–38,4%): **nie pobija** ani poprzeczki, ani kontroli XGBoost na wszystkich skrótach (52,3%). Ustawienia po strojeniu odrzucone (20,3% w oknie). Szczegóły w [`xgb/`](xgb/README.md).
+- **Dalej** (spotkanie z prowadzącym 11.12.2026): AutoGluon (Liwia), LightGBM i TabNet (Adrian). Regresja zostaje modelem odniesienia i kontrolą tą samą metodą.
 
 ## 1. Wejście: co dostajemy z etapów 1 i 2
 
@@ -132,7 +133,7 @@ Uzgodnione na spotkaniu z prowadzącym 11.12.2026. Każdy model liczymy tą sam�
 | Model | Osoba | Folder | Kontrola tą samą metodą | Uwagi |
 |---|---|---|---|---|
 | regresja logistyczna | Łukasz | `regresja/` | wszystkie skróty, regresja (w `kontrole/`) | gotowe: nie pobija |
-| XGBoost | Łukasz | `xgb/` | wszystkie skróty, XGBoost (liczona w tym samym przebiegu) | boosting drzew; strojenie Optuną w Colabie |
+| XGBoost | Łukasz | `xgb/` | wszystkie skróty, XGBoost (liczona w tym samym przebiegu) | gotowe: nie pobija; ustawienia po strojeniu odrzucone |
 | AutoGluon | Liwia | `ag/` | AutoGluon na wszystkich skrótach, te same ustawienia | sam łączy wiele modeli; limit czasu i preset zapisane z góry |
 | LightGBM | Adrian | `lgbm/` | wszystkie skróty, LightGBM | ta sama rodzina co HGB i XGBoost |
 | TabNet | Adrian | `tabnet/` | wszystkie skróty, TabNet | sieć neuronowa; tylko ok. 685 oznaczonych w treningu, łatwo się przeucza |
