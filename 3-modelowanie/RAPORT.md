@@ -25,7 +25,7 @@ Etap 3 niczego nie liczy od nowa. Czyta zamrożone wyniki etapu 2 wyłącznie pr
 | Imputacja | MICE osobno w każdym układzie, uczone na treningu, bez etykiet | `etap2.wczytaj_uklad()` |
 | Profil pacjenta | jeden wiersz na pacjenta: mediana każdej cechy z jego rekordów po imputacji | `etap2.wczytaj_profil()` |
 
-Foldy są wyrównane także w zmiennych, których podział nie pilnował wprost: płeć i wiek w foldach 0–3 i w teście różnią się najwyżej o 0,08 odchylenia standardowego, a testy jednorodności nie pokazują różnic (p ≥ 0,24; `2-foldy/rozklad_foldow.py`). Fold testowy ma już zamrożone własne listy ukrytych (30%, ziarna 0–4), więc test końcowy też będzie liczony na ukrytych chorych.
+Foldy są wyrównane także w płci i wieku, których podział wprost nie pilnował. Wśród wszystkich pacjentów i KOR foldy różnią się najwyżej o 0,03 odchylenia standardowego. Wśród chorych różnica wynosi najwyżej 0,10 SD między foldami roboczymi i 0,08 SD wobec testu, czyli tyle, ile daje sam losowy przydział przy ok. 325 chorych w foldzie (mediana 0,11 SD). Testy jednorodności nie pokazują różnic (p ≥ 0,24). Wśród 82 chorych w oknie dat (ok. 20 na fold) różnice sięgają 0,38 SD, co przy tak małej grupie też mieści się w zakresie losowym, ale dokłada się do szerokich przedziałów w oknie ([`2-foldy/RAPORT.md`](../2-foldy/RAPORT.md), rozdział 3). Fold testowy ma już zamrożone własne listy ukrytych (30%, ziarna 0–4), więc test końcowy też będzie liczony na ukrytych chorych.
 
 ## 2. Jeden przebieg krok po kroku
 

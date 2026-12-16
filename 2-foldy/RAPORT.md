@@ -1,6 +1,6 @@
 # Etap 2: foldy, ukryci chorzy i imputacja (raport)
 
-Stan na 12.12.2026, kod etapu jak na `main` (6ae4075), uzupełniony o analizę rozkładu w foldach. Podsumowanie do raportu końcowego: jak dzielimy pacjentów, jak symulujemy nieoznaczonych chorych, jak uzupełniamy braki i jak sprawdzamy, że foldy są porównywalne.
+Stan na 16.12.2026, kod etapu jak na `main` (f11ab3d), uzupełniony o analizę rozkładu w foldach i porównanie foldów roboczych między sobą. Podsumowanie do raportu końcowego: jak dzielimy pacjentów, jak symulujemy nieoznaczonych chorych, jak uzupełniamy braki i jak sprawdzamy, że foldy są porównywalne.
 
 Gdzie są szczegóły:
 - kroki, funkcje i decyzje: [`README.md`](README.md);
@@ -14,7 +14,7 @@ Gdzie są szczegóły:
   - Foldy 0–3 tworzą 4 układy robocze: trzy foldy uczą, czwarty jest oceną.
 - **Warstwy:** etykieta × wspólne okno dat × liczba rekordów (11 warstw), StratifiedGroupKFold z ziarnem 42.
   - Rozstęp między foldami: 0,03 pp dla udziału chorych, 0,6 pp dla chorych w oknie.
-  - Płeć i wiek w każdym foldzie różnią się od testu najwyżej o 0,08 SD.
+  - Płeć i wiek są wyrównane, choć podział ich wprost nie pilnował. Wśród wszystkich pacjentów i KOR foldy różnią się najwyżej o 0,03 SD, a wśród chorych o 0,10 SD między foldami roboczymi i o 0,08 SD wobec testu. Tyle daje sam losowy przydział przy ok. 325 chorych w foldzie.
 - **Scenariusz PU:** w każdym foldzie ukrywamy 30% chorych, w 5 stałych listach (ziarna 0–4).
   - W treningu ukryci są nieoznaczeni. W ocenie sprawdzamy, czy model znajdzie ich wśród KOR.
   - Lista obejmuje 98 chorych na fold roboczy, czyli 392 na ziarno.
@@ -63,7 +63,9 @@ Rozstęp między foldami (`results/podzial_meta.json`):
 
 ## 3. Czy foldy są porównywalne, także test
 
-Uwaga prowadzącego ze spotkania 11.12.2026 brzmiała: sprawdzić rozkład w zbiorach treningowych i testowym. Skrypt [`rozklad_foldow.py`](rozklad_foldow.py) porównuje każdy fold z testem, osobno dla wszystkich pacjentów, KOR i chorych. Zapisuje wynik w `results/rozklad_foldow.csv`.
+Uwaga prowadzącego ze spotkania 11.12.2026 brzmiała: sprawdzić rozkład w zbiorach treningowych i testowym. Robią to dwa skrypty:
+- [`rozklad_foldow.py`](rozklad_foldow.py) porównuje każdy fold z testem, osobno dla wszystkich pacjentów, KOR i chorych (`results/rozklad_foldow.csv`);
+- [`rozklad_roboczych.py`](rozklad_roboczych.py) porównuje foldy robocze 0–3 między sobą: każdą parę foldów oraz trening z oceną w każdym układzie, także dla chorych w oknie dat. Fold testowy nie bierze w nim udziału. Każdą różnicę zestawia z tym, co daje los: ten sam rachunek po 1000 losowych przydziałach do foldów w obrębie tych samych warstw (`results/rozklad_roboczych.csv`).
 
 Fold testowy pokazujemy tylko w demografii i zmiennych podziału. Nie ma tam wartości badań, braków, uzupełnień ani list ukrytych.
 
@@ -74,9 +76,23 @@ Fold testowy pokazujemy tylko w demografii i zmiennych podziału. Nie ma tam war
 | chorzy | 62,0–65,4% / 63,0% | 57,4–59,0 / 58,5 lat | 38,0–40,4% / 40,7% | 0,076 | 0,92 / 0,78 |
 
 Jak czytać tabelę:
-- **SMD** (standaryzowana różnica średnich) wieku, płci i liczby rekordów: |SMD| poniżej 0,1 uznajemy za zrównoważenie. Największe (0,076) to wiek chorych w foldzie 2.
+- **SMD** (standaryzowana różnica średnich) wieku, płci i liczby rekordów. Największe wobec testu (0,076) to wiek chorych w foldzie 2.
 - **Testy jednorodności** między 5 foldami (chi-kwadrat dla płci, Kruskal–Wallis dla wieku) nie pokazują różnic.
-- **Wniosek:** foldy i test są porównywalne. Niczego nie poprawiamy i nie zamrażamy podziału od nowa.
+
+Foldy robocze między sobą (największe |SMD| z 6 par foldów; obok to samo po losowym przydziale w obrębie warstw):
+
+| Grupa | pacjenci (na fold) | płeć | wiek | losowo: mediana / 95. percentyl (płeć, wiek) | p: płeć × fold / wiek × fold (foldy 0–3) |
+|---|---:|---:|---:|---|---|
+| wszyscy | 32 488 (8 122) | 0,025 | 0,015 | 0,02 / 0,04 | 0,29 / 0,84 |
+| KOR | 31 183 (ok. 7 795) | 0,025 | 0,015 | 0,02 / 0,04 | 0,34 / 0,82 |
+| chorzy | 1 305 (325–327) | 0,072 | 0,104 | 0,11 / 0,20 | 0,83 / 0,64 |
+| chorzy w oknie dat | 82 (20–21) | 0,384 | 0,342 | 0,45 / 0,86 | 0,68 / 0,77 |
+
+- **Trening wobec oceny** w każdym układzie różni się jeszcze mniej: najwyżej 0,025 SD wśród wszystkich, 0,082 wśród chorych i 0,30 wśród chorych w oknie dat.
+- **Liczba rekordów** jest wyrównana prawie dokładnie (najwyżej 0,05 SD, w oknie dat), bo jest warstwą podziału.
+- **Próg |SMD| < 0,1** pasuje do dużych grup, ale nie do chorych: przy ok. 325 chorych w foldzie sam przypadek daje średnio ok. 0,11 SD, a przy ok. 20 chorych w oknie dat ok. 0,45 SD. Dlatego miarą wyrównania jest porównanie z losowym przydziałem: we wszystkich grupach obserwowane różnice są mniejsze albo podobne do mediany losowej.
+- **Chorzy w oknie dat** różnią się między foldami o ok. 0,35–0,4 SD. To nie więcej niż przypadek, ale przy tak małej grupie składy foldów w oknie są po prostu różne. To jeden z powodów dużych przedziałów wyniku w oknie dat (etap 3).
+- **Wniosek:** foldy i test są porównywalne, a różnice nie są większe niż przy losowym podziale. Niczego nie poprawiamy i nie zamrażamy podziału od nowa.
 
 ## 4. Ukryci chorzy: jak symulujemy PU
 
@@ -162,6 +178,7 @@ W każdym układzie roboczym jest 24 366 pacjentów treningu i 8 122 oceny, bez 
 ```bash
 python 2-foldy/uruchom.py                 # sprawdza zamrożony podział i listy, liczy grupy braków i imputację
 python 2-foldy/rozklad_foldow.py          # rozkład płci, wieku i zmiennych podziału w foldach
+python 2-foldy/rozklad_roboczych.py       # foldy robocze między sobą, z odniesieniem losowym
 python 2-foldy/tests/test_podzial.py      # oraz pozostałe testy z 2-foldy/tests/
 ```
 
