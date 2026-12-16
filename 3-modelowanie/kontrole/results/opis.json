@@ -56,7 +56,7 @@
     "KOR": 31183
   },
   "wersje": {
-    "python": "3.9.6",
+    "python": "3.9.25",
     "sklearn": "1.6.1",
     "pandas": "2.3.3",
     "numpy": "2.0.2"

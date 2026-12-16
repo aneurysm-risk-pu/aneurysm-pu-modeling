@@ -1,6 +1,6 @@
 # Etap 3: modelowanie krok po kroku
 
-Stan na 13.12.2026. Przewodnik dla zespołu: czym jest etap 3, jak liczymy i czytamy wynik, co już wiemy i jak dodać własny model. Jest też podsumowaniem etapu do raportu końcowego. Szczegóły techniczne są w README folderów (linki w tekście), a zasady oceny w [`docs/3-modelowanie.md`](../docs/3-modelowanie.md).
+Stan na 16.12.2026. Przewodnik dla zespołu: czym jest etap 3, jak liczymy i czytamy wynik, co już wiemy i jak dodać własny model. Jest też podsumowaniem etapu do raportu końcowego. Szczegóły techniczne są w README folderów (linki w tekście), a zasady oceny w [`docs/3-modelowanie.md`](../docs/3-modelowanie.md).
 
 ## W skrócie
 
@@ -10,6 +10,8 @@ Stan na 13.12.2026. Przewodnik dla zespołu: czym jest etap 3, jak liczymy i czy
 - **Poprzeczka.** Model kontrolny, który widzi tylko skróty (HGB na „wszystkich skrótach”), ma we wspólnym oknie dat R@5% 57,3% (95% przedział 44,7–69,8%). Projekt ocenia przewagę modelu właśnie w tym oknie. Reguła „co najmniej połowa rekordów” nadal dopuszcza badania spoza wspólnego okresu u 33 z 82 chorych i u 0 z 31 183 KOR.
 - **Pierwszy model.** Regresja logistyczna na profilu pacjenta (model odniesienia) ma w oknie dat 14,6% (5,6–24,4%): **nie pobija**.
 - **XGBoost** osiągnął w oknie 27,0%, a po strojeniu 20,3%: **nie pobija**.
+- **LightGBM** osiągnął w oknie dat 24,2% (14,1–35,8%): **nie pobija**.
+- **TabNet** osiągnął w oknie dat 15,5% (8,5–24,6%): **nie pobija**.
 - **Analiza eksploracyjna** ([wartość badań](wartosc_badan/README.md), bez ustawień zapisanych przed uruchomieniem):
   - gdy wszystkie rekordy chorego muszą leżeć we wspólnym okresie, HGB na samych datach spada z 43,8% do 1,1%, a na wszystkich skrótach z 57,3% do 25,0%. Część przewagi poprzeczki wynika więc z badań spoza okresu KOR u 33 z 82 chorych;
   - na pierwszym tygodniu we wspólnym okresie dodanie wartości badań do skrótów podnosi wynik w obu metodach: regresja odcinkowa +8,0 p.p. (od −1,2 do +19,0), XGBoost +13,3 p.p. (od +0,6 do +23,6). To przesłanka, a nie werdykt.
@@ -138,10 +140,24 @@ Uzgodnione na spotkaniu z prowadzącym 11.12.2026. Każdy model liczymy tą sam�
 | regresja logistyczna | Łukasz | `regresja/` | wszystkie skróty, regresja (w `kontrole/`) | gotowe: nie pobija |
 | XGBoost | Łukasz | `xgb/` | wszystkie skróty, XGBoost (liczona w tym samym przebiegu) | oceniony lokalnie, ustawienia po strojeniu odrzucone |
 | AutoGluon | Liwia | `ag/` | AutoGluon na wszystkich skrótach, te same ustawienia | sam łączy wiele modeli; limit czasu i preset zapisane z góry |
-| LightGBM | Adrian | `lgbm/` | wszystkie skróty, LightGBM | ta sama rodzina co HGB i XGBoost |
-| TabNet | Adrian | `tabnet/` | wszystkie skróty, TabNet | sieć neuronowa; tylko ok. 685 oznaczonych w treningu, łatwo się przeucza |
+| LightGBM | Adrian | `lgbm/` | wszystkie skróty, LightGBM | oceniony: 68,6% całości, 24,2% w oknie; nie pobija |
+| TabNet | Adrian | `tabnet/` | wszystkie skróty, TabNet | oceniony: 56,7% całości, 15,5% w oknie; nie pobija |
 
 Nazwa folderu nie może być nazwą biblioteki (`xgboost`, `lightgbm`, `autogluon`), bo zasłoniłaby ją przy imporcie.
+
+Wyniki główne (R@5% całości: średnia z 5 list, w nawiasie zakres; okno dat: 95% CI; różnica względem najsilniejszej
+kontroli w oknie):
+
+| Model | cała pula | okno dat | różnica od poprzeczki | werdykt |
+|---|---:|---:|---:|---|
+| regresja | 38,3 (37,8–39,5) | 14,6 (5,6–24,4) | −42,7 (−57,0 do −27,9) | nie pobija |
+| XGBoost | 67,3 (66,6–68,6) | 27,0 (16,9–38,4) | −30,3 (−43,6 do −16,9) | nie pobija |
+| LightGBM | 68,6 (67,3–70,2) | 24,2 (14,1–35,8) | −33,1 (−45,5 do −20,7) | nie pobija |
+| TabNet | 56,7 (41,3–62,0) | 15,5 (8,5–24,6) | −41,8 (−54,4 do −28,9) | nie pobija |
+
+W obu nowych metodach ważność cech wskazuje m.in. NRBC, INR i WPT, które niosą ślady okresu badań; wyniki
+na całej puli są więc dużo wyższe od wyników w oknie i same w sobie nie świadczą o rozpoznawaniu choroby.
+Szczegóły wariantów i ważności: [`LightGBM`](lgbm/README.md) i [`TabNet`](tabnet/README.md).
 
 **Strojenie** (propozycja decyzji 10 w [#61], do potwierdzenia):
 - osobno w każdym układzie, na 3 foldach wewnętrznych jego treningu (`etap2.foldy_wewnetrzne`), więc fold oceny i fold testowy nie biorą w nim udziału;

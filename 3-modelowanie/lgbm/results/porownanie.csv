@@ -1,0 +1,21 @@
+model,ocena,wynik modelu,najsilniejsza kontrola,kontrola,przewaga,przewaga min,przewaga max,kontrola tą samą metodą (LightGBM)
+LightGBM: wynik główny,R@5%,0.6857142857,kontrola: wszystkie skróty (HGB),0.9704081633,-0.2846938775,-0.2908163265,-0.2729591837,0.9693877551
+LightGBM: wynik główny,R@5% okno dat,0.2418555008,kontrola: wszystkie skróty (HGB),0.5729638752,-0.3311083744,-0.5666666667,-0.125,0.550090312
+LightGBM: wynik główny,R@5% grupy braków,0.6010689192,kontrola: wszystkie skróty (HGB),0.9125235295,-0.3114546103,-0.3195876288,-0.2989690721,0.90987546
+LightGBM: wynik główny,R@5% grupy liczby rekordów,0.6917488236,kontrola: wszystkie skróty (HGB),0.9607260012,-0.2689771776,-0.2833876221,-0.255033557,0.9599950424
+LightGBM: class_weight=balanced,R@5%,0.6724489796,kontrola: wszystkie skróty (HGB),0.9704081633,-0.2979591837,-0.3214285714,-0.2806122449,0.9693877551
+LightGBM: class_weight=balanced,R@5% okno dat,0.2416256158,kontrola: wszystkie skróty (HGB),0.5729638752,-0.3313382594,-0.5333333333,-0.1666666667,0.550090312
+LightGBM: class_weight=balanced,R@5% grupy braków,0.5984647189,kontrola: wszystkie skróty (HGB),0.9125235295,-0.3140588106,-0.3333333333,-0.2886597938,0.90987546
+LightGBM: class_weight=balanced,R@5% grupy liczby rekordów,0.684289675,kontrola: wszystkie skróty (HGB),0.9607260012,-0.2764363262,-0.2983050847,-0.255033557,0.9599950424
+LightGBM: profil pierwszy_rekord,R@5%,0.7321428571,kontrola: wszystkie skróty (HGB),0.9704081633,-0.2382653061,-0.262755102,-0.2193877551,0.9693877551
+LightGBM: profil pierwszy_rekord,R@5% okno dat,0.2149589491,kontrola: wszystkie skróty (HGB),0.5729638752,-0.3580049261,-0.5,-0.1666666667,0.550090312
+LightGBM: profil pierwszy_rekord,R@5% grupy braków,0.655587669,kontrola: wszystkie skróty (HGB),0.9125235295,-0.2569358605,-0.2852233677,-0.2336769759,0.90987546
+LightGBM: profil pierwszy_rekord,R@5% grupy liczby rekordów,0.7358150312,kontrola: wszystkie skróty (HGB),0.9607260012,-0.22491097,-0.2474576271,-0.2013422819,0.9599950424
+LightGBM: bez NEUT %NEUT NRBC %NRBC,R@5%,0.6454081633,kontrola: wszystkie skróty (HGB),0.9704081633,-0.325,-0.3545918367,-0.3112244898,0.9693877551
+LightGBM: bez NEUT %NEUT NRBC %NRBC,R@5% okno dat,0.2304187192,kontrola: wszystkie skróty (HGB),0.5729638752,-0.342545156,-0.5333333333,-0.25,0.550090312
+LightGBM: bez NEUT %NEUT NRBC %NRBC,R@5% grupy braków,0.570856612,kontrola: wszystkie skróty (HGB),0.9125235295,-0.3416669175,-0.3581560283,-0.323024055,0.90987546
+LightGBM: bez NEUT %NEUT NRBC %NRBC,R@5% grupy liczby rekordów,0.6675729789,kontrola: wszystkie skróty (HGB),0.9607260012,-0.2931530223,-0.3084745763,-0.2801302931,0.9599950424
+LightGBM: bez imputacji (braki natywnie),R@5%,0.7214285714,kontrola: wszystkie skróty (HGB),0.9704081633,-0.2489795918,-0.2551020408,-0.2346938776,0.9693877551
+LightGBM: bez imputacji (braki natywnie),R@5% okno dat,0.2204187192,kontrola: wszystkie skróty (HGB),0.5729638752,-0.352545156,-0.5,-0.25,0.550090312
+LightGBM: bez imputacji (braki natywnie),R@5% grupy braków,0.6409776252,kontrola: wszystkie skróty (HGB),0.9125235295,-0.2715459043,-0.2886597938,-0.2517730496,0.90987546
+LightGBM: bez imputacji (braki natywnie),R@5% grupy liczby rekordów,0.7384467743,kontrola: wszystkie skróty (HGB),0.9607260012,-0.2222792269,-0.2372881356,-0.2074829932,0.9599950424

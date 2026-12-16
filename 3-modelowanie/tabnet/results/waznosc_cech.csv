@@ -1,0 +1,192 @@
+model,cecha,udział ważności,udział ważności min,udział ważności max,dopasowań,ranga,skrót okresu badań
+TabNet: wynik główny,patient_age,0.1172267106,0.0,0.3249809395,20,1,
+TabNet: wynik główny,%NRBC,0.0977238617,0.0,0.3310544732,20,2,niemierzone przed 2016
+TabNet: wynik główny,NRBC,0.0771619571,0.0,0.3037510997,20,3,niemierzone przed 2016
+TabNet: wynik główny,INR,0.073719017,0.0,0.413687623,20,4,przeliczenie PT na INR zmieniało się z latami
+TabNet: wynik główny,WPT,0.0539981732,0.0,0.2283328852,20,5,przeliczenie PT na INR zmieniało się z latami
+TabNet: wynik główny,KREA,0.0345452073,0.0,0.1782457642,20,6,
+TabNet: wynik główny,HGB,0.0328078785,0.0,0.1409058907,20,7,
+TabNet: wynik główny,RBC,0.0326888716,0.0,0.1834947282,20,8,
+TabNet: wynik główny,eGFRCKD,0.0296072227,0.0,0.1167511471,20,9,niemierzone przed 2014
+TabNet: wynik główny,%LYMPH,0.0292147939,0.0,0.1978347953,20,10,
+TabNet: wynik główny,MCHC,0.028026079,0.0,0.124212612,20,11,
+TabNet: wynik główny,patient_sex,0.0275778667,0.0,0.2257844889,20,12,
+TabNet: wynik główny,WAPTT,0.0238019136,0.0,0.1222706647,20,13,
+TabNet: wynik główny,K,0.0234780273,0.0,0.1345339863,20,14,
+TabNet: wynik główny,EO,0.0232715846,0.0,0.4053241263,20,15,
+TabNet: wynik główny,CRP,0.0224814237,0.0,0.174412342,20,16,
+TabNet: wynik główny,GLU,0.0212083793,0.0,0.2117160523,20,17,
+TabNet: wynik główny,RDW,0.019443303,0.0,0.152543618,20,18,
+TabNet: wynik główny,NEUT,0.0188862592,0.0,0.154282014,20,19,niemierzone przed 2015
+TabNet: wynik główny,MCV,0.0187104714,0.0,0.2467905208,20,20,
+TabNet: wynik główny,HCT,0.0186949968,0.0,0.1107415527,20,21,
+TabNet: wynik główny,MCH,0.018377143,0.0,0.2714183144,20,22,
+TabNet: wynik główny,PT,0.0150165259,0.0,0.0924943318,20,23,przeliczenie PT na INR zmieniało się z latami
+TabNet: wynik główny,BAZO,0.0148880568,0.0,0.096500945,20,24,rośnie z latami
+TabNet: wynik główny,MPV,0.0137940331,0.0,0.1500131606,20,25,
+TabNet: wynik główny,LYMPH,0.0136973662,0.0,0.1520726755,20,26,
+TabNet: wynik główny,Na,0.0132070162,0.0,0.1738664488,20,27,
+TabNet: wynik główny,APTT,0.012578826,0.0,0.1461170471,20,28,
+TabNet: wynik główny,eGFR-MDRD,0.0125327274,0.0,0.0760284049,20,29,niemierzone przed 2014
+TabNet: wynik główny,%IG,0.0117623666,0.0,0.0876550292,20,30,niemierzone przed 2013
+TabNet: wynik główny,%BAZO,0.0092095477,0.0,0.0498414688,20,31,
+TabNet: wynik główny,WBC,0.0083759979,0.0,0.1039829001,20,32,
+TabNet: wynik główny,PLT,0.0080807135,0.0,0.074257424,20,33,
+TabNet: wynik główny,MONO,0.0071927656,0.0,0.1026654839,20,34,
+TabNet: wynik główny,%NEUT,0.0067104049,0.0,0.0565121797,20,35,niemierzone przed 2015
+TabNet: wynik główny,%EO,0.0044432361,0.0,0.0269365226,20,36,
+TabNet: wynik główny,IG,0.0043466384,0.0,0.0740350211,20,37,niemierzone przed 2013
+TabNet: wynik główny,%MONO,0.0015126363,0.0,0.0141920491,20,38,
+TabNet: wagi klas zbalansowane,INR,0.1602681698,0.0,0.4292935502,20,1,przeliczenie PT na INR zmieniało się z latami
+TabNet: wagi klas zbalansowane,WPT,0.0956156624,0.0,0.2309012522,20,2,przeliczenie PT na INR zmieniało się z latami
+TabNet: wagi klas zbalansowane,patient_age,0.0881506101,0.0,0.2019241188,20,3,
+TabNet: wagi klas zbalansowane,%NRBC,0.0666787778,0.0,0.1751931457,20,4,niemierzone przed 2016
+TabNet: wagi klas zbalansowane,MCHC,0.038147591,0.0,0.2156582223,20,5,
+TabNet: wagi klas zbalansowane,NRBC,0.0377966349,0.0,0.1359600579,20,6,niemierzone przed 2016
+TabNet: wagi klas zbalansowane,RBC,0.0357533211,0.0,0.3090475542,20,7,
+TabNet: wagi klas zbalansowane,K,0.034675014,0.0,0.1553047964,20,8,
+TabNet: wagi klas zbalansowane,RDW,0.0314169492,0.0,0.1652926504,20,9,
+TabNet: wagi klas zbalansowane,%IG,0.028055118,0.0,0.1395569934,20,10,niemierzone przed 2013
+TabNet: wagi klas zbalansowane,EO,0.0247208182,0.0,0.1061502522,20,11,
+TabNet: wagi klas zbalansowane,eGFRCKD,0.0237044217,0.0009802001,0.0915768369,20,12,niemierzone przed 2014
+TabNet: wagi klas zbalansowane,eGFR-MDRD,0.0234392766,0.0,0.1069982029,20,13,niemierzone przed 2014
+TabNet: wagi klas zbalansowane,KREA,0.0231905521,0.0,0.1065616927,20,14,
+TabNet: wagi klas zbalansowane,%BAZO,0.0221640143,0.0,0.086742402,20,15,
+TabNet: wagi klas zbalansowane,MCV,0.0198818085,0.0,0.0708834045,20,16,
+TabNet: wagi klas zbalansowane,patient_sex,0.018582866,0.0,0.1168693924,20,17,
+TabNet: wagi klas zbalansowane,HGB,0.0183545095,0.0,0.1049701074,20,18,
+TabNet: wagi klas zbalansowane,HCT,0.018004315,0.0,0.1298790736,20,19,
+TabNet: wagi klas zbalansowane,MCH,0.0177046333,0.0,0.1387650589,20,20,
+TabNet: wagi klas zbalansowane,CRP,0.0152511554,0.0,0.0951686363,20,21,
+TabNet: wagi klas zbalansowane,%EO,0.0144103734,0.0,0.1100512723,20,22,
+TabNet: wagi klas zbalansowane,BAZO,0.0137267717,0.0,0.0790255209,20,23,rośnie z latami
+TabNet: wagi klas zbalansowane,NEUT,0.0129045494,0.0,0.1023862466,20,24,niemierzone przed 2015
+TabNet: wagi klas zbalansowane,IG,0.0116275059,0.0,0.1075548912,20,25,niemierzone przed 2013
+TabNet: wagi klas zbalansowane,PLT,0.0111832424,0.0,0.0510896906,20,26,
+TabNet: wagi klas zbalansowane,%NEUT,0.0111722357,0.0,0.0766841242,20,27,niemierzone przed 2015
+TabNet: wagi klas zbalansowane,MPV,0.0103902923,0.0,0.079750424,20,28,
+TabNet: wagi klas zbalansowane,APTT,0.0103793397,0.0,0.0652536807,20,29,
+TabNet: wagi klas zbalansowane,WAPTT,0.0100819383,0.0,0.1272133671,20,30,
+TabNet: wagi klas zbalansowane,%MONO,0.0087949925,0.0,0.0770197627,20,31,
+TabNet: wagi klas zbalansowane,GLU,0.0087193646,0.0,0.0982142149,20,32,
+TabNet: wagi klas zbalansowane,PT,0.0081166687,1.762e-07,0.0930748049,20,33,przeliczenie PT na INR zmieniało się z latami
+TabNet: wagi klas zbalansowane,MONO,0.0074349106,0.0,0.0516533324,20,34,
+TabNet: wagi klas zbalansowane,%LYMPH,0.00678687,0.0,0.0456904814,20,35,
+TabNet: wagi klas zbalansowane,Na,0.0048681864,0.0,0.0250222691,20,36,
+TabNet: wagi klas zbalansowane,LYMPH,0.004731496,0.0,0.0530033131,20,37,
+TabNet: wagi klas zbalansowane,WBC,0.0031150439,0.0,0.0196825795,20,38,
+TabNet: profil pierwszy_rekord,INR,0.1537829685,0.0,0.4347341819,20,1,przeliczenie PT na INR zmieniało się z latami
+TabNet: profil pierwszy_rekord,patient_age,0.1135911157,0.0135335486,0.2175017199,20,2,
+TabNet: profil pierwszy_rekord,%NRBC,0.103337623,0.0,0.368648537,20,3,niemierzone przed 2016
+TabNet: profil pierwszy_rekord,WPT,0.1022259076,0.0,0.3619372433,20,4,przeliczenie PT na INR zmieniało się z latami
+TabNet: profil pierwszy_rekord,NRBC,0.0508243693,0.0,0.3526866782,20,5,niemierzone przed 2016
+TabNet: profil pierwszy_rekord,patient_sex,0.0415110617,0.0,0.305618377,20,6,
+TabNet: profil pierwszy_rekord,PLT,0.0340706532,0.0,0.3467359314,20,7,
+TabNet: profil pierwszy_rekord,RBC,0.0309377945,0.0,0.1807801737,20,8,
+TabNet: profil pierwszy_rekord,%BAZO,0.0274775871,0.0,0.1164185216,20,9,
+TabNet: profil pierwszy_rekord,eGFRCKD,0.0244667443,0.0,0.1435901122,20,10,niemierzone przed 2014
+TabNet: profil pierwszy_rekord,eGFR-MDRD,0.0228388825,0.0,0.1319195074,20,11,niemierzone przed 2014
+TabNet: profil pierwszy_rekord,KREA,0.0224374059,0.0,0.1106964257,20,12,
+TabNet: profil pierwszy_rekord,K,0.0210096277,0.0,0.0866969043,20,13,
+TabNet: profil pierwszy_rekord,BAZO,0.0209197647,0.0,0.1603638527,20,14,rośnie z latami
+TabNet: profil pierwszy_rekord,NEUT,0.020621514,0.0,0.253300432,20,15,niemierzone przed 2015
+TabNet: profil pierwszy_rekord,MPV,0.0181150348,0.0,0.1360502949,20,16,
+TabNet: profil pierwszy_rekord,RDW,0.0179061384,0.0,0.1310082098,20,17,
+TabNet: profil pierwszy_rekord,GLU,0.0174316266,0.0,0.2114677067,20,18,
+TabNet: profil pierwszy_rekord,%IG,0.0157775125,0.0,0.0856010708,20,19,niemierzone przed 2013
+TabNet: profil pierwszy_rekord,WAPTT,0.0153291794,0.0,0.1036715811,20,20,
+TabNet: profil pierwszy_rekord,HCT,0.0135360346,0.0,0.1215560714,20,21,
+TabNet: profil pierwszy_rekord,APTT,0.0125189218,0.0,0.0842256755,20,22,
+TabNet: profil pierwszy_rekord,MCV,0.0110480943,0.0,0.0689148747,20,23,
+TabNet: profil pierwszy_rekord,PT,0.0104764797,0.0,0.1194054313,20,24,przeliczenie PT na INR zmieniało się z latami
+TabNet: profil pierwszy_rekord,MCHC,0.0101387487,0.0,0.0854363425,20,25,
+TabNet: profil pierwszy_rekord,MCH,0.0085890402,0.0,0.1084297371,20,26,
+TabNet: profil pierwszy_rekord,Na,0.0076106625,0.0,0.0814680155,20,27,
+TabNet: profil pierwszy_rekord,LYMPH,0.0073087009,0.0,0.0765561452,20,28,
+TabNet: profil pierwszy_rekord,%MONO,0.0072420598,0.0,0.0665810101,20,29,
+TabNet: profil pierwszy_rekord,EO,0.0069569501,0.0,0.0440538076,20,30,
+TabNet: profil pierwszy_rekord,HGB,0.0069203543,0.0,0.0934237846,20,31,
+TabNet: profil pierwszy_rekord,CRP,0.0060042466,0.0,0.0454811277,20,32,
+TabNet: profil pierwszy_rekord,IG,0.0046590687,0.0,0.0431565782,20,33,niemierzone przed 2013
+TabNet: profil pierwszy_rekord,%LYMPH,0.0038894643,0.0,0.0574097779,20,34,
+TabNet: profil pierwszy_rekord,%NEUT,0.0029275329,0.0,0.0339352808,20,35,niemierzone przed 2015
+TabNet: profil pierwszy_rekord,WBC,0.0029236906,0.0,0.0207716384,20,36,
+TabNet: profil pierwszy_rekord,%EO,0.001944757,0.0,0.0302570387,20,37,
+TabNet: profil pierwszy_rekord,MONO,0.0006926815,0.0,0.0114287073,20,38,
+TabNet: bez NEUT %NEUT NRBC %NRBC,INR,0.1582940137,0.0,0.376899853,20,1,przeliczenie PT na INR zmieniało się z latami
+TabNet: bez NEUT %NEUT NRBC %NRBC,WPT,0.1213661087,0.0,0.3510325133,20,2,przeliczenie PT na INR zmieniało się z latami
+TabNet: bez NEUT %NEUT NRBC %NRBC,patient_age,0.1162479225,0.0,0.2728283362,20,3,
+TabNet: bez NEUT %NEUT NRBC %NRBC,K,0.0381439663,0.0,0.1608255288,20,4,
+TabNet: bez NEUT %NEUT NRBC %NRBC,%BAZO,0.0352758912,0.0,0.1198219388,20,5,
+TabNet: bez NEUT %NEUT NRBC %NRBC,RDW,0.0337642516,0.0,0.1315856683,20,6,
+TabNet: bez NEUT %NEUT NRBC %NRBC,%EO,0.0292779942,0.0,0.1862477302,20,7,
+TabNet: bez NEUT %NEUT NRBC %NRBC,RBC,0.028260092,0.0,0.1563177474,20,8,
+TabNet: bez NEUT %NEUT NRBC %NRBC,eGFRCKD,0.0270417497,0.0,0.0951533687,20,9,niemierzone przed 2014
+TabNet: bez NEUT %NEUT NRBC %NRBC,eGFR-MDRD,0.0243384941,0.0,0.2133323947,20,10,niemierzone przed 2014
+TabNet: bez NEUT %NEUT NRBC %NRBC,BAZO,0.0243128888,0.0,0.0949620616,20,11,rośnie z latami
+TabNet: bez NEUT %NEUT NRBC %NRBC,WAPTT,0.0229403075,0.0,0.1068402816,20,12,
+TabNet: bez NEUT %NEUT NRBC %NRBC,patient_sex,0.021723849,0.0,0.1425120094,20,13,
+TabNet: bez NEUT %NEUT NRBC %NRBC,PLT,0.0205352507,0.0,0.1183601293,20,14,
+TabNet: bez NEUT %NEUT NRBC %NRBC,GLU,0.0204477065,0.0,0.1110767847,20,15,
+TabNet: bez NEUT %NEUT NRBC %NRBC,APTT,0.0199034836,0.0,0.1915734392,20,16,
+TabNet: bez NEUT %NEUT NRBC %NRBC,MCV,0.0197578955,0.0,0.122319211,20,17,
+TabNet: bez NEUT %NEUT NRBC %NRBC,HCT,0.0187747446,0.0,0.1645203867,20,18,
+TabNet: bez NEUT %NEUT NRBC %NRBC,MCHC,0.0183264729,0.0,0.0841901791,20,19,
+TabNet: bez NEUT %NEUT NRBC %NRBC,KREA,0.0179101817,0.0,0.0757745266,20,20,
+TabNet: bez NEUT %NEUT NRBC %NRBC,%IG,0.0171040473,0.0,0.0584405029,20,21,niemierzone przed 2013
+TabNet: bez NEUT %NEUT NRBC %NRBC,PT,0.0163590756,0.0,0.1076871919,20,22,przeliczenie PT na INR zmieniało się z latami
+TabNet: bez NEUT %NEUT NRBC %NRBC,MCH,0.0159764535,0.0,0.1334554115,20,23,
+TabNet: bez NEUT %NEUT NRBC %NRBC,%MONO,0.0156291092,0.0,0.1264934226,20,24,
+TabNet: bez NEUT %NEUT NRBC %NRBC,Na,0.0155956925,0.0,0.2274977666,20,25,
+TabNet: bez NEUT %NEUT NRBC %NRBC,MPV,0.0140299866,0.0,0.1220791969,20,26,
+TabNet: bez NEUT %NEUT NRBC %NRBC,MONO,0.0132154277,0.0,0.0841934393,20,27,
+TabNet: bez NEUT %NEUT NRBC %NRBC,HGB,0.0130139551,0.0,0.0841243668,20,28,
+TabNet: bez NEUT %NEUT NRBC %NRBC,LYMPH,0.0122118832,0.0,0.0890939255,20,29,
+TabNet: bez NEUT %NEUT NRBC %NRBC,CRP,0.011944143,0.0,0.0558884155,20,30,
+TabNet: bez NEUT %NEUT NRBC %NRBC,WBC,0.011938447,0.0,0.0477254932,20,31,
+TabNet: bez NEUT %NEUT NRBC %NRBC,%LYMPH,0.0104027869,0.0,0.0662819008,20,32,
+TabNet: bez NEUT %NEUT NRBC %NRBC,EO,0.0083588182,0.0,0.1050945796,20,33,
+TabNet: bez NEUT %NEUT NRBC %NRBC,IG,0.0075769094,0.0,0.0653721121,20,34,niemierzone przed 2013
+kontrola: wszystkie skróty (TabNet),ostatnie,0.2195575422,0.0,0.5675464468,20,1,
+kontrola: wszystkie skróty (TabNet),pierwsze,0.1747439273,0.0,0.5810517294,20,2,
+kontrola: wszystkie skróty (TabNet),braki: CRP,0.0591831485,0.0,0.3465125375,20,3,
+kontrola: wszystkie skróty (TabNet),braki: %NRBC,0.0466305263,0.0,0.2459215687,20,4,
+kontrola: wszystkie skróty (TabNet),patient_age,0.0380196658,0.0,0.1394537128,20,5,
+kontrola: wszystkie skróty (TabNet),braki: K,0.0349082017,0.0,0.2355398038,20,6,
+kontrola: wszystkie skróty (TabNet),braki: PT,0.0275963402,0.0,0.1709483973,20,7,
+kontrola: wszystkie skróty (TabNet),braki: WPT,0.0266867627,0.0,0.1619226754,20,8,
+kontrola: wszystkie skróty (TabNet),braki: NRBC,0.0261500994,0.0,0.1858280183,20,9,
+kontrola: wszystkie skróty (TabNet),braki: %NEUT,0.0243384484,0.0,0.196008469,20,10,
+kontrola: wszystkie skróty (TabNet),braki: Na,0.0237329999,0.0,0.1541575748,20,11,
+kontrola: wszystkie skróty (TabNet),braki: WAPTT,0.0217311501,0.0,0.1312264376,20,12,
+kontrola: wszystkie skróty (TabNet),braki: eGFR-MDRD,0.0187385804,0.0,0.1503405915,20,13,
+kontrola: wszystkie skróty (TabNet),braki: eGFRCKD,0.0182179479,0.0,0.0691201633,20,14,
+kontrola: wszystkie skróty (TabNet),braki: MCH,0.0181721577,0.0,0.2128862907,20,15,
+kontrola: wszystkie skróty (TabNet),braki: INR,0.0155521298,0.0,0.0622722968,20,16,
+kontrola: wszystkie skróty (TabNet),n_rek,0.0146094654,0.0,0.1415564663,20,17,
+kontrola: wszystkie skróty (TabNet),braki: EO,0.0138210122,0.0,0.1323270808,20,18,
+kontrola: wszystkie skróty (TabNet),braki: APTT,0.013431514,0.0,0.0913858004,20,19,
+kontrola: wszystkie skróty (TabNet),braki: LYMPH,0.0130817979,0.0,0.1741442227,20,20,
+kontrola: wszystkie skróty (TabNet),braki: MCV,0.0122254422,0.0,0.1942327226,20,21,
+kontrola: wszystkie skróty (TabNet),braki: GLU,0.0121817229,0.0,0.0772845169,20,22,
+kontrola: wszystkie skróty (TabNet),braki: %IG,0.0108856616,0.0,0.0837882002,20,23,
+kontrola: wszystkie skróty (TabNet),braki: BAZO,0.010191157,0.0,0.1151873653,20,24,
+kontrola: wszystkie skróty (TabNet),braki: MPV,0.0099232889,0.0,0.117327686,20,25,
+kontrola: wszystkie skróty (TabNet),braki: RDW,0.0098600861,0.0,0.143608571,20,26,
+kontrola: wszystkie skróty (TabNet),braki: HCT,0.0080701779,0.0,0.0568049532,20,27,
+kontrola: wszystkie skróty (TabNet),braki: %MONO,0.0074275032,0.0,0.0826880465,20,28,
+kontrola: wszystkie skróty (TabNet),braki: %EO,0.0072911832,0.0,0.0828072269,20,29,
+kontrola: wszystkie skróty (TabNet),braki: HGB,0.0072245675,0.0,0.1399435233,20,30,
+kontrola: wszystkie skróty (TabNet),patient_sex,0.0067634025,0.0,0.0610761927,20,31,
+kontrola: wszystkie skróty (TabNet),braki: NEUT,0.0065085017,0.0,0.0840403271,20,32,
+kontrola: wszystkie skróty (TabNet),braki: %LYMPH,0.0062241325,0.0,0.1034899107,20,33,
+kontrola: wszystkie skróty (TabNet),braki: patient_age,0.0055043307,0.0,0.0811977091,20,34,
+kontrola: wszystkie skróty (TabNet),braki: KREA,0.0050743154,0.0,0.0435181459,20,35,
+kontrola: wszystkie skróty (TabNet),braki: IG,0.0048341643,0.0,0.0491769985,20,36,
+kontrola: wszystkie skróty (TabNet),braki: MCHC,0.0038400599,0.0,0.0646956864,20,37,
+kontrola: wszystkie skróty (TabNet),braki: %BAZO,0.0036483985,0.0,0.0436356917,20,38,
+kontrola: wszystkie skróty (TabNet),braki: MONO,0.0034913034,0.0,0.0333474656,20,39,
+kontrola: wszystkie skróty (TabNet),braki: WBC,0.003338687,0.0,0.017626919,20,40,
+kontrola: wszystkie skróty (TabNet),braki: PLT,0.00295039,0.0,0.0202515394,20,41,
+kontrola: wszystkie skróty (TabNet),braki: RBC,0.0018413493,0.0,0.0153065142,20,42,
+kontrola: wszystkie skróty (TabNet),braki: patient_sex,0.0017967562,0.0,0.0083955793,20,43,

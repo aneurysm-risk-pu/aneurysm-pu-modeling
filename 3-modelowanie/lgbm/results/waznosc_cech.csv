@@ -1,0 +1,230 @@
+model,cecha,udział zysku,udział zysku min,udział zysku max,dopasowań,ranga zysku,skrót okresu badań
+LightGBM: wynik główny,NRBC,0.1854858944,0.1159352082,0.2214654064,20,1,niemierzone przed 2016
+LightGBM: wynik główny,INR,0.0990647314,0.0885006265,0.1125015388,20,2,przeliczenie PT na INR zmieniało się z latami
+LightGBM: wynik główny,WPT,0.0897523736,0.0735065357,0.1339752898,20,3,przeliczenie PT na INR zmieniało się z latami
+LightGBM: wynik główny,patient_age,0.0409931053,0.0319042768,0.0479420404,20,4,
+LightGBM: wynik główny,RDW,0.0357397953,0.021393984,0.0773831117,20,5,
+LightGBM: wynik główny,MCHC,0.0314010806,0.0241135864,0.038929888,20,6,
+LightGBM: wynik główny,%IG,0.0305943843,0.0173424458,0.0515619751,20,7,niemierzone przed 2013
+LightGBM: wynik główny,CRP,0.0257457496,0.0183947321,0.0322589888,20,8,
+LightGBM: wynik główny,K,0.0247290256,0.019494598,0.0284145992,20,9,
+LightGBM: wynik główny,MCV,0.0229819159,0.0170357942,0.0311241858,20,10,
+LightGBM: wynik główny,KREA,0.0219601234,0.0164512968,0.0280119428,20,11,
+LightGBM: wynik główny,GLU,0.0213629495,0.0145590196,0.027588174,20,12,
+LightGBM: wynik główny,RBC,0.0198339046,0.0163322834,0.0240165072,20,13,
+LightGBM: wynik główny,PLT,0.0192799358,0.0137865786,0.0271328571,20,14,
+LightGBM: wynik główny,MPV,0.0183344742,0.015302326,0.0233098617,20,15,
+LightGBM: wynik główny,%BAZO,0.0173502187,0.0122223307,0.0253690867,20,16,
+LightGBM: wynik główny,%MONO,0.0171728762,0.0117109649,0.023321636,20,17,
+LightGBM: wynik główny,LYMPH,0.0157776786,0.0095181337,0.0209780986,20,18,
+LightGBM: wynik główny,eGFRCKD,0.0157062846,0.0107828615,0.0254549548,20,19,niemierzone przed 2014
+LightGBM: wynik główny,Na,0.0155197504,0.0097452386,0.0209830476,20,20,
+LightGBM: wynik główny,EO,0.0154160658,0.0129921442,0.0182680123,20,21,
+LightGBM: wynik główny,MONO,0.0153352618,0.0105736329,0.0193335142,20,22,
+LightGBM: wynik główny,NEUT,0.0152808907,0.0120176246,0.0205351107,20,23,niemierzone przed 2015
+LightGBM: wynik główny,MCH,0.0146928054,0.0102893457,0.0196369978,20,24,
+LightGBM: wynik główny,PT,0.0141391745,0.0096413954,0.0180165171,20,25,przeliczenie PT na INR zmieniało się z latami
+LightGBM: wynik główny,%NRBC,0.013953499,0.0052665262,0.0232032618,20,26,niemierzone przed 2016
+LightGBM: wynik główny,WAPTT,0.0136932135,0.0087958693,0.0189901116,20,27,
+LightGBM: wynik główny,HGB,0.0136731417,0.0092154479,0.016762275,20,28,
+LightGBM: wynik główny,%EO,0.0135807003,0.0100156916,0.0187007811,20,29,
+LightGBM: wynik główny,WBC,0.0132688911,0.0099961399,0.0166274988,20,30,
+LightGBM: wynik główny,eGFR-MDRD,0.0132609068,0.0071456911,0.0246988397,20,31,niemierzone przed 2014
+LightGBM: wynik główny,HCT,0.0131334382,0.0100164847,0.0168787053,20,32,
+LightGBM: wynik główny,BAZO,0.0127405882,0.0079992158,0.020539098,20,33,rośnie z latami
+LightGBM: wynik główny,%LYMPH,0.0123486152,0.0092274125,0.0172173604,20,34,
+LightGBM: wynik główny,APTT,0.0115071608,0.0084927316,0.0162298229,20,35,
+LightGBM: wynik główny,%NEUT,0.0114864801,0.0093069581,0.0153258969,20,36,niemierzone przed 2015
+LightGBM: wynik główny,IG,0.0112342314,0.0077087396,0.0151394738,20,37,niemierzone przed 2013
+LightGBM: wynik główny,patient_sex,0.0024686839,0.0008075944,0.0064769744,20,38,
+LightGBM: class_weight=balanced,NRBC,0.1770218848,0.1520701631,0.1998620584,20,1,niemierzone przed 2016
+LightGBM: class_weight=balanced,INR,0.1236757861,0.112875752,0.1375639519,20,2,przeliczenie PT na INR zmieniało się z latami
+LightGBM: class_weight=balanced,WPT,0.1030447877,0.0942583216,0.117703405,20,3,przeliczenie PT na INR zmieniało się z latami
+LightGBM: class_weight=balanced,patient_age,0.0576446152,0.0423714275,0.0686519526,20,4,
+LightGBM: class_weight=balanced,RDW,0.0315914471,0.0237549415,0.0439152304,20,5,
+LightGBM: class_weight=balanced,CRP,0.0291160378,0.0208863676,0.0368339639,20,6,
+LightGBM: class_weight=balanced,K,0.0269466107,0.0202362999,0.0334322563,20,7,
+LightGBM: class_weight=balanced,MCHC,0.0260127952,0.0201194405,0.0327982805,20,8,
+LightGBM: class_weight=balanced,GLU,0.0234276559,0.0188694787,0.0289542654,20,9,
+LightGBM: class_weight=balanced,KREA,0.022596426,0.0114293504,0.0330783623,20,10,
+LightGBM: class_weight=balanced,MCV,0.0222776972,0.0151759096,0.0305139489,20,11,
+LightGBM: class_weight=balanced,RBC,0.0218099478,0.0128875014,0.0311544239,20,12,
+LightGBM: class_weight=balanced,%IG,0.0216635664,0.0158710522,0.0286451994,20,13,niemierzone przed 2013
+LightGBM: class_weight=balanced,PLT,0.0180277868,0.0134080877,0.0265933231,20,14,
+LightGBM: class_weight=balanced,%MONO,0.0164980803,0.0110721082,0.0224155773,20,15,
+LightGBM: class_weight=balanced,MPV,0.0159607194,0.0110273646,0.0242760663,20,16,
+LightGBM: class_weight=balanced,LYMPH,0.0149666062,0.010800891,0.0185397183,20,17,
+LightGBM: class_weight=balanced,eGFRCKD,0.0144845685,0.0088600878,0.0210962953,20,18,niemierzone przed 2014
+LightGBM: class_weight=balanced,MCH,0.0142471328,0.0093381442,0.0212896695,20,19,
+LightGBM: class_weight=balanced,APTT,0.0140533384,0.0078940906,0.0237249105,20,20,
+LightGBM: class_weight=balanced,WAPTT,0.0140365165,0.0086365314,0.0217463595,20,21,
+LightGBM: class_weight=balanced,HGB,0.0138977214,0.0091661085,0.021669696,20,22,
+LightGBM: class_weight=balanced,%EO,0.0138630837,0.009987429,0.0199074486,20,23,
+LightGBM: class_weight=balanced,Na,0.0131383283,0.008421604,0.0187003,20,24,
+LightGBM: class_weight=balanced,%BAZO,0.0128065314,0.0087815578,0.018134489,20,25,
+LightGBM: class_weight=balanced,HCT,0.0127783262,0.0097617189,0.0166332621,20,26,
+LightGBM: class_weight=balanced,EO,0.012774992,0.0080707524,0.0163549104,20,27,
+LightGBM: class_weight=balanced,%NRBC,0.0124058629,0.0048546438,0.021652575,20,28,niemierzone przed 2016
+LightGBM: class_weight=balanced,MONO,0.0120805092,0.0097925338,0.0158229447,20,29,
+LightGBM: class_weight=balanced,%LYMPH,0.0117570845,0.0075464997,0.0174237741,20,30,
+LightGBM: class_weight=balanced,WBC,0.0116349695,0.0092801535,0.0197895875,20,31,
+LightGBM: class_weight=balanced,PT,0.0114100108,0.0082325933,0.0157233598,20,32,przeliczenie PT na INR zmieniało się z latami
+LightGBM: class_weight=balanced,IG,0.0109404067,0.0046350474,0.0163831962,20,33,niemierzone przed 2013
+LightGBM: class_weight=balanced,NEUT,0.0109019772,0.007766962,0.0148935676,20,34,niemierzone przed 2015
+LightGBM: class_weight=balanced,%NEUT,0.0097591734,0.0067175777,0.0135490164,20,35,niemierzone przed 2015
+LightGBM: class_weight=balanced,BAZO,0.0090447138,0.006263493,0.0131985203,20,36,rośnie z latami
+LightGBM: class_weight=balanced,eGFR-MDRD,0.0088338335,0.0040383745,0.0141037769,20,37,niemierzone przed 2014
+LightGBM: class_weight=balanced,patient_sex,0.0028684687,0.0005071239,0.006657206,20,38,
+LightGBM: profil pierwszy_rekord,NRBC,0.2188062243,0.1352386362,0.2609209792,20,1,niemierzone przed 2016
+LightGBM: profil pierwszy_rekord,INR,0.0978182655,0.0842752635,0.1135024989,20,2,przeliczenie PT na INR zmieniało się z latami
+LightGBM: profil pierwszy_rekord,WPT,0.0970962868,0.089609,0.1195624791,20,3,przeliczenie PT na INR zmieniało się z latami
+LightGBM: profil pierwszy_rekord,patient_age,0.0364516691,0.0306060137,0.0432346437,20,4,
+LightGBM: profil pierwszy_rekord,RDW,0.0328800751,0.0182630298,0.0704403394,20,5,
+LightGBM: profil pierwszy_rekord,%IG,0.0286838877,0.0173375158,0.0537576392,20,6,niemierzone przed 2013
+LightGBM: profil pierwszy_rekord,MCHC,0.0258109139,0.0192821597,0.0323363452,20,7,
+LightGBM: profil pierwszy_rekord,CRP,0.0248082888,0.0175706703,0.0336818784,20,8,
+LightGBM: profil pierwszy_rekord,K,0.0242967782,0.0202049181,0.0295901929,20,9,
+LightGBM: profil pierwszy_rekord,WAPTT,0.0234381168,0.0122906253,0.0316475412,20,10,
+LightGBM: profil pierwszy_rekord,GLU,0.020890836,0.0178928538,0.0259715771,20,11,
+LightGBM: profil pierwszy_rekord,MCV,0.0207025735,0.0159587426,0.0241635978,20,12,
+LightGBM: profil pierwszy_rekord,KREA,0.019731359,0.0144567368,0.0275529512,20,13,
+LightGBM: profil pierwszy_rekord,PLT,0.0197264304,0.0154262611,0.0252969825,20,14,
+LightGBM: profil pierwszy_rekord,RBC,0.0191381598,0.0160900836,0.0298502606,20,15,
+LightGBM: profil pierwszy_rekord,MPV,0.0173549397,0.0148135803,0.0212627141,20,16,
+LightGBM: profil pierwszy_rekord,LYMPH,0.016264031,0.0123860257,0.0208706055,20,17,
+LightGBM: profil pierwszy_rekord,NEUT,0.0161990379,0.0096187568,0.0242243742,20,18,niemierzone przed 2015
+LightGBM: profil pierwszy_rekord,%BAZO,0.0156660261,0.0074000175,0.0213681234,20,19,
+LightGBM: profil pierwszy_rekord,%MONO,0.0150816241,0.0118754849,0.017889549,20,20,
+LightGBM: profil pierwszy_rekord,MONO,0.0147725361,0.0107033165,0.0205452035,20,21,
+LightGBM: profil pierwszy_rekord,WBC,0.014725602,0.0116140127,0.0184127901,20,22,
+LightGBM: profil pierwszy_rekord,%NRBC,0.0146405323,0.0059906719,0.0370570837,20,23,niemierzone przed 2016
+LightGBM: profil pierwszy_rekord,HCT,0.01417917,0.0094714442,0.0225679314,20,24,
+LightGBM: profil pierwszy_rekord,Na,0.0139121282,0.0109924158,0.0187580524,20,25,
+LightGBM: profil pierwszy_rekord,MCH,0.012786414,0.0082889794,0.0171804131,20,26,
+LightGBM: profil pierwszy_rekord,HGB,0.0127439662,0.0100071493,0.0155168731,20,27,
+LightGBM: profil pierwszy_rekord,BAZO,0.0126950509,0.0072188726,0.0228547989,20,28,rośnie z latami
+LightGBM: profil pierwszy_rekord,%NEUT,0.0124524238,0.0077743613,0.0173408888,20,29,niemierzone przed 2015
+LightGBM: profil pierwszy_rekord,eGFRCKD,0.0119880258,0.0056607638,0.0213685896,20,30,niemierzone przed 2014
+LightGBM: profil pierwszy_rekord,%LYMPH,0.0118355366,0.008591983,0.0138404716,20,31,
+LightGBM: profil pierwszy_rekord,IG,0.0117992232,0.0075907561,0.0300300296,20,32,niemierzone przed 2013
+LightGBM: profil pierwszy_rekord,EO,0.0113994253,0.0085739149,0.0141745009,20,33,
+LightGBM: profil pierwszy_rekord,%EO,0.0105441784,0.0053647658,0.0151932581,20,34,
+LightGBM: profil pierwszy_rekord,eGFR-MDRD,0.0096954258,0.0065099677,0.0146406334,20,35,niemierzone przed 2014
+LightGBM: profil pierwszy_rekord,PT,0.0091235206,0.006756607,0.011646085,20,36,przeliczenie PT na INR zmieniało się z latami
+LightGBM: profil pierwszy_rekord,APTT,0.0079746556,0.0037155839,0.0154451222,20,37,
+LightGBM: profil pierwszy_rekord,patient_sex,0.0018866615,0.0009305615,0.0032502566,20,38,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,INR,0.148164161,0.1199579023,0.1666995982,20,1,przeliczenie PT na INR zmieniało się z latami
+LightGBM: bez NEUT %NEUT NRBC %NRBC,WPT,0.1134997229,0.1041823995,0.1277962091,20,2,przeliczenie PT na INR zmieniało się z latami
+LightGBM: bez NEUT %NEUT NRBC %NRBC,patient_age,0.0551811759,0.0489939093,0.0631906264,20,3,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,eGFR-MDRD,0.0411256639,0.0307409253,0.059536184,20,4,niemierzone przed 2014
+LightGBM: bez NEUT %NEUT NRBC %NRBC,K,0.0400653208,0.0327810691,0.0473006786,20,5,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,MCHC,0.0352828005,0.0281407368,0.0440212016,20,6,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,CRP,0.0345108421,0.0271511452,0.0436753774,20,7,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,KREA,0.0300089205,0.0215042195,0.0376097743,20,8,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,%BAZO,0.0263508254,0.0173011531,0.0377108416,20,9,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,BAZO,0.0259942111,0.0134101937,0.0396873455,20,10,rośnie z latami
+LightGBM: bez NEUT %NEUT NRBC %NRBC,GLU,0.0256897887,0.0211619763,0.0335882332,20,11,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,RDW,0.0249872166,0.020856815,0.0309963906,20,12,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,eGFRCKD,0.0247552204,0.0182972161,0.0402025862,20,13,niemierzone przed 2014
+LightGBM: bez NEUT %NEUT NRBC %NRBC,RBC,0.0245231962,0.018112314,0.0284954286,20,14,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,MCV,0.0236467309,0.0178968955,0.0293977762,20,15,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,WBC,0.0231015035,0.0193542003,0.0277114114,20,16,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,PLT,0.022578356,0.0171320669,0.0301027759,20,17,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,%IG,0.0224817162,0.0175396221,0.0299461239,20,18,niemierzone przed 2013
+LightGBM: bez NEUT %NEUT NRBC %NRBC,EO,0.0207189437,0.0140669908,0.0259495528,20,19,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,MPV,0.0206090463,0.0161275917,0.0258117611,20,20,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,MONO,0.0199823904,0.0145845558,0.0246239703,20,21,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,PT,0.0197893247,0.013809111,0.0251815033,20,22,przeliczenie PT na INR zmieniało się z latami
+LightGBM: bez NEUT %NEUT NRBC %NRBC,LYMPH,0.0192870882,0.0137884629,0.0245576526,20,23,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,%MONO,0.0183425287,0.0159866784,0.0222117607,20,24,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,Na,0.0182566834,0.0127205061,0.0231331986,20,25,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,%EO,0.0180006595,0.0135841415,0.0252212687,20,26,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,%LYMPH,0.0174002864,0.012852964,0.02099021,20,27,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,MCH,0.0146852173,0.0107660832,0.0171650128,20,28,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,HGB,0.0142285716,0.0098053467,0.0199027417,20,29,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,HCT,0.0140445529,0.0105754803,0.0192272398,20,30,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,WAPTT,0.0137166236,0.0110585095,0.0193739637,20,31,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,IG,0.0129742976,0.0091003816,0.0165537999,20,32,niemierzone przed 2013
+LightGBM: bez NEUT %NEUT NRBC %NRBC,APTT,0.0122351155,0.0084644507,0.0158388791,20,33,
+LightGBM: bez NEUT %NEUT NRBC %NRBC,patient_sex,0.0037812977,0.0023584617,0.0057799708,20,34,
+LightGBM: bez imputacji (braki natywnie),%NRBC,0.2252136946,0.2042442314,0.2462673686,20,1,niemierzone przed 2016
+LightGBM: bez imputacji (braki natywnie),INR,0.1127985207,0.0977259949,0.126448339,20,2,przeliczenie PT na INR zmieniało się z latami
+LightGBM: bez imputacji (braki natywnie),WPT,0.1050127352,0.0953629168,0.118924013,20,3,przeliczenie PT na INR zmieniało się z latami
+LightGBM: bez imputacji (braki natywnie),CRP,0.0338437382,0.0303106122,0.0381210004,20,4,
+LightGBM: bez imputacji (braki natywnie),patient_age,0.033270641,0.0284738089,0.038073461,20,5,
+LightGBM: bez imputacji (braki natywnie),MCHC,0.0258273113,0.0196506886,0.0337999577,20,6,
+LightGBM: bez imputacji (braki natywnie),K,0.0257672975,0.0182212658,0.03280813,20,7,
+LightGBM: bez imputacji (braki natywnie),GLU,0.0250648584,0.0196717349,0.0326207055,20,8,
+LightGBM: bez imputacji (braki natywnie),KREA,0.024345549,0.0191631878,0.0326421479,20,9,
+LightGBM: bez imputacji (braki natywnie),WAPTT,0.0202299484,0.0132965241,0.0355009502,20,10,
+LightGBM: bez imputacji (braki natywnie),Na,0.0198147066,0.0144672241,0.024404691,20,11,
+LightGBM: bez imputacji (braki natywnie),MCV,0.0197390316,0.0116694473,0.0259337165,20,12,
+LightGBM: bez imputacji (braki natywnie),RBC,0.0185770235,0.0124792139,0.0232457904,20,13,
+LightGBM: bez imputacji (braki natywnie),MPV,0.0182966847,0.0140386022,0.0222331638,20,14,
+LightGBM: bez imputacji (braki natywnie),RDW,0.018018499,0.0132948285,0.0217011625,20,15,
+LightGBM: bez imputacji (braki natywnie),NEUT,0.016465343,0.0127925146,0.0218650533,20,16,niemierzone przed 2015
+LightGBM: bez imputacji (braki natywnie),PLT,0.0157537746,0.0093987523,0.0183535703,20,17,
+LightGBM: bez imputacji (braki natywnie),%IG,0.0156599397,0.0118875249,0.0189133055,20,18,niemierzone przed 2013
+LightGBM: bez imputacji (braki natywnie),%MONO,0.0156019298,0.0114047198,0.0217761088,20,19,
+LightGBM: bez imputacji (braki natywnie),LYMPH,0.0141518543,0.011815798,0.0197897693,20,20,
+LightGBM: bez imputacji (braki natywnie),%NEUT,0.0140452446,0.0107419695,0.0175258274,20,21,niemierzone przed 2015
+LightGBM: bez imputacji (braki natywnie),HCT,0.0138955093,0.0102102908,0.0181810463,20,22,
+LightGBM: bez imputacji (braki natywnie),MONO,0.0137317596,0.0102966927,0.0176409185,20,23,
+LightGBM: bez imputacji (braki natywnie),%EO,0.0129696769,0.0078519011,0.0179174158,20,24,
+LightGBM: bez imputacji (braki natywnie),HGB,0.0127957296,0.0102753454,0.0176496982,20,25,
+LightGBM: bez imputacji (braki natywnie),MCH,0.0127184857,0.0083030519,0.0157848251,20,26,
+LightGBM: bez imputacji (braki natywnie),EO,0.0123208826,0.0095789693,0.0158411199,20,27,
+LightGBM: bez imputacji (braki natywnie),WBC,0.0119137263,0.0102782168,0.0138849287,20,28,
+LightGBM: bez imputacji (braki natywnie),eGFRCKD,0.0116729446,0.0065921845,0.014521857,20,29,niemierzone przed 2014
+LightGBM: bez imputacji (braki natywnie),%LYMPH,0.0113509075,0.0089673958,0.0141064021,20,30,
+LightGBM: bez imputacji (braki natywnie),PT,0.0109842938,0.0066135481,0.0146560934,20,31,przeliczenie PT na INR zmieniało się z latami
+LightGBM: bez imputacji (braki natywnie),BAZO,0.0109651795,0.0074807866,0.0156114437,20,32,rośnie z latami
+LightGBM: bez imputacji (braki natywnie),APTT,0.0108441381,0.0046791151,0.0219483968,20,33,
+LightGBM: bez imputacji (braki natywnie),%BAZO,0.0105904439,0.0078579865,0.0141114212,20,34,
+LightGBM: bez imputacji (braki natywnie),IG,0.0096454392,0.0070290499,0.0126545617,20,35,niemierzone przed 2013
+LightGBM: bez imputacji (braki natywnie),NRBC,0.0091250103,0.0011509618,0.0359189413,20,36,niemierzone przed 2016
+LightGBM: bez imputacji (braki natywnie),eGFR-MDRD,0.0038660569,0.0017194392,0.0073998591,20,37,niemierzone przed 2014
+LightGBM: bez imputacji (braki natywnie),patient_sex,0.0031114905,0.0016132856,0.0063090248,20,38,
+kontrola: wszystkie skróty (LightGBM),pierwsze,0.485021568,0.4326515266,0.5285608278,20,1,
+kontrola: wszystkie skróty (LightGBM),ostatnie,0.3857119474,0.349217281,0.4231962008,20,2,
+kontrola: wszystkie skróty (LightGBM),patient_age,0.0571046438,0.0484535,0.0639564016,20,3,
+kontrola: wszystkie skróty (LightGBM),n_rek,0.0126275305,0.0088333678,0.0165907539,20,4,
+kontrola: wszystkie skróty (LightGBM),braki: CRP,0.0103717147,0.0077456511,0.0155607162,20,5,
+kontrola: wszystkie skróty (LightGBM),braki: GLU,0.0099825636,0.007976615,0.0130608023,20,6,
+kontrola: wszystkie skróty (LightGBM),braki: KREA,0.0058111574,0.0043032501,0.0083165094,20,7,
+kontrola: wszystkie skróty (LightGBM),braki: Na,0.0055013011,0.0027663617,0.0080980489,20,8,
+kontrola: wszystkie skróty (LightGBM),patient_sex,0.0053712332,0.0030218155,0.0067602533,20,9,
+kontrola: wszystkie skróty (LightGBM),braki: WAPTT,0.0049688919,0.0034403272,0.0066990017,20,10,
+kontrola: wszystkie skróty (LightGBM),braki: WPT,0.0044568867,0.0026155275,0.0066722913,20,11,
+kontrola: wszystkie skróty (LightGBM),braki: eGFR-MDRD,0.0033201177,0.0016407098,0.0049791001,20,12,
+kontrola: wszystkie skróty (LightGBM),braki: K,0.0017323493,0.0008184579,0.0039424442,20,13,
+kontrola: wszystkie skróty (LightGBM),braki: PT,0.0016819806,0.0005671461,0.0037398185,20,14,
+kontrola: wszystkie skróty (LightGBM),braki: %NRBC,0.0013147731,0.0004616861,0.0021196262,20,15,
+kontrola: wszystkie skróty (LightGBM),braki: NEUT,0.0012368285,0.0005623047,0.0027136549,20,16,
+kontrola: wszystkie skróty (LightGBM),braki: %IG,0.0012267512,0.0003273064,0.0025880845,20,17,
+kontrola: wszystkie skróty (LightGBM),braki: eGFRCKD,0.001067985,0.000315814,0.0021122442,20,18,
+kontrola: wszystkie skróty (LightGBM),braki: APTT,0.000674728,0.0002650309,0.0013808456,20,19,
+kontrola: wszystkie skróty (LightGBM),braki: INR,0.0004483746,0.0001278547,0.0010217957,20,20,
+kontrola: wszystkie skróty (LightGBM),braki: %BAZO,0.0001352222,0.0,0.0006885092,20,21,
+kontrola: wszystkie skróty (LightGBM),braki: MPV,0.000133201,0.0,0.0003595864,20,22,
+kontrola: wszystkie skróty (LightGBM),braki: NRBC,5.13934e-05,0.0,0.0003382945,20,23,
+kontrola: wszystkie skróty (LightGBM),braki: LYMPH,2.55571e-05,0.0,0.0001107184,20,24,
+kontrola: wszystkie skróty (LightGBM),braki: EO,2.12999e-05,0.0,0.0001752313,20,25,
+kontrola: wszystkie skróty (LightGBM),braki: patient_age,0.0,0.0,0.0,20,26,
+kontrola: wszystkie skróty (LightGBM),braki: patient_sex,0.0,0.0,0.0,20,27,
+kontrola: wszystkie skróty (LightGBM),braki: MCH,0.0,0.0,0.0,20,28,
+kontrola: wszystkie skróty (LightGBM),braki: HGB,0.0,0.0,0.0,20,29,
+kontrola: wszystkie skróty (LightGBM),braki: MCV,0.0,0.0,0.0,20,30,
+kontrola: wszystkie skróty (LightGBM),braki: RBC,0.0,0.0,0.0,20,31,
+kontrola: wszystkie skróty (LightGBM),braki: MCHC,0.0,0.0,0.0,20,32,
+kontrola: wszystkie skróty (LightGBM),braki: PLT,0.0,0.0,0.0,20,33,
+kontrola: wszystkie skróty (LightGBM),braki: HCT,0.0,0.0,0.0,20,34,
+kontrola: wszystkie skróty (LightGBM),braki: WBC,0.0,0.0,0.0,20,35,
+kontrola: wszystkie skróty (LightGBM),braki: RDW,0.0,0.0,0.0,20,36,
+kontrola: wszystkie skróty (LightGBM),braki: BAZO,0.0,0.0,0.0,20,37,
+kontrola: wszystkie skróty (LightGBM),braki: %EO,0.0,0.0,0.0,20,38,
+kontrola: wszystkie skróty (LightGBM),braki: %LYMPH,0.0,0.0,0.0,20,39,
+kontrola: wszystkie skróty (LightGBM),braki: %MONO,0.0,0.0,0.0,20,40,
+kontrola: wszystkie skróty (LightGBM),braki: MONO,0.0,0.0,0.0,20,41,
+kontrola: wszystkie skróty (LightGBM),braki: IG,0.0,0.0,0.0,20,42,
+kontrola: wszystkie skróty (LightGBM),braki: %NEUT,0.0,0.0,0.0,20,43,

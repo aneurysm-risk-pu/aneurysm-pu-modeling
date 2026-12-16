@@ -1,0 +1,17 @@
+model,ocena,wynik modelu,najsilniejsza kontrola,kontrola,przewaga,przewaga min,przewaga max,kontrola tą samą metodą (TabNet)
+TabNet: wynik główny,R@5%,0.5673469388,kontrola: wszystkie skróty (HGB),0.9704081633,-0.4030612245,-0.5637755102,-0.3520408163,0.943877551
+TabNet: wynik główny,R@5% okno dat,0.1551970443,kontrola: wszystkie skróty (HGB),0.5729638752,-0.4177668309,-0.5666666667,-0.2916666667,0.369408867
+TabNet: wynik główny,R@5% grupy braków,0.5026872078,kontrola: wszystkie skróty (HGB),0.9125235295,-0.4098363217,-0.5390070922,-0.3676975945,0.8954894936
+TabNet: wynik główny,R@5% grupy liczby rekordów,0.5974995245,kontrola: wszystkie skróty (HGB),0.9607260012,-0.3632264767,-0.5238095238,-0.2993421052,0.9361152103
+TabNet: wagi klas zbalansowane,R@5%,0.587244898,kontrola: wszystkie skróty (HGB),0.9704081633,-0.3831632653,-0.3979591837,-0.3596938775,0.943877551
+TabNet: wagi klas zbalansowane,R@5% okno dat,0.1732840722,kontrola: wszystkie skróty (HGB),0.5729638752,-0.399679803,-0.5,-0.2916666667,0.369408867
+TabNet: wagi klas zbalansowane,R@5% grupy braków,0.5126003725,kontrola: wszystkie skróty (HGB),0.9125235295,-0.3999231571,-0.4261168385,-0.3790849674,0.8954894936
+TabNet: wagi klas zbalansowane,R@5% grupy liczby rekordów,0.6145194898,kontrola: wszystkie skróty (HGB),0.9607260012,-0.3462065114,-0.3651315789,-0.3265306122,0.9361152103
+TabNet: profil pierwszy_rekord,R@5%,0.6081632653,kontrola: wszystkie skróty (HGB),0.9704081633,-0.362244898,-0.4030612245,-0.3112244898,0.943877551
+TabNet: profil pierwszy_rekord,R@5% okno dat,0.1737684729,kontrola: wszystkie skróty (HGB),0.5729638752,-0.3991954023,-0.5333333333,-0.25,0.369408867
+TabNet: profil pierwszy_rekord,R@5% grupy braków,0.5389531875,kontrola: wszystkie skróty (HGB),0.9125235295,-0.3735703421,-0.4295532646,-0.3267973857,0.8954894936
+TabNet: profil pierwszy_rekord,R@5% grupy liczby rekordów,0.6285019374,kontrola: wszystkie skróty (HGB),0.9607260012,-0.3322240638,-0.3717105263,-0.2881355932,0.9361152103
+TabNet: bez NEUT %NEUT NRBC %NRBC,R@5%,0.5158163265,kontrola: wszystkie skróty (HGB),0.9704081633,-0.4545918367,-0.5280612245,-0.4158163265,0.943877551
+TabNet: bez NEUT %NEUT NRBC %NRBC,R@5% okno dat,0.1382840722,kontrola: wszystkie skróty (HGB),0.5729638752,-0.434679803,-0.5833333333,-0.25,0.369408867
+TabNet: bez NEUT %NEUT NRBC %NRBC,R@5% grupy braków,0.461560341,kontrola: wszystkie skróty (HGB),0.9125235295,-0.4509631885,-0.5395189003,-0.4019607844,0.8954894936
+TabNet: bez NEUT %NEUT NRBC %NRBC,R@5% grupy liczby rekordów,0.5484101099,kontrola: wszystkie skróty (HGB),0.9607260012,-0.4123158913,-0.5033557047,-0.3615635179,0.9361152103
