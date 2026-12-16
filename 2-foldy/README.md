@@ -17,6 +17,7 @@ python 2-foldy/tests/test_grupy_brakow.py
 python 2-foldy/tests/test_parametry.py
 python 2-foldy/tests/test_profil.py
 python 2-foldy/rozklad_foldow.py
+python 2-foldy/rozklad_roboczych.py
 ```
 
 - `--zamroz` zapisuje przydział i listy ukrytych od nowa. Potrzebny przy pierwszym uruchomieniu i po każdej zmianie `rekordy.csv`.
@@ -39,6 +40,7 @@ python 2-foldy/rozklad_foldow.py
   - `pacjent_fold.csv` (`patient_id`, `fold`, `label`, `warstwa`) i `podzial_meta.json`. Meta zawiera odciski `rekordy.csv` i przydziału, odwołanie do `1-preprocessing/results/podsumowanie.json` z jego odciskiem, ustawienia, wspólne okno dat, liczebności warstw, rozstępy między foldami i wersje bibliotek.
   - `podzial_diagnostyka.csv`: porównanie foldów ([#40]).
   - `rozklad_foldow.csv` (z `rozklad_foldow.py`): płeć, wiek, liczba rekordów, okno dat i lata badań w każdym foldzie i w teście, z SMD wobec testu oraz testami chi-kwadrat i Kruskala–Wallisa (uwaga prowadzącego z 11.12.2026). Fold testowy jest tu tylko w demografii i zmiennych podziału.
+  - `rozklad_roboczych.csv` (z `rozklad_roboczych.py`): płeć, wiek i liczba rekordów między foldami roboczymi 0–3 (pary foldów oraz trening wobec oceny w każdym układzie), osobno dla wszystkich, KOR, chorych i chorych w oknie dat, z odniesieniem do losowego przydziału w obrębie warstw (1000 losowań). Bez foldu testowego.
   - `ukryci_pacjenci.csv` (`seed`, `patient_id`, `fold`) i `ukryci_pacjenci_meta.json` (reguła, ziarna, odciski).
   - `grupy_brakow_pacjenci.csv` (`patient_id`, `grupa`) i `grupy_brakow.csv` (grupy w foldach roboczych).
   - `imputacja_38.json`: opis imputacji układów roboczych, czyli dane, przydział, parametry, wersje i odcisk każdego układu.
