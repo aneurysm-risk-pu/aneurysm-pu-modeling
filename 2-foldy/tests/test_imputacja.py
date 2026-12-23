@@ -1,12 +1,12 @@
 """
-Testy imputacji w układach foldów (#47) i standaryzacji wewnątrz układu (#51).
+Testy imputacji w układach foldów (#47).
 
 Na małych danych syntetycznych, bez prawdziwych danych i bez zamrożonego podziału, więc działają
 na każdym komputerze w kilka sekund. Ostatni test sprawdza zapisane foldy po imputacji (pomijany bez nich).
 Przeniesione z aneurysm-data (3-sgkf-split/sgkf/tests/test_imputacja_standaryzacja.py, f45008c)
 i dostosowane: imputacja daje teraz wynik identyczny co do bitu, więc testy nie potrzebują tolerancji.
 
-Uruchomienie z katalogu głównego: python 2-foldy/tests/test_imputacja_standaryzacja.py
+Uruchomienie z katalogu głównego: python 2-foldy/tests/test_imputacja.py
 """
 
 import sys
@@ -18,12 +18,9 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from sklearn.linear_model import LogisticRegression  # noqa: E402
-
 from etap2 import config  # noqa: E402
 from etap2.imputacja import dopasuj, imputuj, imputuj_uklady, uzupelnione, wczytaj_uklad  # noqa: E402
 from etap2.podzial import uklady  # noqa: E402
-from etap2.standaryzacja import standaryzuj_fold, z_standaryzacja  # noqa: E402
 
 P, R, D, E = config.KOL_PACJENT, config.KOL_REKORD, config.KOL_DATA, config.KOL_ETYKIETA
 CECHY = ["a", "b", "c", "d"]
@@ -141,7 +138,7 @@ def test_zapis_dowolnej_listy_cech_odczyt_i_uzupelnione():
 
 
 # ---------------------------------------------------------------------------
-# #51: skalowanie w imputacji i standaryzacja dla modeli tylko na treningu
+# #51: skalowanie w imputacji tylko na treningu
 # ---------------------------------------------------------------------------
 
 def test_skaler_imputacji_dopasowany_na_kompletnych_wierszach_treningu():
@@ -154,35 +151,6 @@ def test_skaler_imputacji_dopasowany_na_kompletnych_wierszach_treningu():
     assert np.allclose(skaler.data_max_, kompletne.max().to_numpy())
     assert not np.allclose(skaler.data_max_, df[CECHY].dropna().max().to_numpy()), \
         "skaler ma zakres całych danych, a nie treningu"
-
-
-def test_standaryzacja_dopasowana_tylko_na_treningu():
-    rng = np.random.default_rng(1)
-    X_trening = rng.normal(10, 2, (200, 3))
-    X_ocena = rng.normal(30, 5, (50, 3))          # celowo inny rozkład
-    skaler, X_trening_s, X_ocena_s = standaryzuj_fold(X_trening, X_ocena)
-    assert np.allclose(skaler.mean_, X_trening.mean(axis=0))
-    assert np.allclose(skaler.scale_, X_trening.std(axis=0))
-    assert np.allclose(X_trening_s.mean(axis=0), 0) and np.allclose(X_trening_s.std(axis=0), 1)
-    assert X_ocena_s.mean() > 5, "część oceny przeskalowana własnymi statystykami (wyciek)"
-    skaler2, X_trening_s2, _ = standaryzuj_fold(X_trening, X_ocena * 100)
-    assert np.array_equal(skaler.mean_, skaler2.mean_) and np.array_equal(X_trening_s, X_trening_s2)
-
-
-def test_model_ze_standaryzacja_dopasowuje_skaler_przy_fit():
-    rng = np.random.default_rng(2)
-    X_trening = rng.normal(100, 20, (300, 3))
-    y_trening = (X_trening[:, 0] + rng.normal(0, 10, 300) > 100).astype(int)
-    model = z_standaryzacja(LogisticRegression(max_iter=1000)).fit(X_trening, y_trening)
-    assert np.allclose(model.named_steps["standaryzacja"].mean_, X_trening.mean(axis=0))
-    model.predict_proba(rng.normal(0, 1, (40, 3)))
-    assert np.allclose(model.named_steps["standaryzacja"].mean_, X_trening.mean(axis=0)), \
-        "predykcja zmieniła skaler"
-
-
-def test_standaryzacja_odrzuca_braki():
-    X = np.array([[1.0, np.nan], [2.0, 3.0]])
-    odrzuca(lambda: standaryzuj_fold(X, X), ValueError, "dane z brakami do standaryzacji")
 
 
 # ---------------------------------------------------------------------------

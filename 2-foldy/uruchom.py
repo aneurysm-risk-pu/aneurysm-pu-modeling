@@ -1,10 +1,10 @@
 """
 Etap 2 jednym poleceniem, z katalogu głównego repo:
 
-    python 2-foldy/uruchom.py                  # sprawdza zamrożony przydział i listy ukrytych, liczy grupy
-                                               # braków i imputację układów roboczych (38 cech)
+    python 2-foldy/uruchom.py                  # sprawdza zamrożony przydział i listy ukrytych, liczy imputację
+                                               # układów roboczych i zapisuje plik z danymi dla etapu 3
     python 2-foldy/uruchom.py --zamroz         # nowa wersja danych z etapu 1: zamraża przydział i listy od nowa
-    python 2-foldy/uruchom.py --bez-imputacji  # bez imputacji (kilka sekund)
+    python 2-foldy/uruchom.py --bez-imputacji  # to samo z imputacją policzoną wcześniej (kilka sekund)
     python 2-foldy/uruchom.py --test-koncowy   # zamiast układów roboczych układ końcowy: trening na foldach
                                                # roboczych, ocena na foldzie testowym; tylko do końcowego testu
 
@@ -27,10 +27,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 
 def argumenty(argv=None) -> argparse.Namespace:
-    ap = argparse.ArgumentParser(description="Etap 2: przydział do foldów, listy ukrytych, grupy braków, imputacja")
+    ap = argparse.ArgumentParser(description="Etap 2: przydział do foldów, listy ukrytych, imputacja, plik dla etapu 3")
     ap.add_argument("--zamroz", action="store_true",
                     help="zamroź od nowa przydział i listy ukrytych (nowa wersja danych z etapu 1 albo nowy wariant)")
-    ap.add_argument("--bez-imputacji", action="store_true", help="pomiń imputację")
+    ap.add_argument("--bez-imputacji", action="store_true", help="nie licz imputacji od nowa")
     ap.add_argument("--test-koncowy", action="store_true",
                     help="zamiast układów roboczych imputuj układ końcowy (fold testowy); tylko do końcowego testu")
     ap.add_argument("--foldy", type=int, default=None,
@@ -61,7 +61,7 @@ def main(argv=None) -> None:
         from etap2 import config
     except ValueError as blad:
         sys.exit(f"BŁĄD: {blad}")
-    from etap2.grupy_brakow import zapisz_grupy
+    from etap2.dane_do_modeli import zapisz_dane_do_modeli
     from etap2.imputacja import imputuj_uklady
     from etap2.podzial import (PLIK_DIAGNOSTYKI, diagnostyka, etykiety_pacjentow, fold_testowy,
                                sciezka_do_zapisu, tabela_pacjentow, wczytaj_przydzial, wczytaj_rekordy,
@@ -104,18 +104,20 @@ def main(argv=None) -> None:
     print(f"    ukrytych chorych na fold roboczy i ziarno: {robocze.min()}–{robocze.max()} "
           f"({config.UDZIAL_UKRYTYCH:.0%}, ziarna {list(config.ZIARNA_UKRYWANIA)})")
 
-    grupy = zapisz_grupy(rekordy, przydzial)
-    mieszane = grupy[grupy["mieszana"]]
-    print(f"[3] Grupy braków w foldach roboczych: {len(grupy)} grup, w tym {len(mieszane)} mieszanych "
-          f"(co najmniej {config.MIN_W_GRUPIE} KOR i {config.MIN_W_GRUPIE} NEURO): {mieszane['NEURO'].sum():,} "
-          f"z {grupy['NEURO'].sum():,} NEURO i {mieszane['KOR'].sum():,} z {grupy['KOR'].sum():,} KOR; "
-          f"NEURO w grupach bez żadnego KOR: {grupy.loc[grupy['KOR'] == 0, 'NEURO'].sum():,}")
-
     if not args.bez_imputacji:
-        print(f"[4] Imputacja MICE, zestaw {config.ZESTAW_CECH}, "
+        print(f"[3] Imputacja MICE, zestaw {config.ZESTAW_CECH}, "
               f"{'układ końcowy' if args.test_koncowy else 'układy robocze'}:")
         imputuj_uklady(rekordy, przydzial, meta, zestaw=config.ZESTAW_CECH, test_koncowy=args.test_koncowy,
                        katalog_opisu=config.WYNIKI)
+
+    if not args.test_koncowy:
+        plik = sciezka_do_zapisu(config.DANE_DO_MODELI)
+        try:
+            dane = zapisz_dane_do_modeli(rekordy, przydzial)
+            print(f"[4] {plik}: {dane['pacjent'].nunique():,} pacjentów, {dane['fold_oceny'].nunique()} układy, "
+                  f"{len(dane):,} wierszy; ten plik czytają notatniki etapu 3")
+        except (FileNotFoundError, RuntimeError) as blad:
+            print(f"[4] Nie zapisano {plik}: {blad}")
     print(f"\nGotowe w {(time.time() - start) / 60:.1f} min.")
 
 

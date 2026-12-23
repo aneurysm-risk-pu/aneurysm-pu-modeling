@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from etap2 import config  # noqa: E402
 from etap2.podzial import (_przydzial_sgkf, diagnostyka, etykiety_pacjentow, fold_testowy,  # noqa: E402
-                           foldy_wewnetrzne, odcisk_pliku, rozstepy, sprawdz_rekordy, sprawdz_uklad,
+                           odcisk_pliku, rozstepy, sprawdz_rekordy, sprawdz_uklad,
                            tabela_pacjentow, uklady, wczytaj_przydzial, wczytaj_rekordy, zapisz_podzial,
                            zbuduj_podzial)
 from etap2.ukrywanie import wczytaj_ukrytych, zapisz_listy, zbuduj_listy_ukrytych  # noqa: E402
@@ -272,20 +272,6 @@ def test_male_warstwy_sa_scalane():
     pac = tabela_pacjentow(dane_testowe(n_pac=600), min_warstwa=50)
     assert pac["warstwa"].value_counts().min() >= 5, "warstwa mniejsza niż liczba foldów"
     assert pac["warstwa"].str.endswith("_inne").any()
-
-
-def test_foldy_wewnetrzne_tylko_z_treningu():
-    df = dane_testowe()
-    _, przydzial = podzial_testowy(df)
-    u = uklady(df, przydzial)[0]
-    trening = df[P].iloc[u.trening].unique()
-    poza = set(df[P].iloc[u.ocena]) | set(przydzial.index[przydzial == fold_testowy(przydzial)])
-    walidacja = []
-    for tr, wal in foldy_wewnetrzne(df, trening):
-        assert not (set(tr) | set(wal)) & poza
-        assert not set(tr) & set(wal) and set(tr) | set(wal) == set(trening)
-        walidacja.extend(wal)
-    assert sorted(walidacja) == sorted(trening), "pacjent treningu pominięty albo powtórzony w walidacji"
 
 
 # ---------------------------------------------------------------------------

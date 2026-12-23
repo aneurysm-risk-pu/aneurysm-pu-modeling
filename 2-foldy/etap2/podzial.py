@@ -266,19 +266,6 @@ def sprawdz_uklad(przydzial: pd.Series, pacjenci_trening, pacjenci_ocena, fold_o
         f"{sorted(oczekiwany_trening)}), ocena z {sorted(foldy_oceny)} (oczekiwano {sorted(oczekiwana_ocena)})")
 
 
-def foldy_wewnetrzne(rekordy: pd.DataFrame, pacjenci_treningu, liczba: int = 3,
-                     ziarno: int = 42) -> list:
-    """Foldy do strojenia wewnątrz treningu jednego układu: ta sama metoda i te same warstwy.
-
-    Zwraca listę par (pacjenci treningu, pacjenci walidacji) jako tablice patient_id.
-    """
-    pac = tabela_pacjentow(rekordy)
-    czesc = rekordy[rekordy[KOL_PACJENT].isin(set(pacjenci_treningu))]
-    przydzial = _przydzial_sgkf(czesc, _warstwa_rekordu(czesc, pac), liczba, ziarno)
-    return [(przydzial.index[przydzial != i].to_numpy(), przydzial.index[przydzial == i].to_numpy())
-            for i in range(liczba)]
-
-
 # ---------------------------------------------------------------------------
 # Diagnostyka foldów (#40)
 # ---------------------------------------------------------------------------

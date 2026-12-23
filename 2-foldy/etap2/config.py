@@ -87,6 +87,7 @@ sprawdz_ustawienia(LICZBA_FOLDOW, UDZIAL_UKRYTYCH)
 WARIANT_DOMYSLNY = (LICZBA_FOLDOW, UDZIAL_UKRYTYCH) == (DOMYSLNA_LICZBA_FOLDOW, DOMYSLNY_UDZIAL_UKRYTYCH)
 WARIANT = nazwa_wariantu(LICZBA_FOLDOW, UDZIAL_UKRYTYCH)
 WYNIKI, FOLDY_IMPUTOWANE = katalogi_wariantu(LICZBA_FOLDOW, UDZIAL_UKRYTYCH)
+DANE_DO_MODELI = FOLDY_IMPUTOWANE.parent / "dane_do_modeli.parquet"   # jeden plik dla notatników etapu 3
 
 # Imputacja MICE (#47): parametry z etapu imputacji w aneurysm-data (2-imputation/RAPORT_IMPUTACJA.md).
 ZIARNO_MICE = 42
@@ -95,20 +96,6 @@ ZESTAW_CECH = "38"                         # domyślny zestaw: wszystkie cechy z
 
 # Profil pacjenta (#30): jak łączymy rekordy pacjenta po imputacji w jeden wiersz.
 REGULA_PROFILU = "mediana"
-
-# Grupy braków (#50): bloki badań zlecanych razem (4-pu-setup/opcje_fakty.py w aneurysm-data).
-# Reguła „blok wykonany choć raz w którymkolwiek rekordzie pacjenta” zależy od #30.
-BLOKI = {
-    "morfologia": ["HGB", "RBC", "HCT", "MCV", "MCH", "MCHC", "RDW", "PLT", "WBC", "MPV"],
-    "rozmaz_podstawowy": ["LYMPH", "%LYMPH", "MONO", "%MONO", "EO", "%EO", "BAZO", "%BAZO"],
-    "rozmaz_rozszerzony": ["NEUT", "%NEUT", "NRBC", "%NRBC", "IG", "%IG"],
-    "nerki": ["KREA", "eGFR-MDRD", "eGFRCKD"],
-    "elektrolity": ["Na", "K"],
-    "GLU": ["GLU"],
-    "CRP": ["CRP"],
-    "koagulologia": ["PT", "INR", "WPT", "APTT", "WAPTT"],
-}
-MIN_W_GRUPIE = 20                          # grupa mieszana: co najmniej tylu KOR i tylu NEURO
 
 
 def polecenie_zamrozenia() -> str:
