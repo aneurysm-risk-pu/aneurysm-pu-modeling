@@ -19,7 +19,7 @@ class AutoGluonPUAdapter:
         presets: str = "medium_quality",
         eval_metric: str = "roc_auc",
         time_limit: int | None = 120,
-        num_bag_folds: int = 0,
+        num_bag_folds: int = 5,
         verbosity: int = 0,
         seed: int = 42,
         keep_path: str | None = None,

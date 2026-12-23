@@ -26,7 +26,7 @@ def main() -> None:
     parser.add_argument("--presets", default="medium_quality", help="Preset AutoGluon (np. medium_quality, good_quality)")
     parser.add_argument("--time-limit", type=int, default=120, help="Limit czasu na jeden trening (w sekundach)")
     parser.add_argument("--eval-metric", default="roc_auc", help="Metryka optymalizacji AutoGluona")
-    parser.add_argument("--num-bag-folds", type=int, default=0, help="Liczba foldów baggingu wewnątrz treningu (0 = wyłączony)")
+    parser.add_argument("--num-bag-folds", type=int, default=5, help="Liczba foldów baggingu wewnątrz treningu (0 = wyłączony)")
     parser.add_argument("--szybki", action="store_true", help="Tryb szybki: 1 ziarno, 30s na trening (do testu potoku)")
     args = parser.parse_args()
 
