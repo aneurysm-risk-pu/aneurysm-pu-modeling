@@ -188,7 +188,7 @@ W obecnym pipeline'ie warstwa to etykieta × okno dat × liczba rekordów (11 wa
 
 ## 11. Ograniczenia i co zostało otwarte
 
-- **Liczby pochodzą ze starszych danych** (zastrzeżenie na górze). Od 23.12.2026 to samo sprawdzamy na obecnych danych i foldach 0–3 w notatniku [`ocena_imputacji.ipynb`](ocena_imputacji.ipynb). Porównuje on średnią, KNN, MICE i MissForest, a jego liczby idą do raportu.
+- **Liczby pochodzą ze starszych danych** (zastrzeżenie na górze). Od 23.12.2026 to samo sprawdzamy na obecnych danych i foldach 0–3 w notatniku [`ocena_imputacji.ipynb`](ocena_imputacji.ipynb). Porównuje on średnią, KNN, MICE i MissForest, a jego liczby idą do raportu. W jednym miejscu wynik jest inny niż tutaj: przy brakach całych badań KNN jest w KOR trochę lepszy od MICE.
 - **MissForest w KOR trafił w górną granicę głębokości** (15) i ten wątek nie był dalej rozwijany. Przy tak małej przewadze imputacji nad średnią przy brakach panelami nie ma to dużego znaczenia.
 - **Imputacja pojedyncza:** niepewność uzupełnień nie przechodzi do modeli, a w NEURO uzupełniamy ok. 16–17% komórek oceny.
 - **Benchmark mierzył dokładność uzupełnień, a nie wpływ na wykrywanie chorych.** Ten drugi pokazują dopiero warianty modeli w etapie 3.

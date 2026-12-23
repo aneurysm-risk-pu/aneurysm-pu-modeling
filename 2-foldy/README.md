@@ -46,6 +46,7 @@ Jakość imputacji liczy osobny notatnik, [`ocena_imputacji.ipynb`](ocena_imputa
   - `rozklad_roboczych.csv` (z `rozklad_roboczych.py`): płeć, wiek i liczba rekordów między foldami roboczymi 0–3 (pary foldów oraz trening wobec oceny w każdym układzie), osobno dla wszystkich, KOR, chorych i chorych w oknie dat, z odniesieniem do losowego przydziału w obrębie warstw (1000 losowań). Bez foldu testowego.
   - `ukryci_pacjenci.csv` (`seed`, `patient_id`, `fold`) i `ukryci_pacjenci_meta.json` (reguła, ziarna, odciski).
   - `imputacja_38.json`: opis imputacji układów roboczych, czyli dane, przydział, parametry, wersje i odcisk każdego układu.
+  - `ocena_imputacji.csv` (z notatnika `ocena_imputacji.ipynb`): błąd każdej metody imputacji w każdym foldzie 0–3, osobno dla KOR i NEURO.
 - **`data/processed/foldy_imputowane/38/`** (poza gitem): `roboczy_{0..3}_{trening,ocena}.parquet` z kolumnami `patient_id`, `custom_id`, `examination_date`, `label` i 38 cechami po imputacji oraz `opis_robocze.json` (ta sama treść co `imputacja_38.json`). Inny zestaw cech trafia do własnego podfolderu.
 - **`data/processed/dane_do_modeli.parquet`** (poza gitem, 13 MB): jedna tabela dla etapu 3. Każdy pacjent foldów 0–3 ma w niej po jednym wierszu na układ, razem 129 952 wiersze:
   - `pacjent` (kolejny numer zamiast `patient_id`), `fold_oceny` (który to układ), `fold`, `chory`, `w_oknie`;

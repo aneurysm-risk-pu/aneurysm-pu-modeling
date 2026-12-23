@@ -18,7 +18,7 @@ Gdzie są szczegóły:
 - **Scenariusz PU:** w każdym foldzie ukrywamy 30% chorych, w 5 stałych listach (ziarna 0–4).
   - W treningu ukryci są nieoznaczeni. W ocenie sprawdzamy, czy model znajdzie ich wśród KOR.
   - Lista obejmuje 98 chorych na fold roboczy, czyli 392 na ziarno.
-- **Imputacja:** MICE z ExtraTrees, uczona osobno na treningu każdego układu, bez etykiet. W ocenie uzupełnia 10,6–10,8% komórek KOR i 16,0–16,9% komórek NEURO.
+- **Imputacja:** MICE z ExtraTrees, uczona osobno na treningu każdego układu, bez etykiet. W ocenie uzupełnia 10,6–10,8% komórek KOR i 16,0–16,9% komórek NEURO. Pojedyncze braki odtwarza dobrze, a braki całych badań niewiele lepiej niż zwykła średnia.
 - **Profil pacjenta:** mediana cech z rekordów po imputacji, czyli jeden wiersz na pacjenta. To wejście modeli w etapie 3.
 - **Wszystko jest zamrożone i deterministyczne:** drugie uruchomienie daje identyczne pliki.
 
@@ -116,7 +116,7 @@ W danych nie wiemy, kto wśród KOR jest chory. Dlatego część znanych chorych
 
 ## 5. Imputacja
 
-Skąd ta metoda i te parametry, i jak dobrze imputacja działa przy brakach całymi panelami badań: [`DODATEK_IMPUTACJA.md`](DODATEK_IMPUTACJA.md).
+Skąd ta metoda i te parametry: [`DODATEK_IMPUTACJA.md`](DODATEK_IMPUTACJA.md).
 
 - **Metoda:** MICE (`IterativeImputer`) z ExtraTrees: 7 iteracji, 78 drzew, głębokość 10, ziarno 42.
   - Skaler MinMax uczy się na kompletnych wierszach treningu, ok. 11 tys.
@@ -139,6 +139,21 @@ Po imputacji:
 - funkcja `uzupelnione()` mówi, które wartości wpisało MICE.
 
 Inne zestawy cech (np. 34 cechy bez NEUT, %NEUT, NRBC i %NRBC) mają własne podfoldery i używają tych samych zamrożonych układów.
+
+### Jak dobrze imputacja odtwarza wyniki
+
+Liczy to notatnik [`ocena_imputacji.ipynb`](ocena_imputacji.ipynb) na obecnych danych (23.12.2026). Metoda uczy się na trzech foldach. W czwartym bierzemy rekordy z kompletem wyników, ukrywamy część z nich i sprawdzamy, jak blisko prawdy metoda je odtwarza. W tabeli jest błąd RMSE w skali 0–1, średnio z czterech foldów, a w nawiasie ten sam błąd podzielony przez błąd średniej.
+
+| Metoda | losowe wyniki: KOR | losowe wyniki: NEURO | całe badania: KOR | całe badania: NEURO |
+|---|---:|---:|---:|---:|
+| średnia | 0,092 (1,00) | 0,080 (1,00) | 0,096 (1,00) | 0,083 (1,00) |
+| KNN | 0,053 (0,58) | 0,044 (0,55) | **0,086 (0,90)** | 0,068 (0,82) |
+| MICE | **0,039 (0,42)** | **0,034 (0,42)** | 0,093 (0,97) | **0,064 (0,78)** |
+| MissForest | do policzenia w Colabie | | | |
+
+- **Pojedyncze braki:** MICE jest zdecydowanie najlepsze.
+- **Braki całych badań, czyli takie jak w prawdziwych danych:** zysk jest dużo mniejszy, bo błąd spada o 3–10% w KOR i o 18–22% w NEURO. KNN jest trochę lepszy od MICE w KOR, a MICE trochę lepsze od KNN w NEURO, i tak jest w każdym z czterech foldów.
+- **Zostajemy przy MICE.** Przegrywa tylko w jednej z czterech sytuacji i niewiele, a zmiana metody oznaczałaby przeliczenie wszystkich modeli.
 
 ## 6. Profil pacjenta
 
