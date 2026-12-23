@@ -56,7 +56,7 @@ Listy i zakresy zapisaliśmy w repo, zanim zobaczyliśmy jakikolwiek wynik stroj
 
 - **Grid search i Optuna dają praktycznie to samo.** W żadnym modelu nie widać między nimi rozstrzygniętej różnicy.
 - **XGBoost po strojeniu jest w oknie dat wyraźnie gorszy**, więc według zasady wyżej zostają ustawienia domyślne. Strojenie wybierało płytsze drzewa. Na wszystkich pacjentach dają one trochę lepszy wynik (68,2% zamiast 67,3%), a w oknie znajdują ok. 5 ukrytych chorych zamiast 7. Strojenie ocenia ustawienia na wszystkich pacjentach, a nie w oknie dat, więc może wybrać takie, które w oknie działają gorzej. Samo okno do strojenia się nie nadaje: w danych uczących jest w nim tylko ok. 40 oznaczonych chorych.
-- **LightGBM po strojeniu jest trochę lepszy, ale to ok. jeden chory więcej na liście.** Wersja domyślna sama waha się od 21 do 25%, gdy zmienimy coś bez znaczenia, np. kolejność kolumn albo wiek na 14. miejscu po przecinku. Takiej różnicy nie traktujemy więc jako pewnej poprawy.
+- **LightGBM po strojeniu jest trochę lepszy, ale to ok. jeden chory więcej na liście.** Przy Optunie przedział różnicy leży tuż powyżej zera (od 0,1 do 11,9 punktu), a przy grid search obejmuje zero. Sama wersja domyślna waha się jednak od 21 do 25%, gdy zmienimy coś bez znaczenia, np. kolejność kolumn albo wiek na 14. miejscu po przecinku. Dlatego nie traktujemy tej różnicy jako pewnej poprawy.
 - **Regresja** prawie się nie zmieniła.
 
 ## Jak uruchomić

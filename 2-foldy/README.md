@@ -20,7 +20,7 @@ python 2-foldy/rozklad_foldow.py
 python 2-foldy/rozklad_roboczych.py
 ```
 
-Jakość imputacji liczy osobny notatnik, [`ocena_imputacji.ipynb`](ocena_imputacji.ipynb).
+Jakość imputacji liczy osobny notatnik, [`ocena_imputacji.ipynb`](ocena_imputacji.ipynb) ([otwórz w Colabie](https://colab.research.google.com/github/aneurysm-risk-pu/aneurysm-pu-modeling/blob/main/2-foldy/ocena_imputacji.ipynb)). Dane robi sobie sam, z plików w repo.
 
 - `--zamroz` zapisuje przydział i listy ukrytych od nowa. Potrzebny przy pierwszym uruchomieniu i po każdej zmianie `rekordy.csv`.
 - Bez `--zamroz` polecenie przelicza przydział i listy, porównuje je z zamrożonymi i przerywa przy różnicy, np. po zmianie danych, ustawień albo wersji bibliotek. Potem liczy imputację układów roboczych i zapisuje plik dla etapu 3.
