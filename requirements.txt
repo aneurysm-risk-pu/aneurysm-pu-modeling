@@ -1,10 +1,17 @@
+# Etapy 1 i 2
 scikit-learn==1.6.1
 pandas==2.3.3
 numpy==2.0.2
 scipy==1.13.1
 pyarrow==21.0.0
+
+# Etap 3: modele
 xgboost==2.1.4
-optuna==5.0.0
 lightgbm==4.6.0
 pytorch-tabnet==4.1.0
 torch==2.5.1
+optuna==5.0.0
+optuna-integration==5.0.0
+
+# Uruchamianie notatników
+ipykernel==6.31.0

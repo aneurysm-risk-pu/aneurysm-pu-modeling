@@ -1,4 +1,0 @@
-model,porównanie,kontrola,wynik modelu,model od,model do,wynik kontroli,kontrola od,kontrola do,różnica,różnica od,różnica do,werdykt
-xgboost: po strojeniu,najsilniejsza kontrola,kontrola: wszystkie skróty (HGB),0.2025615764,0.1040734745,0.3070168405,0.5729638752,0.44651093,0.697739927,-0.3704022989,-0.5033635688,-0.2423143079,nie pobija
-xgboost: po strojeniu,ta sama metoda,"kontrola: wszystkie skróty (XGBoost, po strojeniu)",0.2025615764,0.1040734745,0.3070168405,0.5391707718,0.4159278557,0.6697492879,-0.3366091954,-0.4682396352,-0.2135169204,nie pobija
-xgboost: po strojeniu,przyjęcie: wynik główny,xgboost: wynik główny,0.2025615764,0.1040734745,0.3070168405,0.2699425287,0.1690693699,0.3840957506,-0.0673809524,-0.1434649552,-0.0073441729,nie pobija
