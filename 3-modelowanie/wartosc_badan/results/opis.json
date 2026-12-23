@@ -1,0 +1,112 @@
+{
+  "modele": [
+    "losowy ranking",
+    "kontrola: wiek i płeć (regresja)",
+    "kontrola: liczba badań (regresja)",
+    "kontrola: okres badań (regresja)",
+    "kontrola: wzorzec braków (regresja)",
+    "kontrola: wszystkie skróty (regresja)",
+    "kontrola: wiek i płeć (HGB)",
+    "kontrola: liczba badań (HGB)",
+    "kontrola: okres badań (HGB)",
+    "kontrola: wzorzec braków (HGB)",
+    "kontrola: wszystkie skróty (HGB)",
+    "regresja: wynik główny",
+    "xgboost: wynik główny",
+    "regresja odcinkowa: profil zmierzony",
+    "regresja odcinkowa: skróty",
+    "regresja odcinkowa: skróty i wartości",
+    "kontrola: wszystkie skróty (XGBoost)",
+    "xgboost: skróty i wartości"
+  ],
+  "uklady": [
+    "roboczy_0",
+    "roboczy_1",
+    "roboczy_2",
+    "roboczy_3"
+  ],
+  "ziarna_ukrywania": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "etap2": {
+    "wariant": "foldy5_ukryci30",
+    "liczba_foldow": 5,
+    "udzial_ukrytych": 0.3,
+    "regula_profilu": "mediana"
+  },
+  "ocena": {
+    "Q": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "Q_GLOWNE": 0.05,
+    "MIN_UKRYTYCH_W_GRUPIE": 5,
+    "MIN_KOR_W_GRUPIE": 20,
+    "ZIARNO_LOSOWEGO_RANKINGU": 1000,
+    "ziarno_modeli": 0
+  },
+  "wejscie": {
+    "odcisk_danych_sha256": "5533b2a275e4a82a",
+    "odcisk_przydzialu_sha256": "8b1e6b58b3c73ea2",
+    "ukryci_pacjenci.csv": "ccc68114872a0bfe",
+    "grupy_brakow_pacjenci.csv": "df40e9950461d58c",
+    "imputacja_38.json": "8a918bc2d56e8d25"
+  },
+  "liczebnosci": {
+    "pacjenci_foldow_roboczych": 32488,
+    "chorzy": 1305,
+    "KOR": 31183
+  },
+  "wersje": {
+    "python": "3.9.6",
+    "sklearn": "1.6.1",
+    "pandas": "2.3.3",
+    "numpy": "2.0.2",
+    "xgboost": "2.1.4"
+  },
+  "analiza": {
+    "okno": [
+      "2019-12-29",
+      "2021-12-26"
+    ],
+    "losowania": 1000,
+    "ziarno_bootstrapu": 3000,
+    "xgb": {
+      "n_estimators": 300,
+      "learning_rate": 0.05,
+      "max_depth": 6,
+      "min_child_weight": 1.0,
+      "subsample": 1.0,
+      "colsample_bytree": 1.0,
+      "reg_lambda": 1.0,
+      "reg_alpha": 0.0,
+      "gamma": 0.0,
+      "max_bin": 256,
+      "tree_method": "hist",
+      "objective": "binary:logistic"
+    },
+    "regresja": {
+      "C": 1.0,
+      "max_iter": 1000
+    },
+    "wezly_rang": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "liczba_kwantyli": 100,
+    "modele_pierwszego_tygodnia": [
+      "jeden tydzień: regresja odcinkowa na profilu",
+      "jeden tydzień: regresja odcinkowa na skrótach",
+      "jeden tydzień: regresja odcinkowa na skrótach i wartościach",
+      "jeden tydzień: XGBoost na profilu",
+      "jeden tydzień: XGBoost na skrótach",
+      "jeden tydzień: XGBoost na skrótach i wartościach"
+    ]
+  }
+}

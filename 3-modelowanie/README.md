@@ -8,6 +8,10 @@ Etap 3 uczy modele PU na zamrożonych wynikach etapów 1 i 2 i ocenia je wszystk
 | [`kontrole/`](kontrole/README.md) | poprzeczka: małe modele, które widzą tylko skróty (okres, liczba i rodzaj badań, demografia), a nie wyniki badań | danych z etapu 2, regresja i HGB | raz dla danego etapu 2; od nowa tylko po zmianie danych, foldów, udziału ukrytych albo zasad oceny |
 | [`regresja/`](regresja/README.md) | pierwszy model: regresja logistyczna na profilu pacjenta (38 cech), model odniesienia z analizą wrażliwości; sprawdzian: nie pobija | profilu z etapu 2 (wariant bez NEUT, %NEUT, NRBC i %NRBC z osobnej imputacji 34 cech) | po zmianie etapu 2 albo zasad oceny; nowe ustawienia to nowy, osobno zapisany wariant |
 | [`xgb/`](xgb/README.md) | XGBoost na profilu pacjenta: ustawienia domyślne z 4 wariantami i kontrolą XGBoost na skrótach, ważność cech (zysk, SHAP), strojenie Optuną na foldach wewnętrznych (notatnik Colab) | profilu z etapu 2 (także bez imputacji i bez NEUT, %NEUT, NRBC i %NRBC) | jak regresja; strojenie wznawia się z dziennika |
+| [`lgbm/`](lgbm/README.md) | LightGBM na profilu pacjenta; wynik główny 68,6% całości / 24,2% w oknie, nie pobija; warianty i ważność cech | profilu z etapu 2 (także bez imputacji i bez NEUT, %NEUT, NRBC i %NRBC) | jak regresja |
+| [`tabnet/`](tabnet/README.md) | TabNet na profilu pacjenta; wynik główny 56,7% całości / 15,5% w oknie, nie pobija; wewnętrzna walidacja i ważność cech | profilu z etapu 2, standaryzowanego tylko na treningu | jak regresja |
+| [Wartość badań](wartosc_badan/README.md) | porównanie skrótów z tymi samymi skrótami po dodaniu 36 badań, profil z jednego tygodnia i wrażliwość na definicję okna dat | rekordów i profilu 38 cech z etapu 2 | osobna analiza eksploracyjna |
+| [`sprawdzian2/`](sprawdzian2/README.md) | sprawdzian 2 zapisany przed uruchomieniem: pary skróty / skróty i wartości z pierwszego tygodnia (regresja odcinkowa, XGBoost), pula wszystkich chorych foldu oceny; wynik główny +7,2 p.p. (+1,8 do +12,7) | rekordów z etapu 2 | po zmianie etapu 2 albo zasad oceny; nowe modele dopisują własną parę |
 
 Każdy model daje tylko ranking pacjentów puli. Pula, ukryci, miara i podzbiory bez skrótów są wspólne, więc wynik modelu porównujemy z zapisanymi wynikami kontroli w tym samym ziarnie, bez liczenia kontroli od nowa.
 
@@ -22,6 +26,10 @@ python 3-modelowanie/kontrole/uruchom.py
 python 3-modelowanie/regresja/uruchom.py
 python 3-modelowanie/xgb/uruchom.py              # XGBoost: xgboost i optuna z requirements.txt
 python 3-modelowanie/xgb/stroj.py                # strojenie, ok. 35 min na 10 rdzeniach
+python 3-modelowanie/lgbm/tests/test_lgbm.py
+python 3-modelowanie/lgbm/uruchom.py             # ok. 7,5 min, pierwszy raz liczy też imputację 34 cech
+python 3-modelowanie/tabnet/tests/test_tabnet.py
+python 3-modelowanie/tabnet/uruchom.py           # ok. 51 min
 python 3-modelowanie/ocena/tests/test_miary.py
 python 3-modelowanie/ocena/tests/test_przebieg.py
 python 3-modelowanie/ocena/tests/test_sprawdzian.py

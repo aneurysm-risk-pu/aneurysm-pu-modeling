@@ -1,0 +1,17 @@
+okno,pula,model,R@5%,od,do
+co najmniej połowa,wszyscy chorzy,regresja odcinkowa: skróty tygodnia,0.343902439,0.2462804878,0.4390853659
+co najmniej połowa,wszyscy chorzy,regresja odcinkowa: skróty i wartości tygodnia,0.3731707317,0.2756097561,0.4780487805
+co najmniej połowa,wszyscy chorzy,XGBoost: skróty tygodnia,0.2195121951,0.1512195122,0.3024390244
+co najmniej połowa,wszyscy chorzy,XGBoost: skróty i wartości tygodnia,0.3341463415,0.2559146341,0.4195121951
+co najmniej połowa,ukryci chorzy,regresja odcinkowa: skróty tygodnia,0.3011083744,0.179744356,0.4090618288
+co najmniej połowa,ukryci chorzy,regresja odcinkowa: skróty i wartości tygodnia,0.3808702791,0.2579760307,0.4968287253
+co najmniej połowa,ukryci chorzy,XGBoost: skróty tygodnia,0.2116256158,0.1341587718,0.3167161256
+co najmniej połowa,ukryci chorzy,XGBoost: skróty i wartości tygodnia,0.3446962233,0.2221239973,0.4613156782
+wszystkie rekordy,wszyscy chorzy,regresja odcinkowa: skróty tygodnia,0.387755102,0.2653061224,0.5306122449
+wszystkie rekordy,wszyscy chorzy,regresja odcinkowa: skróty i wartości tygodnia,0.4,0.293877551,0.5265306122
+wszystkie rekordy,wszyscy chorzy,XGBoost: skróty tygodnia,0.212244898,0.1224489796,0.2979591837
+wszystkie rekordy,wszyscy chorzy,XGBoost: skróty i wartości tygodnia,0.3306122449,0.2408163265,0.4285714286
+wszystkie rekordy,ukryci chorzy,regresja odcinkowa: skróty tygodnia,0.3033333333,0.1613815808,0.4724095696
+wszystkie rekordy,ukryci chorzy,regresja odcinkowa: skróty i wartości tygodnia,0.3544444444,0.2099864719,0.5244822577
+wszystkie rekordy,ukryci chorzy,XGBoost: skróty tygodnia,0.18,0.078521663,0.2964625934
+wszystkie rekordy,ukryci chorzy,XGBoost: skróty i wartości tygodnia,0.3255555556,0.1903305389,0.4760335498

@@ -27,6 +27,28 @@ Dlatego każdy model jest oceniany obok modeli kontrolnych i także w podzbiorac
 
 Do decyzji przy modelowaniu ([#61], kontynuacja [#56]): cechy niemierzone przed 2016 (6), czy wzorzec braków to skrót czy częściowo sygnał (9), strojenie (10) i czy test w proporcjach 50/50 robimy jako uzupełnienie (12). Strojenie (Optuna, foldy wewnętrzne z `etap2.foldy_wewnetrzne`) ma osobny schemat z [#32].
 
+## Sprawdzian 2: wartość dodana badań
+
+Zapisany 14.12.2026, przed pierwszym uruchomieniem (propozycja decyzji 13 w [#61]). Sprawdzian z zasady 9 zostaje bez zmian i nadal dotyczy każdego modelu. Sprawdzian 2 odpowiada na inne pytanie: **czy wartości 36 badań poprawiają ranking ponad skróty**, gdy metoda, populacja i wejście są te same. Ustawienia i kod: [`3-modelowanie/sprawdzian2/`](../3-modelowanie/sprawdzian2/).
+
+| | Ustalenie |
+|---|---|
+| Wejście | pierwszy rekord tygodniowy pacjenta we wspólnym okresie 29.12.2019–26.12.2021, jak w [analizie wartości badań](../3-modelowanie/wartosc_badan/README.md). Pacjent bez rekordu w tym okresie nie bierze udziału. |
+| Trening | pacjenci trzech foldów roboczych układu z rekordem w okresie. Etykieta 1 = widoczny chory, 0 = KOR i ukryci chorzy, dla każdej z 5 list ukrytych. |
+| Para | dla każdej metody dwa modele z identycznymi ustawieniami. **Kontrola:** wiek, płeć, dzień od początku okresu i 36 znaczników „zmierzono”. **Model:** te same kolumny i 36 wartości badań. |
+| Metody główne | regresja odcinkowa (mediana z treningu, 100 kwantyli, węzły na rangach 0,1, 0,5 i 0,9, kara L2, C = 1) i XGBoost z ustawieniami wyniku głównego ([`xgb/config.py`](../3-modelowanie/xgb/config.py), braki natywnie). Pary nowych modeli są wynikami dodatkowymi i nie zmieniają wyniku głównego. |
+| Pula | **KOR i wszyscy chorzy NEURO foldu oceny** z oknem dat. Model nie widzi foldu oceny, więc podział chorych tego foldu na ukrytych i widocznych nie wpływa na ranking. Lista ukrytych zmienia tylko etykiety treningu. |
+| Miara główna | R@5% w oknie „co najmniej połowa rekordów” (definicja etapu 2). Ranking i górne 5% w obrębie okna każdego foldu; wynik listy to suma trafień przez sumę chorych z 4 foldów, a wynik to średnia z 5 list. Remis jak w `ocena.miary.trafieni`. |
+| Wynik główny | średnia różnic model − kontrola dwóch metod głównych. |
+| Przedział i werdykt | 1000 sparowanych losowań pacjentów okna (osobno KOR i chorzy w każdym foldzie, ziarno 3000), 95% przedział percentylowy. **Wartości pomagają**, gdy cały przedział jest powyżej zera; **nie pomagają**, gdy cały jest poniżej; inaczej **nierozstrzygnięte**. |
+| Wyniki drugorzędne, bez werdyktu | różnica każdej pary osobno; ścisłe okno (wszystkie rekordy pacjenta w okresie); dotychczasowa pula (KOR i ukryci chorzy). |
+
+**Status.** Wyniki par z regresją odcinkową i XGBoostem na foldach roboczych znamy już z analizy wartości badań (na dotychczasowej puli), więc ich wynik na foldach roboczych jest eksploracyjny. Prospektywne są pary nowych modeli i fold testowy.
+
+**Fold testowy.** Sprawdzian 2 liczymy na foldzie 4 jeden raz, na końcu, z tymi samymi ustawieniami (trening na 4 foldach roboczych). W oknie dat foldu 4 spodziewamy się ok. 20 chorych (szacunek z foldów roboczych), więc wynik sprawdza zgodność kierunku (ten sam znak wyniku głównego), a nie potwierdza wielkości efektu. Raportujemy go bez względu na wynik.
+
+**Ograniczenie.** Zachowany tydzień chorego może przypadać po rozpoznaniu. Wtedy różnica może opisywać stan w czasie leczenia, a nie ryzyko. Dopóki nie wyjaśni tego decyzja 9, wynik mówi tylko o rozpoznawaniu kohorty NEURO.
+
 ## Jak dodać model
 
 Model to jeden wpis `Model(nazwa, cechy, budowa)` w liście przekazanej do `przebieg()`. Kontroli nie liczymy od nowa: wynik modelu porównujemy z `3-modelowanie/kontrole/results/wyniki_ziaren.csv` w tym samym ziarnie.

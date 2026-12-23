@@ -1,16 +1,21 @@
 # Etap 3: modelowanie krok po kroku
 
-Stan na 13.12.2026. Przewodnik dla zespołu: czym jest etap 3, jak liczymy i czytamy wynik, co już wiemy i jak dodać własny model. Jest też podsumowaniem etapu do raportu końcowego. Szczegóły techniczne są w README folderów (linki w tekście), a zasady oceny w [`docs/3-modelowanie.md`](../docs/3-modelowanie.md).
+Stan na 16.12.2026. Przewodnik dla zespołu: czym jest etap 3, jak liczymy i czytamy wynik, co już wiemy i jak dodać własny model. Jest też podsumowaniem etapu do raportu końcowego. Szczegóły techniczne są w README folderów (linki w tekście), a zasady oceny w [`docs/3-modelowanie.md`](../docs/3-modelowanie.md).
 
 ## W skrócie
 
 - **Zadanie.** Mamy chorych z tętniakiem (NEURO, oznaczeni) i pacjentów bez rozpoznania (KOR, nieoznaczeni, a nie „zdrowi”). Model ma ułożyć pacjentów w ranking od najbardziej do najmniej podobnych do chorych. To uczenie PU (*positive–unlabeled*).
 - **Ocena.** Część chorych ukrywamy: w treningu udajemy, że to zwykli nieoznaczeni. Sprawdzamy, ilu ukrytych model postawi w górnych 5% rankingu. To miara RecallHidden@5% (R@5%). Losowy ranking daje ok. 5%.
 - **Problem.** Chorych od KOR odróżniają nie tylko wyniki badań, ale i skróty: KOR ma badania tylko z lat 2020–2021, a NEURO z lat 2010–2024. Model, który nauczy się samego okresu badań, znajdzie prawie wszystkich ukrytych i nic nie powie o chorobie.
-- **Poprzeczka.** Model kontrolny, który widzi tylko skróty (HGB na „wszystkich skrótach”), ma we wspólnym oknie dat R@5% 57,3% (95% przedział 44,7–69,8%). Model właściwy musi go pobić właśnie tam, bo tylko w oknie dat skrót okresu badań przestaje działać.
+- **Poprzeczka.** Model kontrolny, który widzi tylko skróty (HGB na „wszystkich skrótach”), ma we wspólnym oknie dat R@5% 57,3% (95% przedział 44,7–69,8%). Projekt ocenia przewagę modelu właśnie w tym oknie. Reguła „co najmniej połowa rekordów” nadal dopuszcza badania spoza wspólnego okresu u 33 z 82 chorych i u 0 z 31 183 KOR.
 - **Pierwszy model.** Regresja logistyczna na profilu pacjenta (model odniesienia) ma w oknie dat 14,6% (5,6–24,4%): **nie pobija**.
-- **XGBoost** na profilu pacjenta ma w oknie dat 27,0% (16,9–38,4%): **nie pobija** ani poprzeczki, ani kontroli XGBoost na wszystkich skrótach (52,3%). Ustawienia po strojeniu odrzucone (20,3% w oknie). Szczegóły w [`xgb/`](xgb/README.md).
-- **Dalej** (spotkanie z prowadzącym 11.12.2026): AutoGluon (Liwia), LightGBM i TabNet (Adrian). Regresja zostaje modelem odniesienia i kontrolą tą samą metodą.
+- **XGBoost** osiągnął w oknie 27,0%, a po strojeniu 20,3%: **nie pobija**.
+- **LightGBM** osiągnął w oknie dat 24,2% (14,1–35,8%): **nie pobija**.
+- **TabNet** osiągnął w oknie dat 15,5% (8,5–24,6%): **nie pobija**.
+- **Analiza eksploracyjna** ([wartość badań](wartosc_badan/README.md), bez ustawień zapisanych przed uruchomieniem):
+  - gdy wszystkie rekordy chorego muszą leżeć we wspólnym okresie, HGB na samych datach spada z 43,8% do 1,1%, a na wszystkich skrótach z 57,3% do 25,0%. Część przewagi poprzeczki wynika więc z badań spoza okresu KOR u 33 z 82 chorych;
+  - na pierwszym tygodniu we wspólnym okresie dodanie wartości badań do skrótów podnosi wynik w obu metodach: regresja odcinkowa +8,0 p.p. (od −1,2 do +19,0), XGBoost +13,3 p.p. (od +0,6 do +23,6). To przesłanka, a nie werdykt.
+- **Sprawdzian 2** ([wartość dodana badań](sprawdzian2/README.md), zapisany przed uruchomieniem): na puli wszystkich chorych foldu oceny (82 w oknie) średnia różnic par wynosi +7,2 p.p. (od +1,8 do +12,7), więc według reguły **wartości pomagają**. Wynik jest eksploracyjny, bo pary znaliśmy wcześniej. Przewagę daje XGBoost (+11,5 p.p.); w regresji wartości dodają tylko +2,9 p.p. (od −2,4 do +9,3), a kontrola XGBoost jest słaba.
 
 ## 1. Wejście: co dostajemy z etapów 1 i 2
 
@@ -60,7 +65,7 @@ Skrót to cecha, która odróżnia chorych od KOR, a nie wynika z choroby ([`doc
 
 Dlatego każdy model oceniamy też w trzech podzbiorach, w których część skrótów przestaje działać:
 
-| Ocena bez skrótów | Co usuwa | Ilu ukrytych obejmuje |
+| Podzbiór oceny | Jaki skrót ogranicza | Ilu ukrytych obejmuje |
 |---|---|---|
 | **wspólne okno dat** (co najmniej połowa rekordów pacjenta w 29.12.2019–26.12.2021) | okres badań | 6,5%, ok. 25 na listę (21–30) |
 | grupy o tym samym wzorcu braków | wzorzec braków | 74,5% |
@@ -107,7 +112,7 @@ Ustalone przed pierwszym modelem (decyzje 7 i 8 w [#56], [`ocena/sprawdzian.py`]
 4. **Przedział** różnicy model − kontrola to 2,5. i 97,5. percentyl z 1000 losowań.
 5. **Werdykt:** **pobija**, gdy cały przedział jest powyżej zera; **nie pobija**, gdy cały jest poniżej; inaczej **nierozstrzygnięte**.
 
-Przedziały w oknie mają ok. ±12 pkt proc., bo jest tam ok. 25 ukrytych na listę. W praktyce model musi mieć w oknie dat co najmniej ok. 70%, żeby pobić 57,3%. Obok werdyktu podajemy kontrolę tą samą metodą co model oraz wynik na całej puli i w grupach bez skrótów (`porownanie()`).
+Przedziały w oknie mają ok. ±12 pkt proc., bo jest tam ok. 25 ukrytych na listę. O przewadze decyduje przedział sparowanej różnicy, który zależy także od tego, czy oba modele znajdują tych samych pacjentów. Obok werdyktu podajemy kontrolę tą samą metodą co model oraz wynik na całej puli i w grupach bez skrótów (`porownanie()`).
 
 ## 7. Model odniesienia: regresja logistyczna
 
@@ -124,7 +129,7 @@ Pierwszy model, który widzi wyniki badań ([`regresja/`](regresja/README.md), z
 - **Werdykt: nie pobija**, ani poprzeczki, ani kontroli tą samą metodą (−26,6 pkt proc., od −39,1 do −13,4), w żadnym wariancie.
 - **W oknie dat model coś widzi, ale mało:** 14,6% wobec 3,3% losowo (różnica +11,3, od 2,1 do 22,4). Nie wiemy, ile z tego to choroba, a ile skróty działające też w oknie.
 - **Najmocniej ważone cechy niosą okres badań:** różnica INR i PT (przeliczenie zmieniało się z latami), %NEUT (niemierzone przed 2015) i BAZO (rośnie z latami).
-- **Strojenie regresji nic nie da:** kara i wagi klas przesuwają wynik w oknie tylko w zakresie 10–15%.
+- **Kara i wagi klas.** W sprawdzonych wariantach regresji liniowej w logicie wynik w oknie mieści się w zakresie 10–15%.
 
 ## 8. Plan modeli
 
@@ -133,12 +138,26 @@ Uzgodnione na spotkaniu z prowadzącym 11.12.2026. Każdy model liczymy tą sam�
 | Model | Osoba | Folder | Kontrola tą samą metodą | Uwagi |
 |---|---|---|---|---|
 | regresja logistyczna | Łukasz | `regresja/` | wszystkie skróty, regresja (w `kontrole/`) | gotowe: nie pobija |
-| XGBoost | Łukasz | `xgb/` | wszystkie skróty, XGBoost (liczona w tym samym przebiegu) | gotowe: nie pobija; ustawienia po strojeniu odrzucone |
+| XGBoost | Łukasz | `xgb/` | wszystkie skróty, XGBoost (liczona w tym samym przebiegu) | oceniony lokalnie, ustawienia po strojeniu odrzucone |
 | AutoGluon | Liwia | `ag/` | AutoGluon na wszystkich skrótach, te same ustawienia | sam łączy wiele modeli; limit czasu i preset zapisane z góry |
-| LightGBM | Adrian | `lgbm/` | wszystkie skróty, LightGBM | ta sama rodzina co HGB i XGBoost |
-| TabNet | Adrian | `tabnet/` | wszystkie skróty, TabNet | sieć neuronowa; tylko ok. 685 oznaczonych w treningu, łatwo się przeucza |
+| LightGBM | Adrian | `lgbm/` | wszystkie skróty, LightGBM | oceniony: 68,6% całości, 24,2% w oknie; nie pobija |
+| TabNet | Adrian | `tabnet/` | wszystkie skróty, TabNet | oceniony: 56,7% całości, 15,5% w oknie; nie pobija |
 
 Nazwa folderu nie może być nazwą biblioteki (`xgboost`, `lightgbm`, `autogluon`), bo zasłoniłaby ją przy imporcie.
+
+Wyniki główne (R@5% całości: średnia z 5 list, w nawiasie zakres; okno dat: 95% CI; różnica względem najsilniejszej
+kontroli w oknie):
+
+| Model | cała pula | okno dat | różnica od poprzeczki | werdykt |
+|---|---:|---:|---:|---|
+| regresja | 38,3 (37,8–39,5) | 14,6 (5,6–24,4) | −42,7 (−57,0 do −27,9) | nie pobija |
+| XGBoost | 67,3 (66,6–68,6) | 27,0 (16,9–38,4) | −30,3 (−43,6 do −16,9) | nie pobija |
+| LightGBM | 68,6 (67,3–70,2) | 24,2 (14,1–35,8) | −33,1 (−45,5 do −20,7) | nie pobija |
+| TabNet | 56,7 (41,3–62,0) | 15,5 (8,5–24,6) | −41,8 (−54,4 do −28,9) | nie pobija |
+
+W obu nowych metodach ważność cech wskazuje m.in. NRBC, INR i WPT, które niosą ślady okresu badań; wyniki
+na całej puli są więc dużo wyższe od wyników w oknie i same w sobie nie świadczą o rozpoznawaniu choroby.
+Szczegóły wariantów i ważności: [`LightGBM`](lgbm/README.md) i [`TabNet`](tabnet/README.md).
 
 **Strojenie** (propozycja decyzji 10 w [#61], do potwierdzenia):
 - osobno w każdym układzie, na 3 foldach wewnętrznych jego treningu (`etap2.foldy_wewnetrzne`), więc fold oceny i fold testowy nie biorą w nim udziału;
