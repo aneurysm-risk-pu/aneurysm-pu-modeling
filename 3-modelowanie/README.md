@@ -43,6 +43,22 @@ Obie metody szukają najlepszych ustawień modelu i obie dostają to samo: te sa
 
 Listy i zakresy zapisaliśmy w repo, zanim zobaczyliśmy jakikolwiek wynik strojenia (commit `04ceec9`). Nie zmieniamy ich potem, bo wtedy dopasowywalibyśmy je do foldów, na których oceniamy.
 
+**Kiedy przyjmujemy ustawienia po strojeniu.** Zawsze, chyba że w oknie dat są wyraźnie gorsze od domyślnych, czyli cały przedział różnicy leży poniżej zera. Tę zasadę zapisaliśmy 12.12.2026, zanim pierwszy raz stroiliśmy XGBoosta.
+
+### Co wyszło (23.12.2026)
+
+| R@5% w oknie dat | Domyślne | Grid search | Optuna |
+|---|---:|---:|---:|
+| Regresja | 14,6% | 13,7% | 13,7% |
+| XGBoost | **27,0%** | 20,0% | 21,4% |
+| LightGBM | 22,6% | 25,1% | 27,1% |
+| TabNet | 15,4% | do policzenia | do policzenia |
+
+- **Grid search i Optuna dają praktycznie to samo.** W żadnym modelu nie widać między nimi rozstrzygniętej różnicy.
+- **XGBoost po strojeniu jest w oknie dat wyraźnie gorszy**, więc według zasady wyżej zostają ustawienia domyślne. Strojenie wybierało płytsze drzewa. Na wszystkich pacjentach dają one trochę lepszy wynik (68,2% zamiast 67,3%), a w oknie znajdują ok. 5 ukrytych chorych zamiast 7. Najpewniej dlatego, że strojenie ocenia ustawienia na wszystkich pacjentach, a tam opłaca się rozpoznawać okres badań.
+- **LightGBM po strojeniu jest trochę lepszy, ale to ok. jeden chory więcej na liście.** Wersja domyślna sama waha się od 21 do 25%, gdy zmienimy coś bez znaczenia, np. kolejność kolumn albo wiek na 14. miejscu po przecinku. Takiej różnicy nie traktujemy więc jako pewnej poprawy.
+- **Regresja** prawie się nie zmieniła.
+
 ## Jak uruchomić
 
 ### W Colabie
