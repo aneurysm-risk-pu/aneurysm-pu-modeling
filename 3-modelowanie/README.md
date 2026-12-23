@@ -55,7 +55,7 @@ Listy i zakresy zapisaliśmy w repo, zanim zobaczyliśmy jakikolwiek wynik stroj
 | TabNet | 15,4% | do policzenia | do policzenia |
 
 - **Grid search i Optuna dają praktycznie to samo.** W żadnym modelu nie widać między nimi rozstrzygniętej różnicy.
-- **XGBoost po strojeniu jest w oknie dat wyraźnie gorszy**, więc według zasady wyżej zostają ustawienia domyślne. Strojenie wybierało płytsze drzewa. Na wszystkich pacjentach dają one trochę lepszy wynik (68,2% zamiast 67,3%), a w oknie znajdują ok. 5 ukrytych chorych zamiast 7. Najpewniej dlatego, że strojenie ocenia ustawienia na wszystkich pacjentach, a tam opłaca się rozpoznawać okres badań.
+- **XGBoost po strojeniu jest w oknie dat wyraźnie gorszy**, więc według zasady wyżej zostają ustawienia domyślne. Strojenie wybierało płytsze drzewa. Na wszystkich pacjentach dają one trochę lepszy wynik (68,2% zamiast 67,3%), a w oknie znajdują ok. 5 ukrytych chorych zamiast 7. Strojenie ocenia ustawienia na wszystkich pacjentach, a nie w oknie dat, więc może wybrać takie, które w oknie działają gorzej. Samo okno do strojenia się nie nadaje: w danych uczących jest w nim tylko ok. 40 oznaczonych chorych.
 - **LightGBM po strojeniu jest trochę lepszy, ale to ok. jeden chory więcej na liście.** Wersja domyślna sama waha się od 21 do 25%, gdy zmienimy coś bez znaczenia, np. kolejność kolumn albo wiek na 14. miejscu po przecinku. Takiej różnicy nie traktujemy więc jako pewnej poprawy.
 - **Regresja** prawie się nie zmieniła.
 
