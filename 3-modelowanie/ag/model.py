@@ -110,7 +110,7 @@ def buduj_autogluon(
     presets: str = "medium_quality",
     eval_metric: str = "roc_auc",
     time_limit: int = 120,
-    num_bag_folds: int = 0,
+    num_bag_folds: int = 5,
     seed: int = 42,
     extra_fit_kwargs: dict[str, Any] | None = None,
 ):
