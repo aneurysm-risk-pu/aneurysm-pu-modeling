@@ -1,6 +1,6 @@
 # Etap 2: foldy, listy ukrytych i imputacja
 
-Z wyniku etapu 1 robi zamrożony przydział pacjentów do foldów, stałe listy ukrytych chorych, grupy pacjentów o podobnych brakach, foldy po imputacji MICE i profil pacjenta (jeden wiersz na pacjenta). Kod przeniesiony z `aneurysm-data` w zadaniu [#54], z gałęzi `sprint6-dm-lk` ([f45008c][zrodlo]): podział i listy ukrytych z zadań [#36]–[#40] (Adrian, gałąź `26_11_Meredyk4`), imputacja, standaryzacja i grupy braków z [#47]–[#51] (opis wyników: [`47_51_wyniki.md`][wyniki4751]).
+Z wyniku etapu 1 robi zamrożony przydział pacjentów do foldów, stałe listy ukrytych chorych, foldy po imputacji MICE i profil pacjenta (jeden wiersz na pacjenta). Na koniec zbiera to wszystko w jednym pliku, który czytają notatniki etapu 3. Kod przeniesiony z `aneurysm-data` w zadaniu [#54], z gałęzi `sprint6-dm-lk` ([f45008c][zrodlo]): podział i listy ukrytych z zadań [#36]–[#40] (Adrian, gałąź `26_11_Meredyk4`), imputacja z [#47] i [#51] (opis wyników: [`47_51_wyniki.md`][wyniki4751]).
 
 Opis funkcji i zasad korzystania z wyników etapu: [`docs/2-foldy.md`](../docs/2-foldy.md). Podsumowanie etapu do raportu końcowego: [`RAPORT.md`](RAPORT.md), a prace wcześniejsze, z których wzięła się imputacja i podział: [`DODATEK_IMPUTACJA.md`](DODATEK_IMPUTACJA.md).
 
@@ -12,26 +12,29 @@ Z katalogu głównego, Python 3.9 i biblioteki z `requirements.txt`:
 python 2-foldy/uruchom.py --zamroz
 python 2-foldy/uruchom.py
 python 2-foldy/tests/test_podzial.py
-python 2-foldy/tests/test_imputacja_standaryzacja.py
-python 2-foldy/tests/test_grupy_brakow.py
+python 2-foldy/tests/test_imputacja.py
 python 2-foldy/tests/test_parametry.py
 python 2-foldy/tests/test_profil.py
+python 2-foldy/tests/test_dane_do_modeli.py
 python 2-foldy/rozklad_foldow.py
 python 2-foldy/rozklad_roboczych.py
 ```
 
+Jakość imputacji liczy osobny notatnik, [`ocena_imputacji.ipynb`](ocena_imputacji.ipynb).
+
 - `--zamroz` zapisuje przydział i listy ukrytych od nowa. Potrzebny przy pierwszym uruchomieniu i po każdej zmianie `rekordy.csv`.
-- Bez `--zamroz` polecenie przelicza przydział i listy, porównuje je z zamrożonymi i przerywa przy różnicy, np. po zmianie danych, ustawień albo wersji bibliotek. Potem liczy grupy braków i imputację układów roboczych.
+- Bez `--zamroz` polecenie przelicza przydział i listy, porównuje je z zamrożonymi i przerywa przy różnicy, np. po zmianie danych, ustawień albo wersji bibliotek. Potem liczy imputację układów roboczych i zapisuje plik dla etapu 3.
+- `--bez-imputacji` bierze imputację policzoną wcześniej i zapisuje sam plik dla etapu 3 (kilka sekund).
 - `--test-koncowy` zamiast układów roboczych liczy układ końcowy: trening na foldach roboczych, ocenę na ostatnim foldzie. Tylko do końcowego testu.
 - Drugie uruchomienie daje identyczne pliki, także foldy po imputacji.
-- `--foldy N` i `--udzial-ukrytych X` zmieniają liczbę foldów (razem z testowym) i odsetek ukrytych chorych bez edycji kodu. Domyślnie jest 5 foldów (4 robocze i 1 testowy) i 30% ukrytych (decyzja 7). Wariant inny niż domyślny zapisuje się poza gitem, w `data/processed/warianty_etapu2/foldy<N>_ukryci<X>/` (przydział, listy, grupy braków i `foldy_imputowane/`), więc nie nadpisuje wyniku głównego:
+- `--foldy N` i `--udzial-ukrytych X` zmieniają liczbę foldów (razem z testowym) i odsetek ukrytych chorych bez edycji kodu. Domyślnie jest 5 foldów (4 robocze i 1 testowy) i 30% ukrytych (decyzja 7). Wariant inny niż domyślny zapisuje się poza gitem, w `data/processed/warianty_etapu2/foldy<N>_ukryci<X>/` (przydział, listy, `foldy_imputowane/` i `dane_do_modeli.parquet`), więc nie nadpisuje wyniku głównego:
 
   ```bash
   python 2-foldy/uruchom.py --foldy 4 --udzial-ukrytych 0.4 --zamroz   # pierwsze uruchomienie wariantu
   python 2-foldy/uruchom.py --foldy 4 --udzial-ukrytych 0.4            # kolejne: sprawdza zamrożenie
   ```
 
-  Etap 3 czyta wariant przez zmienne środowiskowe `ETAP2_FOLDY` i `ETAP2_UDZIAL_UKRYTYCH`, ustawione przed importem `etap2`, np. `ETAP2_FOLDY=4 ETAP2_UDZIAL_UKRYTYCH=0.4 python …`. Odczyt przerywa, jeśli zamrożony wynik ma inne ustawienia niż bieżące.
+  Żeby policzyć modele na wariancie, w notatniku etapu 3 wystarczy podać ścieżkę do pliku z folderu wariantu. Funkcje pakietu `etap2` czytają wariant przez zmienne środowiskowe `ETAP2_FOLDY` i `ETAP2_UDZIAL_UKRYTYCH`, ustawione przed importem, np. `ETAP2_FOLDY=4 ETAP2_UDZIAL_UKRYTYCH=0.4 python …`. Odczyt przerywa, jeśli zamrożony wynik ma inne ustawienia niż bieżące.
 
 ## Wejście i wyjście
 
@@ -42,9 +45,12 @@ python 2-foldy/rozklad_roboczych.py
   - `rozklad_foldow.csv` (z `rozklad_foldow.py`): płeć, wiek, liczba rekordów, okno dat i lata badań w każdym foldzie i w teście, z SMD wobec testu oraz testami chi-kwadrat i Kruskala–Wallisa (uwaga prowadzącego z 11.12.2026). Fold testowy jest tu tylko w demografii i zmiennych podziału.
   - `rozklad_roboczych.csv` (z `rozklad_roboczych.py`): płeć, wiek i liczba rekordów między foldami roboczymi 0–3 (pary foldów oraz trening wobec oceny w każdym układzie), osobno dla wszystkich, KOR, chorych i chorych w oknie dat, z odniesieniem do losowego przydziału w obrębie warstw (1000 losowań). Bez foldu testowego.
   - `ukryci_pacjenci.csv` (`seed`, `patient_id`, `fold`) i `ukryci_pacjenci_meta.json` (reguła, ziarna, odciski).
-  - `grupy_brakow_pacjenci.csv` (`patient_id`, `grupa`) i `grupy_brakow.csv` (grupy w foldach roboczych).
   - `imputacja_38.json`: opis imputacji układów roboczych, czyli dane, przydział, parametry, wersje i odcisk każdego układu.
 - **`data/processed/foldy_imputowane/38/`** (poza gitem): `roboczy_{0..3}_{trening,ocena}.parquet` z kolumnami `patient_id`, `custom_id`, `examination_date`, `label` i 38 cechami po imputacji oraz `opis_robocze.json` (ta sama treść co `imputacja_38.json`). Inny zestaw cech trafia do własnego podfolderu.
+- **`data/processed/dane_do_modeli.parquet`** (poza gitem, 13 MB): jedna tabela dla etapu 3. Każdy pacjent foldów 0–3 ma w niej po jednym wierszu na układ, razem 129 952 wiersze:
+  - `pacjent` (kolejny numer zamiast `patient_id`), `fold_oceny` (który to układ), `fold`, `chory`, `w_oknie`;
+  - `ukryty_0`–`ukryty_4`: czy chory jest ukryty na danej liście;
+  - 38 cech: mediana rekordów pacjenta po imputacji.
 
 Pliki opisów nie mają znaczników czasu ani czasów obliczeń, żeby drugie uruchomienie dawało identyczne pliki. Czasy są tylko w wydruku.
 
@@ -76,9 +82,7 @@ Rozstęp między foldami wynosi 0,03 pp dla udziału chorych, 0,6 pp dla chorych
 
 **3. Listy ukrytych chorych.** Dla każdego ziarna 0–4 w każdym foldzie ukrywamy round(30% × liczba chorych w foldzie), czyli 98 osób na fold roboczy i ziarno (392 na ziarno). We wspólnym oknie dat jest od 3 do 11 z nich (21–30 na ziarno). W treningu każdego układu zostaje 684–686 widocznych chorych. Losowanie foldu zależy tylko od pary (ziarno, fold): `numpy.random.default_rng(SeedSequence([ziarno, fold]))`, bez zwracania.
 
-**4. Grupy braków.** W foldach 0–3 jest 56 grup. 5 z nich jest mieszanych (co najmniej 20 KOR i 20 NEURO) i obejmuje 1 009 z 1 305 chorych (77,3%) oraz 23 729 z 31 183 KOR (76,1%). 175 chorych jest w grupach bez żadnego KOR.
-
-**5. Imputacja.** Cztery układy robocze: każdy fold 0–3 po kolei jest oceną, a pozostałe trzy treningiem. W treningu jest około 11 tys. kompletnych wierszy, na których uczy się skaler.
+**4. Imputacja.** Cztery układy robocze: każdy fold 0–3 po kolei jest oceną, a pozostałe trzy treningiem. W treningu jest około 11 tys. kompletnych wierszy, na których uczy się skaler.
 
 | Układ | rekordy treningu / oceny | uzupełnione komórki w ocenie: KOR / NEURO | odcisk |
 |---|---:|---:|---|
@@ -89,11 +93,13 @@ Rozstęp między foldami wynosi 0,03 pp dla udziału chorych, 0,6 pp dla chorych
 
 Na starym wejściu MICE uzupełniało w ocenie 12% komórek KOR i 24–27% komórek NEURO. Po imputacji nie ma braków ani wartości ujemnych, a każdy pacjent foldów 0–3 jest w ocenie dokładnie raz.
 
-**6. Profil pacjenta.** Model ocenia pacjenta, a pacjent ma od 1 do 7 rekordów, więc rekordy po imputacji łączymy w jeden wiersz: mediana każdej z 38 cech ([#30], decyzja 11). `wczytaj_profil(nazwa)` liczy profil przy odczycie, osobno dla treningu i oceny układu, z zamrożonych foldów po imputacji. W każdym układzie roboczym to 24 366 pacjentów treningu i 8 122 pacjentów oceny, bez braków. Pozostałe reguły (`srednia`, `ostatni`, `pierwszy_rekord`) służą do analizy wrażliwości.
+**5. Profil pacjenta.** Model ocenia pacjenta, a pacjent ma od 1 do 7 rekordów, więc rekordy po imputacji łączymy w jeden wiersz: mediana każdej z 38 cech ([#30], decyzja 11). `wczytaj_profil(nazwa)` liczy profil przy odczycie, osobno dla treningu i oceny układu, z zamrożonych foldów po imputacji. W każdym układzie roboczym to 24 366 pacjentów treningu i 8 122 pacjentów oceny, bez braków. Pozostałe reguły (`srednia`, `ostatni`, `pierwszy_rekord`) służą do analizy wrażliwości.
 
-## Funkcje dla etapu 3
+**6. Plik dla etapu 3.** `etap2/dane_do_modeli.py` łączy profil, fold, etykietę i listy ukrytych w `data/processed/dane_do_modeli.parquet`. Wiek i płeć bierze wprost z rekordów, bo nigdy ich nie brakuje. Foldu testowego w tym pliku nie ma, więc nie da się go użyć przez pomyłkę.
 
-Etap 3 czyta wyniki tylko przez pakiet `etap2` (`2-foldy/etap2/__init__.py`):
+## Funkcje pakietu `etap2`
+
+Notatniki etapu 3 czytają gotowy plik i nie potrzebują tych funkcji. Przydają się, gdy ktoś chce zajrzeć do danych pośrednich, np. do rekordów przed imputacją:
 
 ```python
 import sys
@@ -106,14 +112,10 @@ import etap2
 | `wczytaj_rekordy()` | `rekordy.csv` przed imputacją (`round_trip`, daty), po sprawdzeniu jednej etykiety i unikalnego `custom_id` |
 | `wczytaj_przydzial()` | `patient_id → fold` i meta, po sprawdzeniu odcisków danych i przydziału, kompletności i etykiet |
 | `uklady(rekordy, test_koncowy=False)` | układy robocze `Uklad(nazwa, fold_oceny, trening, ocena)` z pozycjami rekordów; układ końcowy tylko z flagą. Każdy układ sprawdza rozłączność pacjentów i `custom_id` oraz pochodzenie foldów |
-| `foldy_wewnetrzne(rekordy, pacjenci_treningu, liczba=3, ziarno=42)` | pary (pacjenci treningu, pacjenci walidacji) do strojenia, tą samą metodą i z tymi samymi warstwami |
 | `wczytaj_ukrytych(test_koncowy=False)` | `seed`, `patient_id`, `fold`; ostatni fold tylko z flagą |
 | `wczytaj_profil(nazwa, zestaw="38", regula="mediana")` | (trening, ocena) układu jako profil pacjenta: jeden wiersz na pacjenta, mediana jego rekordów po imputacji ([#30]); `profil(rekordy)` liczy to samo dla dowolnych rekordów |
 | `wczytaj_uklad(nazwa, zestaw="38")` | (trening, ocena) po imputacji, po sprawdzeniu przydziału i odcisku plików; `"koncowy"` tylko z `test_koncowy=True` |
 | `uzupelnione(rekordy, czesc)` | maska: które wartości w części po imputacji wpisało MICE |
-| `imputuj_zestaw(cechy, zestaw)` | imputacja innego zestawu cech (np. z [#49]) w zamrożonych układach |
-| `standaryzuj_fold(X_trening, X_ocena)`, `z_standaryzacja(model)` | standaryzacja dopasowana tylko na treningu ([#51]) |
-| `wczytaj_grupy_brakow(test_koncowy=False)` | `patient_id → wzorzec 8 bloków`; ostatni fold tylko z flagą |
 
 ## Decyzje
 
@@ -158,10 +160,10 @@ import etap2
    | 6 × 50% | 136 | 7–12 | 680 | 46–50 | 544–546 | 0,15 / 2,00–2,17 |
 
    Widoczni chorzy w treningu to wszyscy chorzy w foldach treningowych minus ukryci w tych foldach; zakres obejmuje układy i ziarna. Zasady #29 łączą wyniki układów roboczych w każdym ziarnie, więc „zmiana Recall@5%” to krok metryki `100 / liczba ukrytych`; dla okna używa liczby ukrytych w oknie. Względem dawnego 5 × 40% ustawienie 5 × 30% daje 97–98 więcej widocznych chorych w treningu (684–686 zamiast 587–588), ale 130 mniej ukrytych na ziarno (392 zamiast 522) i 8 mniej w oknie (21–30 zamiast 29–38). Jeden ukryty zmienia więc Recall@5% o 0,26 pp na całej puli i o 3,3–4,8 pp w oknie. Fold testowy jest zawsze ostatni (tu 4), a testy wyznaczają jego numer z przydziału.
-8. **Grupy braków** ([#50]): reguła bez etykiety. 36 badań tworzy 8 bloków zlecanych razem, a blok jest wykonany, jeśli choć jedna jego cecha była zmierzona w którymkolwiek rekordzie pacjenta. Ta część reguły zależy od [#30] (jak łączymy rekordy pacjenta). Do czasu decyzji zostaje jak w źródle.
-9. **Standaryzacja dla modeli** ([#51]) dopasowuje się tylko na treningu. Modele drzewiaste jej nie potrzebują.
-10. **Diagnostyka nie jest częścią tego etapu** (03.12.2026, [#54]): ocena imputacji ([#48]), różnice w brakach ([#49]), a później [#41] i [#45]. Nie tworzy wyniku etapu, tylko służy do czytania modeli. Zespół przygotuje ją osobno, czytając wyniki przez funkcje `etap2`.
-11. **Profil pacjenta to mediana cech z rekordów po imputacji** ([#30], 09.12.2026). Jest w etapie 2, bo to ostatni krok przygotowania danych: modele i kontrole etapu 3 dostają gotowy wiersz na pacjenta. Mediana jest odporna na pojedynczy nietypowy wynik, a każdy pacjent waży w treningu tyle samo, niezależnie od liczby rekordów. Uzasadnienie i porównanie reguł: `docs/sprints/sprint6/zadania/30_profil_pacjenta.md` w `aneurysm-data`.
+8. **Etap 3 dostaje jeden plik** (23.12.2026). Wcześniej modele składały dane z kilku plików przez pakiet `etap2`. Jeden plik łatwiej wgrać do Colaba i łatwiej zrozumieć.
+9. **Bez grup braków, foldów wewnętrznych i standaryzacji** (23.12.2026). Grupy braków służyły do oceny kontroli na skrótach, foldy wewnętrzne do strojenia, a standaryzacja do regresji. Po uproszczeniu etapu 3 nikt ich nie używa: jest jedna kontrola (wiek i płeć), a podział do strojenia i skalowanie robi scikit-learn w notatnikach. Kod i wyniki są na gałęzi `archiwum`.
+10. **Diagnostyka nie jest częścią tego etapu** (03.12.2026, [#54]). Wyjątkiem jest od 23.12.2026 jakość imputacji ([`ocena_imputacji.ipynb`](ocena_imputacji.ipynb)), bo jej liczby idą do raportu. Różnice w brakach ([#49]) oraz analizy z [#41] i [#45] zostają poza etapem: nie tworzą jego wyniku, tylko pomagają czytać modele.
+11. **Profil pacjenta to mediana cech z rekordów po imputacji** ([#30], 09.12.2026). Jest w etapie 2, bo to ostatni krok przygotowania danych: modele etapu 3 dostają gotowy wiersz na pacjenta. Mediana jest odporna na pojedynczy nietypowy wynik, a każdy pacjent waży w treningu tyle samo, niezależnie od liczby rekordów. Uzasadnienie i porównanie reguł: `docs/sprints/sprint6/zadania/30_profil_pacjenta.md` w `aneurysm-data`.
 
 ## Zgodność z `aneurysm-data`
 
@@ -169,7 +171,6 @@ Przeniesiony kod uruchomiony na starym wejściu (`aneurysm_sgkf_input.csv` z [f4
 
 - `pacjent_fold.csv` jest identyczny bajt w bajt (odcisk `2976f7b8a7b391ab`), a odcisk danych ten sam (`5b822c09ebc03011`).
 - Listy ukrytych dla foldów 0–3 są identyczne bajt w bajt (źródło nie zamrażało foldu 4).
-- Grupy braków: `grupy_brakow_pacjenci.csv` jest identyczny bajt w bajt, a tabela grup ma tę samą treść (84 grupy, 7 mieszanych).
 - Imputacja: odciski czterech układów roboczych (`7ec51a0acf88667b`, `e8de37bbb2e18c55`, `eccd2c3eef92dd39`, `1c08730b3a12b99d`) i układu końcowego (`36b426fecd212f03`) są identyczne z `przebieg_imputacji_38.json` i `przebieg_imputacji_final_test.json`. Zgadzają się też liczby rekordów i odsetki uzupełnionych komórek. Układy robocze liczyły się 8,5 min, a końcowy 3,2 min.
 
 Przy czytaniu starego wejścia `float_precision="round_trip"` nie zmienia żadnej wartości. W `rekordy.csv` domyślny parser myli ostatni bit w 87 093 z 2,18 mln wartości (różnice do 2,3e-13), dlatego czytamy tak jak etap 1.
@@ -181,12 +182,12 @@ Względem źródła kod jest prostszy:
 - nie ma porównania strategii podziału (wynik zostaje w [`podzial_porownanie_strategii.csv`][strategie]) ani podpróbki do szybkich przebiegów,
 - wspólne okno dat liczymy raz, na wszystkich danych. Diagnostyka w źródle liczyła je od nowa tylko na pokazanych foldach.
 
-Kontrole i analizy (`kontrola_*.py`, `analiza_wynikow.py`, `porownanie_cech.py`, `etap0_*.py`, `ocena_imputacji.py`, `braki_kor_neuro.py`) zostają w `aneurysm-data`.
+Kontrole i analizy (`kontrola_*.py`, `analiza_wynikow.py`, `porownanie_cech.py`, `etap0_*.py`, `braki_kor_neuro.py`) zostają w `aneurysm-data`.
 
 ## Otwarte
 
-- Etap 1 nie jest jeszcze scalony ([#53]). Każda zmiana `rekordy.csv` wymaga `python 2-foldy/uruchom.py --zamroz`.
-- Domyślne ustawienia (5 × 30%) czekają na potwierdzenie zespołu ([#59]). Zmiana domyślnych to edycja `DOMYSLNA_LICZBA_FOLDOW` i `DOMYSLNY_UDZIAL_UKRYTYCH` w `etap2/config.py` i ponowne zamrożenie; do prób wystarczy wariant (`--foldy`, `--udzial-ukrytych`). Reguła grup braków zależy od [#30].
+- Każda zmiana `rekordy.csv` wymaga `python 2-foldy/uruchom.py --zamroz`.
+- Domyślne ustawienia (5 × 30%) czekają na potwierdzenie zespołu ([#59]). Zmiana domyślnych to edycja `DOMYSLNA_LICZBA_FOLDOW` i `DOMYSLNY_UDZIAL_UKRYTYCH` w `etap2/config.py` i ponowne zamrożenie; do prób wystarczy wariant (`--foldy`, `--udzial-ukrytych`).
 - `data/interim/nazwy_badan.csv` dojdzie z [#41]. Test `test_nazwy_badan_obejmuja_tych_samych_pacjentow` sprawdzi wtedy, że przydział obejmuje tych samych pacjentów.
 
 [#29]: https://github.com/aneurysm-risk-pu/aneurysm-data/issues/29

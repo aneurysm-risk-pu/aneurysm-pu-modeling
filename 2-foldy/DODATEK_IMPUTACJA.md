@@ -136,12 +136,12 @@ Obok RMSE podajemy **stosunek do uzupełniania średnią z treningu** na tych sa
 
 Źródło: `RAPORT_SGKF_MICE.md`, sekcje 4.4 i 5.
 
-- **Asymetria braków:** MICE uzupełniało ok. 12% komórek w KOR i ok. 26% w NEURO, a imputer uczył się na treningu w ok. 91% złożonym z rekordów KOR. Decyzja z 04.10.2026: bez korekty, z odsetkiem uzupełnionych komórek raportowanym w każdym foldzie. W obecnym pipeline'ie to 10,6–10,8% w KOR i 16,0–16,9% w NEURO ([`RAPORT.md`](RAPORT.md), sekcja 6).
+- **Asymetria braków:** MICE uzupełniało ok. 12% komórek w KOR i ok. 26% w NEURO, a imputer uczył się na treningu w ok. 91% złożonym z rekordów KOR. Decyzja z 04.10.2026: bez korekty, z odsetkiem uzupełnionych komórek raportowanym w każdym foldzie. W obecnym pipeline'ie to 10,6–10,8% w KOR i 16,0–16,9% w NEURO ([`RAPORT.md`](RAPORT.md), sekcja 5).
 - **Podpis imputacji NRBC:** zmierzone NRBC wynosi dokładnie 0 w 77,6% rekordów, a uzupełnione prawie nigdy nie jest zerem (99,6% uzupełnień w przedziale od 0 do 0,05). NRBC brakowało w 47,7% rekordów NEURO i 2,6% KOR. Model na samym NRBC po imputacji odróżniał kohorty z AUC 0,728, czyli tak samo jak sam znacznik braku badania (0,726). **Uzupełnienie przenosi całą informację o braku.**
 - **Sam wzorzec braków** (które badania zlecono) odróżniał kohorty z AUC 0,82 na pacjentach. Imputacja tej informacji nie usuwa.
 - **Ślad okresu badań:** wśród samych chorych NEURO z okna dat i z innych lat dało się rozróżnić z AUC 0,83. Najsilniejszym pojedynczym śladem jest to, które badania zlecano w danym okresie (AUC 0,76–0,78), a nie same zmierzone wartości (0,57–0,65).
 
-**Związek z wynikami etapu 3.** Wariant XGBoost bez imputacji (braki liczone natywnie przez model) jest w oknie dat najlepszy spośród wariantów XGBoost: 29,3% wobec 27,0% wyniku głównego. Różnica mieści się w przedziałach niepewności, ale kierunek zgadza się z sekcją 6: imputacja tych danych niewiele dodaje, a może zamazywać informację o brakach. Pełny opis: [`3-modelowanie/xgb/README.md`](../3-modelowanie/xgb/README.md).
+**Związek z wynikami etapu 3.** Wariant XGBoost bez imputacji (braki liczone natywnie przez model) jest w oknie dat najlepszy spośród wariantów XGBoost: 29,3% wobec 27,0% wyniku głównego. Różnica mieści się w przedziałach niepewności, ale kierunek zgadza się z sekcją 6: imputacja tych danych niewiele dodaje, a może zamazywać informację o brakach. Pełny opis: [`3-modelowanie/xgb/README.md`](https://github.com/aneurysm-risk-pu/aneurysm-pu-modeling/blob/archiwum/3-modelowanie/xgb/README.md) na gałęzi `archiwum`.
 
 ## 8. Testy KS i KL: do czego służyły
 
@@ -183,13 +183,12 @@ W obecnym pipeline'ie warstwa to etykieta × okno dat × liczba rekordów (11 wa
 | stała kolejność drzew przy predykcji | test powtarzalności (sekcja 5) | `ExtraTreesStalaKolejnosc` |
 | jeden zestaw cech, bez selekcji na całych danych | cofnięcie 35 cech (sekcje 5 i 8) | etap 1 |
 | maska `uzupelnione()` i raport udziału uzupełnień | asymetria braków i podpis NRBC (sekcja 7) | `etap2/imputacja.py` |
-| warianty bez imputacji i bez cech z dużymi brakami w etapie 3 | sekcje 6–7 | `3-modelowanie/xgb/config.py` |
+| warianty bez imputacji i bez cech z dużymi brakami w etapie 3 | sekcje 6–7 | [gałąź `archiwum`](https://github.com/aneurysm-risk-pu/aneurysm-pu-modeling/blob/archiwum/3-modelowanie/xgb/config.py) |
 | warstwy podziału z oknem dat | porównanie strategii (sekcja 9) | `etap2/podzial.py` |
 
 ## 11. Ograniczenia i co zostało otwarte
 
-- **Liczby pochodzą ze starszych danych** (zastrzeżenie na górze). Ranking metod i wniosek o brakach panelami najpewniej się utrzymują, ale nie są policzone na obecnych danych.
-- **Ocena poza foldem nie jest przeniesiona do pipeline'u.** Skrypt [`ocena_imputacji.py`](https://github.com/aneurysm-risk-pu/aneurysm-data/blob/master/3-sgkf-split/sgkf/ocena_imputacji.py) działa na starym wejściu. Jeśli wynik z sekcji 6 ma być w raporcie końcowym jako wynik projektu, trzeba go policzyć na obecnych foldach 0–3.
+- **Liczby pochodzą ze starszych danych** (zastrzeżenie na górze). Od 23.12.2026 to samo sprawdzamy na obecnych danych i foldach 0–3 w notatniku [`ocena_imputacji.ipynb`](ocena_imputacji.ipynb). Porównuje on średnią, KNN, MICE i MissForest, a jego liczby idą do raportu.
 - **MissForest w KOR trafił w górną granicę głębokości** (15) i ten wątek nie był dalej rozwijany. Przy tak małej przewadze imputacji nad średnią przy brakach panelami nie ma to dużego znaczenia.
 - **Imputacja pojedyncza:** niepewność uzupełnień nie przechodzi do modeli, a w NEURO uzupełniamy ok. 16–17% komórek oceny.
 - **Benchmark mierzył dokładność uzupełnień, a nie wpływ na wykrywanie chorych.** Ten drugi pokazują dopiero warianty modeli w etapie 3.

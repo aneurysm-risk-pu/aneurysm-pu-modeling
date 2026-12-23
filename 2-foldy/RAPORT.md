@@ -1,6 +1,6 @@
 # Etap 2: foldy, ukryci chorzy i imputacja (raport)
 
-Stan na 16.12.2026, kod etapu jak na `main` (f11ab3d), uzupełniony o analizę rozkładu w foldach i porównanie foldów roboczych między sobą. Podsumowanie do raportu końcowego: jak dzielimy pacjentów, jak symulujemy nieoznaczonych chorych, jak uzupełniamy braki i jak sprawdzamy, że foldy są porównywalne.
+Stan na 23.12.2026. Podsumowanie do raportu końcowego: jak dzielimy pacjentów, jak symulujemy nieoznaczonych chorych, jak uzupełniamy braki i jak sprawdzamy, że foldy są porównywalne. Na końcu etap zapisuje jeden plik z danymi dla etapu 3.
 
 Gdzie są szczegóły:
 - kroki, funkcje i decyzje: [`README.md`](README.md);
@@ -19,7 +19,7 @@ Gdzie są szczegóły:
   - W treningu ukryci są nieoznaczeni. W ocenie sprawdzamy, czy model znajdzie ich wśród KOR.
   - Lista obejmuje 98 chorych na fold roboczy, czyli 392 na ziarno.
 - **Imputacja:** MICE z ExtraTrees, uczona osobno na treningu każdego układu, bez etykiet. W ocenie uzupełnia 10,6–10,8% komórek KOR i 16,0–16,9% komórek NEURO.
-- **Profil pacjenta:** mediana cech z rekordów po imputacji, czyli jeden wiersz na pacjenta. To wejście modeli i kontroli w etapie 3.
+- **Profil pacjenta:** mediana cech z rekordów po imputacji, czyli jeden wiersz na pacjenta. To wejście modeli w etapie 3.
 - **Wszystko jest zamrożone i deterministyczne:** drugie uruchomienie daje identyczne pliki.
 
 ## 1. Po co ten etap
@@ -104,7 +104,7 @@ W danych nie wiemy, kto wśród KOR jest chory. Dlatego część znanych chorych
   - 5 ziaren (0–4) to 5 niezależnych list, a wynik modelu jest średnią z nich.
 - **W treningu** ukryci dostają etykietę 0, jak KOR. Model widzi 684–686 oznaczonych chorych na ok. 24,4 tys. pacjentów (2,8%).
 - **W ocenie** pula to KOR foldu oceny i jego ukryci (7 893–7 895 pacjentów). Widocznych chorych foldu oceny nie ma w puli.
-  - Miara główna: ilu ukrytych model stawia w górnych 5% rankingu puli (RecallHidden@5%, [`3-modelowanie/RAPORT.md`](../3-modelowanie/RAPORT.md)).
+  - Miara główna: ilu ukrytych model stawia w górnych 5% rankingu puli (R@5%, [`3-modelowanie/README.md`](../3-modelowanie/README.md)).
   - Na ziarno przypada 392 ukrytych w foldach roboczych, z czego 21–30 jest w oknie dat.
 - **Fold testowy:** jego listy są zamrożone razem z resztą i w tym samym środowisku. Etap 3 dostaje je dopiero z `test_koncowy=True`.
 
@@ -114,20 +114,7 @@ W danych nie wiemy, kto wśród KOR jest chory. Dlatego część znanych chorych
 - Ceną jest grubszy krok miary. Jeden ukryty to 0,26 pp na całej puli, ale 3,3–4,8 pp w oknie dat.
 - Inne ustawienia (`--foldy`, `--udzial-ukrytych`) liczą się jako osobne warianty, poza wynikiem głównym.
 
-## 5. Grupy braków
-
-Braki są śladem tego, co zlecano, a nie choroby. Dlatego grupujemy pacjentów według wzorca zleceń. Reguła nie używa etykiety:
-- 36 badań tworzy 8 bloków zlecanych razem;
-- blok jest wykonany, jeśli choć jedna jego cecha była zmierzona w którymkolwiek rekordzie pacjenta;
-- wzorzec 8 bloków to grupa.
-
-W foldach 0–3 powstaje 56 grup:
-- 5 z nich jest mieszanych (co najmniej 20 KOR i 20 NEURO) i obejmuje 77,3% chorych (1 009 z 1 305) oraz 76,1% KOR (23 729 z 31 183);
-- 175 chorych jest w grupach bez żadnego KOR.
-
-W etapie 3 grupy mieszane służą do oceny, w której wzorzec braków przestaje odróżniać chorych od KOR.
-
-## 6. Imputacja
+## 5. Imputacja
 
 Skąd ta metoda i te parametry, i jak dobrze imputacja działa przy brakach całymi panelami badań: [`DODATEK_IMPUTACJA.md`](DODATEK_IMPUTACJA.md).
 
@@ -153,7 +140,7 @@ Po imputacji:
 
 Inne zestawy cech (np. 34 cechy bez NEUT, %NEUT, NRBC i %NRBC) mają własne podfoldery i używają tych samych zamrożonych układów.
 
-## 7. Profil pacjenta
+## 6. Profil pacjenta
 
 Pacjent ma od 1 do 7 rekordów, a model ocenia pacjenta. Rekordy po imputacji łączymy więc w jeden wiersz: medianę każdej z 38 cech (09.12.2026).
 - Mediana jest odporna na pojedynczy nietypowy wynik.
@@ -161,22 +148,23 @@ Pacjent ma od 1 do 7 rekordów, a model ocenia pacjenta. Rekordy po imputacji ł
 
 W każdym układzie roboczym jest 24 366 pacjentów treningu i 8 122 oceny, bez braków. Reguły `srednia`, `ostatni` i `pierwszy_rekord` służą do analizy wrażliwości.
 
-## 8. Ograniczenia
+Profil, foldy i listy ukrytych trafiają na koniec do jednego pliku, `data/processed/dane_do_modeli.parquet`, który czytają notatniki etapu 3.
+
+## 7. Ograniczenia
 
 - **Mało chorych w oknie dat:** 104, czyli 21–30 ukrytych na ziarno.
   - Okno dat to jedyny podzbiór bez skrótu okresu badań, a każdy ukryty zmienia tam miarę o 3,3–4,8 pp.
   - Przedziały ufności w oknie są więc szerokie. Etap 3 ocenia w nim modele bootstrapem.
-- **Warstwy wyrównują skróty między foldami, ale ich nie usuwają.** Okres badań, liczba rekordów i braki dalej odróżniają NEURO od KOR. Mierzą to kontrole w etapie 3.
+- **Warstwy wyrównują skróty między foldami, ale ich nie usuwają.** Okres badań, liczba rekordów i braki dalej odróżniają NEURO od KOR. Dlatego etap 3 osobno liczy wynik w oknie dat.
 - **Imputacja może przenosić skrót braków.** W ocenie MICE uzupełnia w NEURO ok. 16–17% komórek, a w KOR ok. 11%. Uzupełniona wartość bywa bliska typowej, co model może wykorzystać. Do sprawdzenia służy maska `uzupelnione()`.
-- **Reguła grup braków** łączy rekordy pacjenta po swojemu (blok wykonany w którymkolwiek rekordzie). Zostaje jak w źródle.
 - **Wynik zależy od wersji bibliotek.** `default_rng` i scikit-learn mogą losować inaczej w innych wersjach.
   - Dlatego wersje są przypięte w `requirements.txt`.
   - Ponowne uruchomienie bez `--zamroz` porównuje przydział i listy z zamrożonymi i przerywa przy różnicy.
 
-## 9. Odtwarzalność
+## 8. Odtwarzalność
 
 ```bash
-python 2-foldy/uruchom.py                 # sprawdza zamrożony podział i listy, liczy grupy braków i imputację
+python 2-foldy/uruchom.py                 # sprawdza zamrożony podział i listy, liczy imputację i zapisuje plik dla etapu 3
 python 2-foldy/rozklad_foldow.py          # rozkład płci, wieku i zmiennych podziału w foldach
 python 2-foldy/rozklad_roboczych.py       # foldy robocze między sobą, z odniesieniem losowym
 python 2-foldy/tests/test_podzial.py      # oraz pozostałe testy z 2-foldy/tests/
@@ -188,12 +176,11 @@ python 2-foldy/tests/test_podzial.py      # oraz pozostałe testy z 2-foldy/test
   - dane `5533b2a275e4a82a`;
   - przydział `8b1e6b58b3c73ea2`;
   - listy ukrytych `ccc68114872a0bfe`;
-  - układy jak w tabeli w sekcji 6.
+  - układy jak w tabeli w sekcji 5.
 - **Wersje:** Python 3.9.6, scikit-learn 1.6.1, pandas 2.3.3, numpy 2.0.2.
 - **Zgodność ze źródłem.** Na starym wejściu z `aneurysm-data` przeniesiony kod odtwarza bajt w bajt:
   - przydział;
   - listy ukrytych foldów 0–3;
-  - grupy braków;
   - odciski imputacji wszystkich układów.
 
   Szczegóły: [`README.md`](README.md), sekcja „Zgodność z `aneurysm-data`”.

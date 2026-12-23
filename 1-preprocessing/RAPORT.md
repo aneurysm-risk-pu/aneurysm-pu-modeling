@@ -1,6 +1,6 @@
 # Etap 1: przygotowanie danych (raport)
 
-Stan na 12.12.2026, kod etapu jak na `main` (6ae4075). Podsumowanie do raportu końcowego: co dostaliśmy, co zmieniliśmy i dlaczego, jaki zbiór wychodzi i czego trzeba pilnować w dalszych etapach. Każdy krok, decyzja i zgodność z `aneurysm-data` są opisane w [`README.md`](README.md). Różnice między grupami, które nie wynikają z choroby, opisuje [`docs/skroty.md`](../docs/skroty.md).
+Stan na 12.12.2026, kod etapu jak na `main` (6ae4075). Podsumowanie do raportu końcowego: co dostaliśmy, co zmieniliśmy i dlaczego, jaki zbiór wychodzi i czego trzeba pilnować w dalszych etapach. Każdy krok, decyzja i zgodność z `aneurysm-data` są opisane w [`README.md`](README.md). Różnice między grupami, które nie wynikają z choroby, opisuje [`docs/skroty.md`](https://github.com/aneurysm-risk-pu/aneurysm-pu-modeling/blob/archiwum/docs/skroty.md).
 
 ## W skrócie
 
