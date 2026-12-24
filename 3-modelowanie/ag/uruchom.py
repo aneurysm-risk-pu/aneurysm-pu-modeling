@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path
+import pandas as pd
 
 KATALOG_MODELU = Path(__file__).resolve().parent
 KATALOG_ETAPU = KATALOG_MODELU.parent
@@ -68,6 +69,50 @@ def main() -> None:
     print(sprawdzian(predykcje, "autogluon: wynik główny", kontrole_przebiegu=wlasne))
     print("\n--- Sprawdzian (vs ta sama metoda: AutoGluon na skrótach) ---")
     print(sprawdzian(predykcje, "autogluon: wynik główny", kontrola=k, kontrole_przebiegu=wlasne))
+
+    results_dir = KATALOG_MODELU / "results"
+    results_dir.mkdir(parents=True, exist_ok=True)
+
+    # wypisz i zapisz sprawdzian.csv
+    z = wyniki_ziaren(miary)
+    model_glowny = "autogluon: wynik główny"
+    k = "kontrola: wszystkie skróty (AutoGluon)"
+    z_modelu = z[z["model"] == model_glowny]
+    z_kontroli = z[z["model"] == k]
+    wlasne = (z_kontroli, predykcje[predykcje["model"] == k])
+
+    s_hgb = sprawdzian(predykcje, model_glowny, kontrole_przebiegu=wlasne)
+    s_ag = sprawdzian(predykcje, model_glowny, kontrola=k, kontrole_przebiegu=wlasne)
+
+    print("\n--- Sprawdzian (vs najsilniejsza kontrola w oknie dat) ---")
+    print(s_hgb)
+    print("\n--- Sprawdzian (vs ta sama metoda: AutoGluon na skrótach) ---")
+    print(s_ag)
+
+    pd.DataFrame([s_hgb, s_ag]).to_csv(results_dir / "sprawdzian.csv", index=False)
+
+    # zapisz porownanie.csv (używając dokładnej sygnatury porownanie(z_modelu, model, z_kontroli, metoda))
+    df_porownanie = porownanie(z_modelu, model_glowny, z_kontroli, metoda="AutoGluon")
+    df_porownanie.to_csv(results_dir / "porownanie.csv", index=False)
+
+    # zapisz waznosc_cech.csv (jednorazowy trening na roboczy_0 z Twoim adapterem)
+    trening, ocena = etap2.wczytaj_uklad("roboczy_0")
+    df_tr = etap2.profil(trening)
+    df_val = etap2.profil(ocena)
+    cechy = [c for c in df_tr.columns if c not in {etap2.KOL_PACJENT, etap2.KOL_ETYKIETA}]
+
+    ids_tr = df_tr[etap2.KOL_PACJENT] if etap2.KOL_PACJENT in df_tr.columns else df_tr.index
+    ids_val = df_val[etap2.KOL_PACJENT] if etap2.KOL_PACJENT in df_val.columns else df_val.index
+    y_tr = trening.groupby(etap2.KOL_PACJENT)[etap2.KOL_ETYKIETA].max().loc[ids_tr].values
+    y_val = ocena.groupby(etap2.KOL_PACJENT)[etap2.KOL_ETYKIETA].max().loc[ids_val].values
+
+    fi_adapter = budowa(ziarno=42)
+    fi_adapter.fit(df_tr[cechy], y_tr)
+    fi = fi_adapter.feature_importance(df_val[cechy], y_val)
+    fi.to_csv(results_dir / "waznosc_cech.csv")
+    fi_adapter.cleanup()
+
+    print(f"Zapisano sprawdzian.csv, porownanie.csv oraz waznosc_cech.csv do: {results_dir}")
 
 
 if __name__ == "__main__":

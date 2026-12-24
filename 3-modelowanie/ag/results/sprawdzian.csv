@@ -1,0 +1,3 @@
+miara,model,kontrola,wynik modelu,wynik modelu przedział,wynik kontroli,wynik kontroli przedział,różnica,różnica przedział,werdykt,losowań,poziom
+R@5% okno dat,autogluon: wynik główny,kontrola: wszystkie skróty (HGB),0.27659277504105095,"(0.1618680046805047, 0.3973735558080733)",0.5729638752052546,"(0.446510930015909, 0.6977399270289666)",-0.29637110016420365,"(-0.42845100306383316, -0.15717796913231707)",nie pobija,1000,0.95
+R@5% okno dat,autogluon: wynik główny,kontrola: wszystkie skróty (AutoGluon),0.27659277504105095,"(0.1618680046805047, 0.3973735558080733)",0.5350903119868636,"(0.4227850417999875, 0.6739702167350193)",-0.2584975369458127,"(-0.4111376003081886, -0.11912758371686148)",nie pobija,1000,0.95

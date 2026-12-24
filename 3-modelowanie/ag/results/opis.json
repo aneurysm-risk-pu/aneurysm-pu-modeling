@@ -39,7 +39,7 @@
     "odcisk_przydzialu_sha256": "8b1e6b58b3c73ea2",
     "ukryci_pacjenci.csv": "ccc68114872a0bfe",
     "grupy_brakow_pacjenci.csv": "df40e9950461d58c",
-    "imputacja_38.json": "a709fa4d244af5fa"
+    "imputacja_38.json": "4f46b1cdb961c88b"
   },
   "liczebnosci": {
     "pacjenci_foldow_roboczych": 32488,
@@ -47,9 +47,9 @@
     "KOR": 31183
   },
   "wersje": {
-    "python": "3.10.0",
-    "sklearn": "1.6.1",
+    "python": "3.10.22",
+    "sklearn": "1.7.2",
     "pandas": "2.3.3",
-    "numpy": "2.0.2"
+    "numpy": "2.2.6"
   }
 }
