@@ -13,12 +13,13 @@ W tym etapie uczymy modele rozpoznawać chorych z tętniakiem na podstawie wynik
 | [`3_xgboost.ipynb`](3_xgboost.ipynb) | XGBoost | [otwórz](https://colab.research.google.com/github/aneurysm-risk-pu/aneurysm-pu-modeling/blob/main/3-modelowanie/3_xgboost.ipynb) |
 | [`4_lightgbm.ipynb`](4_lightgbm.ipynb) | LightGBM | [otwórz](https://colab.research.google.com/github/aneurysm-risk-pu/aneurysm-pu-modeling/blob/main/3-modelowanie/4_lightgbm.ipynb) |
 | [`5_tabnet.ipynb`](5_tabnet.ipynb) | TabNet, czyli sieć neuronowa do tabel | [otwórz](https://colab.research.google.com/github/aneurysm-risk-pu/aneurysm-pu-modeling/blob/main/3-modelowanie/5_tabnet.ipynb) |
+| [`6_autogluon.ipynb`](6_autogluon.ipynb) | AutoGluon, który sam uczy wiele modeli i łączy je w jeden | [otwórz](https://colab.research.google.com/github/aneurysm-risk-pu/aneurysm-pu-modeling/blob/main/3-modelowanie/6_autogluon.ipynb) |
 | [`porownanie.ipynb`](porownanie.ipynb) | jedna tabela z wynikami wszystkich modeli; niczego nie uczy | – |
 | [`ocena.py`](ocena.py) | funkcje wspólne dla wszystkich notatników: uczenie, R@5%, przedziały, tabele | – |
 | [`test_ocena.py`](test_ocena.py) | sprawdza, czy `ocena.py` liczy poprawnie | – |
 | `results/` | tabele z wynikami, które zapisują notatniki | – |
 
-W każdym notatniku metody są te same części: ustawienia domyślne, porównanie z kontrolą, grid search, Optuna, porównanie wersji i najważniejsze badania.
+W notatnikach 2–5 są te same części: ustawienia domyślne, porównanie z kontrolą, grid search, Optuna, porównanie wersji i najważniejsze badania. AutoGluon sam dobiera modele i ustawienia, więc w jego notatniku nie ma strojenia. Jest za to spis modeli, z których skorzystał.
 
 ## Jak oceniamy
 
@@ -101,6 +102,16 @@ Na Macu XGBoost i LightGBM potrzebują dodatkowo biblioteki `libomp`:
 brew install libomp
 ```
 
+AutoGluon potrzebuje nowszego Pythona i ma osobne środowisko (ok. 1 GB). Notatnik `6_autogluon.ipynb` uruchamia się w nim, a wszystkie pozostałe w zwykłym:
+
+```bash
+python3.12 -m venv .venv-autogluon
+```
+
+```bash
+.venv-autogluon/bin/pip install -r requirements-autogluon.txt
+```
+
 Testy wspólnych funkcji:
 
 ```bash
@@ -114,7 +125,7 @@ python 3-modelowanie/test_ocena.py
 3. **Jeden notatnik liczymy w całości na jednym komputerze.** Inny procesor albo inna wersja biblioteki potrafi trochę zmienić wynik, więc nie porównujemy ustawień domyślnych z laptopa ze strojeniem z Colaba.
 4. **Foldu testowego używamy raz**, gdy wszystkie modele i ustawienia będą wybrane.
 
-## Stan na 23.12.2026
+## Stan na 27.12.2026
 
 | Metoda | Ustawienia domyślne | Grid search | Optuna |
 |---|---|---|---|
@@ -122,15 +133,16 @@ python 3-modelowanie/test_ocena.py
 | Regresja | policzone | policzone | policzone |
 | XGBoost | policzone | policzone | policzone |
 | LightGBM | policzone | policzone | policzone |
-| TabNet | policzone | **do policzenia w Colabie** | **do policzenia w Colabie** |
+| TabNet | policzone | **do policzenia** | **do policzenia** |
+
+AutoGluon ma jedną wersję, bez strojenia: **do policzenia** (12 minut na jedno uczenie, razem ok. 4,5 godziny).
 
 Wyniki wszystkich metod są w [`porownanie.ipynb`](porownanie.ipynb).
 
 Co zostało:
-1. Policzyć w Colabie strojenie TabNet.
+1. Policzyć strojenie TabNet i AutoGluona.
 2. Wybrać dla każdej metody jedną wersję: domyślną, po grid search albo po Optunie.
-3. Dodać AutoGluon.
-4. Na koniec raz ocenić wybrane wersje na foldzie testowym.
+3. Na koniec raz ocenić wybrane wersje na foldzie testowym.
 
 ## Wcześniejsza wersja
 

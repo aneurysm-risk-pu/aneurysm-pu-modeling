@@ -23,7 +23,7 @@ Kod i wyniki sprzed uproszczenia z 23.12.2026 (kontrole na skrótach, warianty m
 4. **Zgodność z `aneurysm-data`.** Te same liczby rekordów i pacjentów, najlepiej identyczny plik. Każdą różnicę opisujemy w `README.md` etapu.
 5. **Opis etapu** w `README.md` w folderze etapu (np. `1-preprocessing/README.md`): wejście, wyjście (kolumny), kolejne kroki z liczbą usuniętych rekordów i pacjentów oraz decyzje z datą i linkiem do zadania.
 6. **Testy**, które kod ma w `aneurysm-data`, przenosimy razem z nim i muszą przechodzić.
-7. **Środowisko:** Python 3.9 i biblioteki z `requirements.txt` (te same wersje, na których zamrożono podział). Nową bibliotekę dopisujemy tam z dokładną wersją.
+7. **Środowisko:** Python 3.9 i biblioteki z `requirements.txt` (te same wersje, na których zamrożono podział). Nową bibliotekę dopisujemy tam z dokładną wersją. Wyjątkiem jest AutoGluon: potrzebuje nowszego Pythona, więc ma osobne środowisko z `requirements-autogluon.txt`.
 8. **PR do `main`.** Przegląda osoba z następnego etapu, bo to ona będzie czytać ten wynik.
 
 ## Pliki między etapami

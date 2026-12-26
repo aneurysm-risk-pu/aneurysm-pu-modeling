@@ -1,0 +1,16 @@
+# AutoGluon potrzebuje Pythona 3.10-3.13 i nowszego PyTorcha niż reszta projektu, dlatego ma osobne środowisko:
+#   python3.12 -m venv .venv-autogluon
+#   .venv-autogluon/bin/pip install -r requirements-autogluon.txt
+autogluon.tabular[lightgbm,catboost,xgboost,fastai]==1.6.4
+plum-dispatch==2.5.7      # z nowszą wersją AutoGluon po cichu pomija część sieci neuronowych (te z biblioteki fastai)
+
+# Te same wersje co w requirements.txt, żeby model kontrolny liczył się identycznie
+scikit-learn==1.6.1
+pandas==2.3.3
+numpy==2.0.2
+scipy==1.13.1
+xgboost==2.1.4
+lightgbm==4.6.0
+
+# Uruchamianie notatników
+ipykernel==6.31.0

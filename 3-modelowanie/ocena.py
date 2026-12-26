@@ -74,14 +74,15 @@ def ucz_i_ocen(model, uklad, cechy, fold, lista):
     return wyniki, nauczony
 
 
-def ocen(model, dane, cechy):
+def ocen(model, dane, cechy, naraz=-1):
     """Uczy model 20 razy: 4 foldy oceny x 5 list ukrytych chorych.
 
     Zwraca wyniki pacjentów z foldów oceny i listę 20 nauczonych modeli."""
-    # Te uczenia od siebie nie zależą, więc liczymy je równolegle, po jednym na każdy rdzeń procesora.
+    # Te uczenia od siebie nie zależą, więc liczymy je równolegle, po jednym na każdy rdzeń procesora (-1).
+    # AutoGluon sam zajmuje wszystkie rdzenie, więc jego uczenia liczymy po kolei (naraz=1).
     zadania = [delayed(ucz_i_ocen)(model, uklad, cechy, fold, lista)
                for fold, uklad in dane.groupby("fold_oceny") for lista in LISTY]
-    gotowe = list(tqdm(Parallel(n_jobs=-1, return_as="generator")(zadania), total=len(zadania)))
+    gotowe = list(tqdm(Parallel(n_jobs=naraz, return_as="generator")(zadania), total=len(zadania)))
     return pd.concat([wyniki for wyniki, _ in gotowe], ignore_index=True), [model for _, model in gotowe]
 
 

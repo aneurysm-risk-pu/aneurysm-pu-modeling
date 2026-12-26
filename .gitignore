@@ -7,5 +7,6 @@ data/*
 __pycache__/
 *.pyc
 .venv/
+.venv-autogluon/
 .ipynb_checkpoints/
 .DS_Store
