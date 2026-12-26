@@ -6,7 +6,7 @@ Szczegółowe liczby, decyzje i tabela diagnostyczna są w [`2-foldy/README.md`]
 
 ## Podział
 
-Podział działa na rekordach metodą `StratifiedGroupKFold`: etykietą stratyfikującą jest warstwa pacjenta, a grupą — pacjent. Wszystkie rekordy jednego pacjenta trafiają więc do tego samego foldu. Warstwa łączy etykietę, obecność pacjenta we wspólnym oknie dat i klasę liczby jego rekordów (`1`, `2`, `3–4`, `5+`). Małe warstwy są łączone zgodnie z `MIN_WARSTWA`.
+Podział działa na rekordach metodą `StratifiedGroupKFold`: etykietą stratyfikującą jest warstwa pacjenta, a grupą — pacjent. Wszystkie rekordy jednego pacjenta trafiają więc do tego samego foldu. Warstwa łączy etykietę, obecność pacjenta we wspólnym oknie dat (lata 2020–2021, jedyny okres, w którym pokrywają się badania KOR i NEURO) i klasę liczby jego rekordów (`1`, `2`, `3–4`, `5+`). Małe warstwy są łączone zgodnie z `MIN_WARSTWA`.
 
 Przydział jest deterministyczny przy tych samych danych, ustawieniach i wersjach bibliotek. Zapisany przydział i metadane zawierają odciski danych i przydziału; ich niezgodność zatrzymuje dalsze działanie. Nową wersję zapisuje się jawnie poleceniem:
 

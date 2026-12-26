@@ -29,13 +29,31 @@ W każdym notatniku metody są te same części: ustawienia domyślne, porównan
 - **Kontrola** jest jedna dla wszystkich metod: model, który zna tylko wiek i płeć. Jeśli model z badaniami nie jest od niej lepszy, to badania nic nie wniosły.
 - **Fold testowy (4)** czeka na sam koniec. Nie ma go w pliku z danymi, więc nie da się go użyć przez pomyłkę.
 
-### Dlaczego osobno liczymy wynik w oknie dat
+### Dlaczego osobno patrzymy na lata 2020–2021
 
-Pacjenci KOR byli badani tylko w latach 2020–2021, a chorzy w latach 2010–2024. Model może więc rozpoznać chorego po śladach innych lat, a nie po chorobie. Na przykład NRBC zaczęto mierzyć dopiero w 2016 roku. U chorych badanych wcześniej ten wynik jest uzupełniony, a takie wartości wyglądają inaczej niż zmierzone.
+Obie grupy badano w różnych okresach: KOR od 29.12.2019 do 26.12.2021, a chorych (NEURO) od 3.10.2010 do 29.09.2024. Te okresy pokrywają się tylko w latach 2020–2021:
 
-Dlatego R@5% liczymy dwa razy: dla wszystkich pacjentów i tylko dla tych, których co najmniej połowa rekordów pochodzi z okresu wspólnego dla obu grup (29.12.2019–26.12.2021). To nasz najważniejszy wynik, bo w oknie dat rok badania zdradza znacznie mniej. Model, który zna wyłącznie daty badań, znajduje wśród wszystkich pacjentów 96% ukrytych chorych, a w oknie 44%. To nadal więcej niż przypadkowe 5%, bo część badań takiego chorego może być z innych lat.
+```
+        2010  2012  2014  2016  2018  2020  2022  2024
+NEURO     ==========================================
+KOR                                   ======
+```
 
-Ten wynik ma jedną wadę: na każdej liście jest w oknie tylko ok. 26 ukrytych chorych. Jeden chory to ok. 4 punkty procentowe, więc przedziały są szerokie.
+Przez te wszystkie lata zmieniał się sposób wykonywania badań. Model może więc rozpoznać chorego po tym, **kiedy** robiono mu badania, a nie po chorobie. Dlatego R@5% liczymy też osobno dla chorych z lat 2020–2021, czyli takich, u których co najmniej połowa badań jest z okresu wspólnego dla obu grup. W foldach 0–3 to 82 z 1305 chorych. W etapie 2 ten sam okres nazywa się „wspólnym oknem dat”.
+
+Tyle ukrytych chorych znajdują modele z ustawieniami domyślnymi (R@5%):
+
+| Model | Wszyscy chorzy | Z innych lat | Z lat 2020–2021 |
+|---|---:|---:|---:|
+| Kontrola (wiek i płeć) | 13,7% | 13,9% | 10,8% |
+| Regresja | 38,3% | 40,1% | 14,6% |
+| XGBoost | 67,3% | 70,2% | 27,0% |
+| LightGBM | 67,8% | 71,2% | 22,6% |
+| TabNet | 55,5% | 58,3% | 15,4% |
+
+Kontrola nie zna wyników badań i w obu grupach działa podobnie. Każdy model, który je zna, dużo lepiej znajduje chorych z innych lat. Dlatego modele porównujemy na chorych z lat 2020–2021.
+
+Ten wynik też nie jest idealny. Część tych chorych ma również badania z innych lat, a samych chorych jest mało: na jednej liście ok. 26 ukrytych. Jeden chory to ok. 4 punkty procentowe, więc zawsze podajemy też przedział.
 
 ## Grid search i Optuna
 
@@ -43,11 +61,11 @@ Obie metody szukają najlepszych ustawień modelu i obie dostają to samo: te sa
 
 Listy i zakresy zapisaliśmy w repo, zanim zobaczyliśmy jakikolwiek wynik strojenia (commit `04ceec9`). Nie zmieniamy ich potem, bo wtedy dopasowywalibyśmy je do foldów, na których oceniamy.
 
-**Kiedy przyjmujemy ustawienia po strojeniu.** Zawsze, chyba że w oknie dat są wyraźnie gorsze od domyślnych, czyli cały przedział różnicy leży poniżej zera. Tę zasadę zapisaliśmy 12.12.2026, zanim pierwszy raz stroiliśmy XGBoosta.
+**Kiedy przyjmujemy ustawienia po strojeniu.** Zawsze, chyba że dla chorych z lat 2020–2021 są wyraźnie gorsze od domyślnych, czyli cały przedział różnicy leży poniżej zera. Tę zasadę zapisaliśmy 12.12.2026, zanim pierwszy raz stroiliśmy XGBoosta.
 
 ### Co wyszło (23.12.2026)
 
-| R@5% w oknie dat | Domyślne | Grid search | Optuna |
+| R@5% dla lat 2020–2021 | Domyślne | Grid search | Optuna |
 |---|---:|---:|---:|
 | Regresja | 14,6% | 13,7% | 13,7% |
 | XGBoost | **27,0%** | 20,0% | 21,4% |
@@ -55,7 +73,7 @@ Listy i zakresy zapisaliśmy w repo, zanim zobaczyliśmy jakikolwiek wynik stroj
 | TabNet | 15,4% | do policzenia | do policzenia |
 
 - **Grid search i Optuna dają praktycznie to samo.** W żadnym modelu nie widać między nimi rozstrzygniętej różnicy.
-- **XGBoost po strojeniu jest w oknie dat wyraźnie gorszy**, więc według zasady wyżej zostają ustawienia domyślne. Strojenie wybierało płytsze drzewa. Na wszystkich pacjentach dają one trochę lepszy wynik (68,2% zamiast 67,3%), a w oknie znajdują ok. 5 ukrytych chorych zamiast 7. Strojenie ocenia ustawienia na wszystkich pacjentach, a nie w oknie dat, więc może wybrać takie, które w oknie działają gorzej. Samo okno do strojenia się nie nadaje: w danych uczących jest w nim tylko ok. 40 oznaczonych chorych.
+- **XGBoost po strojeniu jest dla lat 2020–2021 wyraźnie gorszy**, więc według zasady wyżej zostają ustawienia domyślne. Strojenie wybierało płytsze drzewa. Chorych z innych lat znajdują one trochę więcej (71,9% zamiast 70,2%), a z lat 2020–2021 mniej: ok. 5 ukrytych na liście zamiast 7. Strojenie ocenia ustawienia na wszystkich pacjentach, więc może wybrać takie, które dla lat 2020–2021 działają gorzej. Na samych latach 2020–2021 stroić się nie da, bo w danych uczących jest z nich tylko ok. 40 oznaczonych chorych.
 - **LightGBM po strojeniu jest trochę lepszy, ale to ok. jeden chory więcej na liście.** Przy Optunie przedział różnicy leży tuż powyżej zera (od 0,1 do 11,9 punktu), a przy grid search obejmuje zero. Sama wersja domyślna waha się jednak od 21 do 25%, gdy zmienimy coś bez znaczenia, np. kolejność kolumn albo wiek na 14. miejscu po przecinku. Dlatego nie traktujemy tej różnicy jako pewnej poprawy.
 - **Regresja** prawie się nie zmieniła.
 

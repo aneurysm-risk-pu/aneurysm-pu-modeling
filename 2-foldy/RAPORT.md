@@ -33,7 +33,7 @@ Model ma ułożyć pacjentów w ranking, więc jednostką podziału jest pacjent
 
 ## 2. Warstwy i podział
 
-Pacjent jest „w oknie dat”, jeśli co najmniej połowa jego rekordów wypada we wspólnym okresie obu grup (29.12.2019–26.12.2021). Warstwy łączą etykietę, okno i liczbę rekordów. Warstwa mniejsza niż 20 osób trafia do „1_inne”.
+Pacjent jest „w oknie dat”, jeśli co najmniej połowa jego rekordów wypada we wspólnym okresie obu grup. Badania KOR są z okresu 29.12.2019–26.12.2021, a NEURO z okresu 3.10.2010–29.09.2024, więc pokrywają się tylko w latach 2020–2021. Tak też nazywamy to okno w etapie 3. Warstwy łączą etykietę, okno i liczbę rekordów. Warstwa mniejsza niż 20 osób trafia do „1_inne”.
 
 | Warstwa | KOR | NEURO |
 |---|---:|---:|
@@ -168,9 +168,10 @@ Profil, foldy i listy ukrytych trafiają na koniec do jednego pliku, `data/proce
 ## 7. Ograniczenia
 
 - **Mało chorych w oknie dat:** 104, czyli 21–30 ukrytych na ziarno.
-  - Okno dat to jedyny podzbiór bez skrótu okresu badań, a każdy ukryty zmienia tam miarę o 3,3–4,8 pp.
+  - Okres badań zdradza w oknie dat znacznie mniej, ale nie znika całkiem, bo 42 ze 104 tych chorych mają też badania z innych lat.
+  - Każdy ukryty zmienia tam miarę o 3,3–4,8 pp.
   - Przedziały ufności w oknie są więc szerokie. Etap 3 ocenia w nim modele bootstrapem.
-- **Warstwy wyrównują skróty między foldami, ale ich nie usuwają.** Okres badań, liczba rekordów i braki dalej odróżniają NEURO od KOR. Dlatego etap 3 osobno liczy wynik w oknie dat.
+- **Warstwy wyrównują skróty między foldami, ale ich nie usuwają.** Okres badań, liczba rekordów i braki dalej odróżniają NEURO od KOR. Dlatego etap 3 osobno liczy wynik dla okna dat, czyli dla lat 2020–2021.
 - **Imputacja może przenosić skrót braków.** W ocenie MICE uzupełnia w NEURO ok. 16–17% komórek, a w KOR ok. 11%. Uzupełniona wartość bywa bliska typowej, co model może wykorzystać. Do sprawdzenia służy maska `uzupelnione()`.
 - **Wynik zależy od wersji bibliotek.** `default_rng` i scikit-learn mogą losować inaczej w innych wersjach.
   - Dlatego wersje są przypięte w `requirements.txt`.

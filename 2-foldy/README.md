@@ -49,7 +49,7 @@ Jakość imputacji liczy osobny notatnik, [`ocena_imputacji.ipynb`](ocena_imputa
   - `ocena_imputacji.csv` (z notatnika `ocena_imputacji.ipynb`): błąd każdej metody imputacji w każdym foldzie 0–3, osobno dla KOR i NEURO.
 - **`data/processed/foldy_imputowane/38/`** (poza gitem): `roboczy_{0..3}_{trening,ocena}.parquet` z kolumnami `patient_id`, `custom_id`, `examination_date`, `label` i 38 cechami po imputacji oraz `opis_robocze.json` (ta sama treść co `imputacja_38.json`). Inny zestaw cech trafia do własnego podfolderu.
 - **`data/processed/dane_do_modeli.parquet`** (poza gitem, 13 MB): jedna tabela dla etapu 3. Każdy pacjent foldów 0–3 ma w niej po jednym wierszu na układ, razem 129 952 wiersze:
-  - `pacjent` (kolejny numer zamiast `patient_id`), `fold_oceny` (który to układ), `fold`, `chory`, `w_oknie`;
+  - `pacjent` (kolejny numer zamiast `patient_id`), `fold_oceny` (który to układ), `fold`, `chory`, `w_oknie` (w etapie 3 pod nazwą `z_lat_2020_2021`);
   - `ukryty_0`–`ukryty_4`: czy chory jest ukryty na danej liście;
   - 38 cech: mediana rekordów pacjenta po imputacji.
 
@@ -57,7 +57,7 @@ Pliki opisów nie mają znaczników czasu ani czasów obliczeń, żeby drugie ur
 
 ## Kroki
 
-**1. Pacjenci i warstwy.** Każdy pacjent dostaje warstwę: etykieta × wspólne okno dat (co najmniej połowa rekordów w oknie 29.12.2019–26.12.2021) × liczba rekordów (1, 2, 3–4, 5+). Warstwa mniejsza niż 20 osób trafia do „1_inne”. Wychodzi 11 warstw:
+**1. Pacjenci i warstwy.** Każdy pacjent dostaje warstwę: etykieta × wspólne okno dat (co najmniej połowa rekordów z okresu 29.12.2019–26.12.2021, bo tylko wtedy pokrywają się badania KOR i NEURO; w etapie 3 to „lata 2020–2021”) × liczba rekordów (1, 2, 3–4, 5+). Warstwa mniejsza niż 20 osób trafia do „1_inne”. Wychodzi 11 warstw:
 
 | Warstwa | KOR | NEURO |
 |---|---:|---:|

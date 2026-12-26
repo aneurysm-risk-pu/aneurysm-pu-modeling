@@ -99,11 +99,11 @@ Pełne opisy są w [`README.md`](README.md), w sekcji „Decyzje”.
   - liczba rekordów: KOR ma najwyżej 3, a NEURO do 7;
   - braki: w NEURO 17,3% komórek, w KOR 11,2%.
 
-  Okresu badań nie da się usunąć w preprocessingu. Etap 2 wyrównuje te zmienne w foldach, a etap 3 mierzy je modelami kontrolnymi i ocenia model we wspólnym oknie dat. Tam jest tylko 104 chorych.
+  Okresu badań nie da się usunąć w preprocessingu. Etap 2 wyrównuje te zmienne w foldach, a etap 3 ocenia modele osobno na chorych z lat 2020–2021, czyli ze wspólnego okna dat. Tylko w tym okresie pokrywają się badania KOR i NEURO, a takich chorych jest 104.
 - **Czyszczenie mocniej dotyka NEURO** (46,5% rekordów wobec 18,0% w KOR). Reguła 60% usuwa częściej starsze rekordy NEURO: 12,0% sprzed 2016 wobec 8,6% od 2016. Lekko wzmacnia to skrót okresu badań.
 - **Limit historii zależy od etykiety:** wynosi 3 w KOR i 7 w NEURO.
   - Wspólny limit 7 usunąłby w tym kroku 3,0% rekordów KOR zamiast 14,4%.
-  - Liczba rekordów pozostaje więc skrótem. W etapie 3 sprawdzamy ją kontrolą i oceną w grupach liczby rekordów.
+  - Liczba rekordów pozostaje więc skrótem. Do 23.12.2026 etap 3 sprawdzał ją osobną kontrolą (gałąź `archiwum`).
 - **Kolejność kroków 5b i 8.** Limit historii działa przed usunięciem rekordów z brakami, więc część pacjentów kończy z mniej niż 3 / 7 rekordami, choć miała starsze rekordy, które przeszłyby regułę 60%. Sprawdziliśmy to 12.12.2026:
   - odwrotna kolejność dałaby 60 810 / 4 089 rekordów (limit NEURO 6 zamiast 7);
   - pacjentów byłoby prawie tyle samo (o 1 KOR więcej).

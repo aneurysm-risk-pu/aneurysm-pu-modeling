@@ -13,8 +13,9 @@ from ocena import LISTY, ilu_w_czolowce, podsumuj, podziel, porownaj, recall, re
 def wymyslone_dane():
     """Cztery foldy po 100 pacjentów: 80 KOR i 20 chorych, z których 6 jest ukrytych na każdej liście."""
     los = np.random.default_rng(0)
-    pacjenci = pd.DataFrame({"pacjent": range(400), "fold": np.repeat([0, 1, 2, 3], 100), "w_oknie": True})
+    pacjenci = pd.DataFrame({"pacjent": range(400), "fold": np.repeat([0, 1, 2, 3], 100)})
     pacjenci["chory"] = pacjenci["pacjent"] % 100 >= 80
+    pacjenci["z_lat_2020_2021"] = ~pacjenci["chory"] | (pacjenci["pacjent"] % 2 == 0)      # KOR i co drugi chory
     for lista in LISTY:
         ukryci = [los.choice(range(100 * fold + 80, 100 * fold + 100), 6, replace=False) for fold in range(4)]
         pacjenci[f"ukryty_{lista}"] = pacjenci["pacjent"].isin(np.concatenate(ukryci))
@@ -67,6 +68,19 @@ def test_idealny_ranking_daje_100_procent():
     assert recall(podziel(idealne), procent=7) == 100
     assert podsumuj(idealne)["AUC"] == 1
     assert (porownaj(idealne, idealne, dane, losowan=20).loc["różnica"] == 0).all()
+
+
+def test_osobno_chorzy_z_innych_lat_i_z_lat_2020_2021():
+    # Ranking: dwóch chorych z innych lat na górze, potem 96 pacjentów KOR, a na dole dwóch chorych z lat 2020-2021.
+    wyniki = pd.DataFrame({
+        "lista": 0, "fold": 0, "pacjent": range(100), "wynik": np.arange(100, 0, -1),
+        "ukryty": [True] * 2 + [False] * 96 + [True] * 2,
+        "z_lat_2020_2021": [False] * 2 + [True] * 98,
+    })
+    tabela = podsumuj(wyniki)
+    assert tabela["R@5%"] == 50                        # dwóch z czterech
+    assert tabela["R@5% inne lata"] == 100
+    assert tabela["R@5% lata 2020-2021"] == 0
 
 
 def test_miara_do_strojenia():

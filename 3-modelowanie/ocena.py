@@ -4,6 +4,9 @@ Wspólna ocena modeli. Każdy notatnik używa tych samych funkcji, więc wyniki 
 Dane: jeden wiersz to jeden pacjent w jednym układzie. `fold_oceny` mówi, który fold (0-3) służy w tym
 układzie do oceny, a `fold`, w którym foldzie jest pacjent. Foldu testowego (4) w danych nie ma.
 
+Badania KOR i chorych pokrywają się tylko w okresie 29.12.2019-26.12.2021, w skrócie „lata 2020-2021”.
+`z_lat_2020_2021` mówi, czy co najmniej połowa badań pacjenta jest z tego okresu. U KOR to zawsze prawda.
+
 Skąd bierze się ocena i jak ją czytać, tłumaczy krok po kroku notatnik 1_kontrola.ipynb.
 """
 
@@ -32,7 +35,7 @@ for komunikat in [
 
 LISTY = [0, 1, 2, 3, 4]                       # pięć list ukrytych chorych
 WIEK_I_PLEC = ["patient_age", "patient_sex"]
-OPIS_PACJENTA = ["pacjent", "fold_oceny", "fold", "chory", "w_oknie"] + [f"ukryty_{i}" for i in LISTY]
+OPIS_PACJENTA = ["pacjent", "fold_oceny", "fold", "chory", "z_lat_2020_2021"] + [f"ukryty_{i}" for i in LISTY]
 
 # Model kontrolny uczymy tylko na wieku i płci. Jest jeden, wspólny dla wszystkich metod.
 KONTROLA = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.05, random_state=0)
@@ -45,7 +48,7 @@ TRZY_CZESCI = StratifiedKFold(3, shuffle=True, random_state=0)
 
 def wczytaj_dane(plik):
     """Zwraca tabelę pacjentów i listę 38 cech (36 badań, wiek i płeć)."""
-    dane = pd.read_parquet(plik)
+    dane = pd.read_parquet(plik).rename(columns={"w_oknie": "z_lat_2020_2021"})      # etap 2 używa krótszej nazwy
     return dane, [kolumna for kolumna in dane.columns if kolumna not in OPIS_PACJENTA]
 
 
@@ -64,7 +67,7 @@ def ucz_i_ocen(model, uklad, cechy, fold, lista):
         "lista": lista,
         "fold": fold,
         "pacjent": oceniani["pacjent"],
-        "w_oknie": oceniani["w_oknie"],
+        "z_lat_2020_2021": oceniani["z_lat_2020_2021"],
         "ukryty": oceniani["chory"],
         "wynik": nauczony.predict_proba(oceniani[cechy])[:, 1],
     })
@@ -129,24 +132,29 @@ def recall(listy, procent=5, ile_razy=None):
 # --- Tabele z wynikami ----------------------------------------------------------------------------------
 
 def podsumuj(wyniki):
-    """Wyniki na wszystkich pacjentach i, osobno, na pacjentach z okna dat."""
-    wszyscy, okno = podziel(wyniki), podziel(wyniki[wyniki["w_oknie"]])
+    """Wyniki dla wszystkich chorych, a potem R@5% osobno dla chorych z innych lat i z lat 2020-2021.
+
+    Pacjenci KOR są za każdym razem ci sami, zmieniają się tylko chorzy."""
+    wszyscy = podziel(wyniki)
+    lata_2020_2021 = podziel(wyniki[wyniki["z_lat_2020_2021"]])
+    inne_lata = podziel(wyniki[~wyniki["ukryty"] | ~wyniki["z_lat_2020_2021"]])      # KOR i chorzy z innych lat
     auc = [roc_auc_score(w["ukryty"], w["wynik"]) for _, w in wyniki.groupby(["lista", "fold"])]
     return pd.Series({"R@1%": recall(wszyscy, 1), "R@5%": recall(wszyscy, 5), "R@10%": recall(wszyscy, 10),
-                      "AUC": np.mean(auc), "R@5% w oknie dat": recall(okno, 5)}).round(2)
+                      "AUC": np.mean(auc), "R@5% inne lata": recall(inne_lata, 5),
+                      "R@5% lata 2020-2021": recall(lata_2020_2021, 5)}).round(2)
 
 
 def porownaj(pierwszy, drugi, dane, nazwy=("model", "kontrola"), losowan=1000):
-    """R@5% w oknie dat dla dwóch modeli i różnica między nimi, każde z 95% przedziałem.
+    """R@5% dla chorych z lat 2020-2021: dwa modele i różnica między nimi, każde z 95% przedziałem.
 
     Skąd przedział: 1000 razy losujemy pacjentów ze zwracaniem (jeden może trafić kilka razy, inny wcale)
     i za każdym razem liczymy oba wyniki od nowa. Przedział to środkowe 95% tych wyników."""
-    listy_1 = podziel(pierwszy[pierwszy["w_oknie"]])
-    listy_2 = podziel(drugi[drugi["w_oknie"]])
+    listy_1 = podziel(pierwszy[pierwszy["z_lat_2020_2021"]])
+    listy_2 = podziel(drugi[drugi["z_lat_2020_2021"]])
 
     # Losujemy osobno w każdym foldzie i osobno wśród KOR i chorych, żeby ich liczba się nie zmieniała.
-    okno = dane[(dane["fold"] == dane["fold_oceny"]) & dane["w_oknie"]]
-    grupy = [grupa["pacjent"].to_numpy() for _, grupa in okno.groupby(["fold", "chory"])]
+    pacjenci = dane[(dane["fold"] == dane["fold_oceny"]) & dane["z_lat_2020_2021"]]
+    grupy = [grupa["pacjent"].to_numpy() for _, grupa in pacjenci.groupby(["fold", "chory"])]
 
     los = np.random.default_rng(3000)
     proby = []
@@ -160,7 +168,7 @@ def porownaj(pierwszy, drugi, dane, nazwy=("model", "kontrola"), losowan=1000):
 
     a, b = recall(listy_1), recall(listy_2)
     od, do = np.quantile(proby, [0.025, 0.975], axis=0)
-    return pd.DataFrame({"R@5% w oknie dat": [a, b, a - b], "od": od, "do": do},
+    return pd.DataFrame({"R@5% lata 2020-2021": [a, b, a - b], "od": od, "do": do},
                         index=[*nazwy, "różnica"]).round(1)
 
 
@@ -169,7 +177,7 @@ def zestaw(wersje, kontrola, dane):
     wiersze = {}
     for nazwa, wyniki in wersje.items():
         wiersz, porownanie = podsumuj(wyniki), porownaj(wyniki, kontrola, dane)
-        wiersz["okno od"], wiersz["okno do"] = porownanie.loc["model", ["od", "do"]]
+        wiersz["od"], wiersz["do"] = porownanie.loc["model", ["od", "do"]]
         wiersz["różnica od kontroli"], wiersz["różnica od"], wiersz["różnica do"] = porownanie.loc["różnica"]
         wiersze[nazwa] = wiersz
     return pd.DataFrame(wiersze).T

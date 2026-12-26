@@ -166,7 +166,7 @@ Porównaliśmy strategie na 5 foldach. Miarą był rozstęp między najbardziej 
 | **SGKF, `y` = warstwy, losowa kolejność pacjentów** | **0,04 pp** | **0,05 pp** | **0,75 pp** | **0,39 pp** |
 
 Wnioski:
-- **Sama etykieta nie wystarcza:** foldy różniły się o 4 pp udziałem chorych z okna dat, a to jedyna część oceny bez skrótu okresu badań. Dlatego okno dat weszło do warstwy.
+- **Sama etykieta nie wystarcza:** foldy różniły się o 4 pp udziałem chorych z okna dat, a to ta część oceny, w której okres badań najmniej zdradza chorych. Dlatego okno dat weszło do warstwy.
 - Wynik `shuffle=True` to skutek błędu w sklearn 1.6.1, a nie cecha metody.
 - Na pacjentach `StratifiedKFold` i SGKF z warstwami wychodzą prawie tak samo. SGKF zostało, bo lepiej wyrównuje rekordy, a prowadzący je zalecił.
 
