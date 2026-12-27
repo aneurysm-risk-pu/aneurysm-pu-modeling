@@ -64,19 +64,19 @@ Listy i zakresy zapisaliśmy w repo, zanim zobaczyliśmy jakikolwiek wynik stroj
 
 **Kiedy przyjmujemy ustawienia po strojeniu.** Zawsze, chyba że dla chorych z lat 2020–2021 są wyraźnie gorsze od domyślnych, czyli cały przedział różnicy leży poniżej zera. Tę zasadę zapisaliśmy 12.12.2026, zanim pierwszy raz stroiliśmy XGBoosta.
 
-### Co wyszło (23.12.2026)
+### Co wyszło (27.12.2026)
 
 | R@5% dla lat 2020–2021 | Domyślne | Grid search | Optuna |
 |---|---:|---:|---:|
 | Regresja | 14,6% | 13,7% | 13,7% |
 | XGBoost | **27,0%** | 20,0% | 21,4% |
 | LightGBM | 22,6% | 25,1% | 27,1% |
-| TabNet | 15,4% | do policzenia | do policzenia |
+| TabNet | 15,4% | 16,3% | 15,9% |
 
-- **Grid search i Optuna dają praktycznie to samo.** W żadnym modelu nie widać między nimi rozstrzygniętej różnicy.
+- **W żadnym modelu nie widać rozstrzygniętej różnicy między grid search a Optuną.**
 - **XGBoost po strojeniu jest dla lat 2020–2021 wyraźnie gorszy**, więc według zasady wyżej zostają ustawienia domyślne. Strojenie wybierało płytsze drzewa. Chorych z innych lat znajdują one trochę więcej (71,9% zamiast 70,2%), a z lat 2020–2021 mniej: ok. 5 ukrytych na liście zamiast 7. Strojenie ocenia ustawienia na wszystkich pacjentach, więc może wybrać takie, które dla lat 2020–2021 działają gorzej. Na samych latach 2020–2021 stroić się nie da, bo w danych uczących jest z nich tylko ok. 40 oznaczonych chorych.
 - **LightGBM po strojeniu jest trochę lepszy, ale to ok. jeden chory więcej na liście.** Przy Optunie przedział różnicy leży tuż powyżej zera (od 0,1 do 11,9 punktu), a przy grid search obejmuje zero. Sama wersja domyślna waha się jednak od 21 do 25%, gdy zmienimy coś bez znaczenia, np. kolejność kolumn albo wiek na 14. miejscu po przecinku. Dlatego nie traktujemy tej różnicy jako pewnej poprawy.
-- **Regresja** prawie się nie zmieniła.
+- **Regresja i TabNet prawie się nie zmieniły.** TabNet po Optunie znajduje więcej chorych wśród wszystkich (59,5% zamiast 55,5%), ale dla lat 2020–2021 różnica to pół punktu (przedział od −6,4 do 5,7).
 
 ## Jak uruchomić
 
@@ -133,14 +133,14 @@ python 3-modelowanie/test_ocena.py
 | Regresja | policzone | policzone | policzone |
 | XGBoost | policzone | policzone | policzone |
 | LightGBM | policzone | policzone | policzone |
-| TabNet | policzone | **do policzenia** | **do policzenia** |
+| TabNet | policzone | policzone | policzone |
 
 AutoGluon ma jedną wersję, bez strojenia: **do policzenia** (12 minut na jedno uczenie, razem ok. 4,5 godziny).
 
 Wyniki wszystkich metod są w [`porownanie.ipynb`](porownanie.ipynb).
 
 Co zostało:
-1. Policzyć strojenie TabNet i AutoGluona.
+1. Policzyć AutoGluona.
 2. Wybrać dla każdej metody jedną wersję: domyślną, po grid search albo po Optunie.
 3. Na koniec raz ocenić wybrane wersje na foldzie testowym.
 
