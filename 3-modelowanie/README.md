@@ -44,7 +44,7 @@ Przez te wszystkie lata zmieniał się sposób wykonywania badań. Model może w
 
 Model uczy się przy tym tylko raz, na pacjentach ze wszystkich lat. Dopiero w ocenie dzielimy ukrytych chorych na dwie grupy: z lat 2020–2021 (ok. 6% z nich) i z innych lat (pozostałe 94%). Dla każdej grupy układamy osobny ranking i liczymy R@5%. Pacjenci KOR są w obu rankingach ci sami.
 
-Tyle ukrytych chorych znajdują modele z ustawieniami domyślnymi (R@5%). AutoGluon dobiera ustawienia sam, a na jedno uczenie miał 12 minut.
+Tyle ukrytych chorych znajdują modele z ustawieniami domyślnymi (R@5%). AutoGluon dobiera ustawienia sam. W tabeli jest jego powtórka z laptopa (12 minut na jedno uczenie), a przebieg Liwii opisujemy niżej.
 
 | Model | Wszyscy chorzy | Z innych lat | Z lat 2020–2021 |
 |---|---:|---:|---:|
@@ -83,12 +83,22 @@ Listy i zakresy zapisaliśmy w repo, zanim zobaczyliśmy jakikolwiek wynik stroj
 
 ## AutoGluon
 
-AutoGluon nie potrzebuje osobnego strojenia. Sam uczy wiele modeli w różnych ustawieniach i łączy ich oceny w jedną. My ustalamy głównie to, ile ma na to czasu. Przy 12 minutach na jedno uczenie całość trwała 4 godziny i 20 minut (laptop, pięć rdzeni).
+AutoGluona przygotowała Liwia. Nie potrzebuje on osobnego strojenia: sam uczy wiele modeli w różnych ustawieniach i łączy ich oceny w jedną. My ustalamy głównie to, ile ma na to czasu.
 
-- **Dla lat 2020–2021 pobija kontrolę.** Znajduje 27,4% chorych, o 16,6 punktu więcej niż kontrola (przedział od 4,5 do 29,3).
+Policzyliśmy go dwa razy, z tymi samymi ustawieniami:
+
+| Przebieg | Na jedno uczenie | Wszyscy chorzy | Z lat 2020–2021 (95% przedział) |
+|---|---:|---:|---:|
+| **Liwii**, na serwerze z kartą graficzną | 15 min | 71,1% | 27,7% (16,2–39,7) |
+| powtórka na laptopie, pięć rdzeni | 12 min | 72,2% | 27,4% (16,1–39,4) |
+
+Przebieg Liwii trwał ok. 10 godzin, bo połowę uczeń zajęła dawna kontrola na skrótach. Kod i wyniki są na gałęzi `archiwum`, w folderze [`3-modelowanie/ag`](https://github.com/aneurysm-risk-pu/aneurysm-pu-modeling/tree/archiwum/3-modelowanie/ag). Powtórka trwała 4 godziny i 20 minut i jest w notatniku `6_autogluon.ipynb`.
+
+Docelowo w porównaniu ma być przebieg Liwii. Na razie jest w nim powtórka, bo różnicę od kontroli liczymy z wyników poszczególnych pacjentów, a z serwera mamy tylko wyniki zbiorcze. W powtórce wyszło:
+
+- **Dla lat 2020–2021 AutoGluon pobija kontrolę.** Znajduje o 16,6 punktu więcej chorych (przedział od 4,5 do 29,3).
 - **Od XGBoosta nie jest tu wyraźnie lepszy ani gorszy.** Różnica to 0,4 punktu (przedział od −8,3 do 7,7).
-- **Wśród wszystkich chorych znajduje najwięcej ze wszystkich modeli, 72,2%.** To o 4,9 punktu więcej niż XGBoost z ustawieniami domyślnymi. Dla lat 2020–2021 tej przewagi nie widać, więc może wynikać z lepszego rozpoznawania okresu badań.
-- **Wcześniejszy przebieg Liwii dał prawie to samo:** 71,1% wśród wszystkich i 27,7% dla lat 2020–2021. Liczył się na serwerze z kartą graficzną, po 15 minut na uczenie. Całość trwała ok. 10 godzin, bo połowę uczeń zajęła dawna kontrola na skrótach (gałąź [`etap3_autogluon`](https://github.com/aneurysm-risk-pu/aneurysm-pu-modeling/tree/etap3_autogluon)).
+- **Wśród wszystkich chorych znajduje najwięcej ze wszystkich modeli.** To o 4,9 punktu więcej niż XGBoost z ustawieniami domyślnymi. Dla lat 2020–2021 tej przewagi nie widać, więc może wynikać z lepszego rozpoznawania okresu badań.
 
 Żeby dać mu więcej czasu, wystarczy zmienić w notatniku `MINUTY`: 30 minut to w sumie ok. 10 godzin, a 60 minut ok. 20. W darmowym Colabie może się to nie udać, bo sesja trwa tam najwyżej 12 godzin.
 
@@ -149,12 +159,12 @@ python 3-modelowanie/test_ocena.py
 | LightGBM | policzone | policzone | policzone |
 | TabNet | policzone | policzone | policzone |
 
-AutoGluon ma jedną wersję, bez strojenia. Jest policzona z limitem 12 minut na jedno uczenie.
+AutoGluon ma jedną wersję, bez strojenia. Jest policzona dwa razy: na serwerze (Liwia) i na laptopie.
 
 Wyniki wszystkich metod są w [`porownanie.ipynb`](porownanie.ipynb).
 
 Co zostało:
-1. Wstawić do porównania 10-godzinny przebieg AutoGluona Liwii zamiast naszego krótszego. Brakuje do tego pliku z serwera, bo w repo są tylko wyniki zbiorcze.
+1. Wstawić do porównania przebieg AutoGluona Liwii zamiast powtórki z laptopa, gdy będzie plik z serwera.
 2. Jeśli będzie czas, dać AutoGluonowi ok. 20 godzin, jak zaproponował prowadzący, i sprawdzić, czy to coś zmienia.
 3. Wybrać dla każdej metody jedną wersję: domyślną, po grid search albo po Optunie.
 4. Na koniec raz ocenić wybrane wersje na foldzie testowym.
