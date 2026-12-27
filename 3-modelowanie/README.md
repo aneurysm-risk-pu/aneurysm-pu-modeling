@@ -87,7 +87,7 @@ AutoGluon nie potrzebuje osobnego strojenia. Sam uczy wiele modeli w różnych u
 
 - **Dla lat 2020–2021 pobija kontrolę.** Znajduje 27,4% chorych, o 16,6 punktu więcej niż kontrola (przedział od 4,5 do 29,3).
 - **Od XGBoosta nie jest tu wyraźnie lepszy ani gorszy.** Różnica to 0,4 punktu (przedział od −8,3 do 7,7).
-- **Wśród wszystkich chorych znajduje najwięcej ze wszystkich modeli, 72,2%.** To o 4,9 punktu więcej niż XGBoost z ustawieniami domyślnymi (przedział od 3,1 do 6,6). Ta przewaga dotyczy głównie chorych z innych lat, więc może wynikać z lepszego rozpoznawania okresu badań.
+- **Wśród wszystkich chorych znajduje najwięcej ze wszystkich modeli, 72,2%.** To o 4,9 punktu więcej niż XGBoost z ustawieniami domyślnymi. Dla lat 2020–2021 tej przewagi nie widać, więc może wynikać z lepszego rozpoznawania okresu badań.
 - **Wcześniejszy przebieg Liwii dał prawie to samo:** 71,1% wśród wszystkich i 27,7% dla lat 2020–2021. Liczył się na serwerze z kartą graficzną, po 15 minut na uczenie (gałąź [`etap3_autogluon`](https://github.com/aneurysm-risk-pu/aneurysm-pu-modeling/tree/etap3_autogluon)).
 
 Żeby dać mu więcej czasu, wystarczy zmienić w notatniku `MINUTY`: 30 minut to w sumie ok. 10 godzin, a 60 minut ok. 20. W darmowym Colabie może się to nie udać, bo sesja trwa tam najwyżej 12 godzin.
