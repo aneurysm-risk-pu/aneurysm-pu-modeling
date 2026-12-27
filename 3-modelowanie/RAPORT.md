@@ -12,6 +12,7 @@ Stan na 16.12.2026. Przewodnik dla zespołu: czym jest etap 3, jak liczymy i czy
 - **XGBoost** osiągnął w oknie 27,0%, a po strojeniu 20,3%: **nie pobija**.
 - **LightGBM** osiągnął w oknie dat 24,2% (14,1–35,8%): **nie pobija**.
 - **TabNet** osiągnął w oknie dat 15,5% (8,5–24,6%): **nie pobija**.
+- **AutoGluon** (`high_quality`, limit 900 s na trening) osiągnął w oknie dat 27,7% (16,2–39,7%): **nie pobija**.
 - **Analiza eksploracyjna** ([wartość badań](wartosc_badan/README.md), bez ustawień zapisanych przed uruchomieniem):
   - gdy wszystkie rekordy chorego muszą leżeć we wspólnym okresie, HGB na samych datach spada z 43,8% do 1,1%, a na wszystkich skrótach z 57,3% do 25,0%. Część przewagi poprzeczki wynika więc z badań spoza okresu KOR u 33 z 82 chorych;
   - na pierwszym tygodniu we wspólnym okresie dodanie wartości badań do skrótów podnosi wynik w obu metodach: regresja odcinkowa +8,0 p.p. (od −1,2 do +19,0), XGBoost +13,3 p.p. (od +0,6 do +23,6). To przesłanka, a nie werdykt.
@@ -142,6 +143,7 @@ Uzgodnione na spotkaniu z prowadzącym 11.12.2026. Każdy model liczymy tą sam�
 | AutoGluon | Liwia | `ag/` | AutoGluon na wszystkich skrótach, te same ustawienia | sam łączy wiele modeli; limit czasu i preset zapisane z góry |
 | LightGBM | Adrian | `lgbm/` | wszystkie skróty, LightGBM | oceniony: 68,6% całości, 24,2% w oknie; nie pobija |
 | TabNet | Adrian | `tabnet/` | wszystkie skróty, TabNet | oceniony: 56,7% całości, 15,5% w oknie; nie pobija |
+| AutoGluon | Liwia | `ag/` | AutoGluon na wszystkich skrótach, te same ustawienia | oceniony (`high_quality`, limit 900 s na trening): 27,7% w oknie; nie pobija |
 
 Nazwa folderu nie może być nazwą biblioteki (`xgboost`, `lightgbm`, `autogluon`), bo zasłoniłaby ją przy imporcie.
 
@@ -154,6 +156,7 @@ kontroli w oknie):
 | XGBoost | 67,3 (66,6–68,6) | 27,0 (16,9–38,4) | −30,3 (−43,6 do −16,9) | nie pobija |
 | LightGBM | 68,6 (67,3–70,2) | 24,2 (14,1–35,8) | −33,1 (−45,5 do −20,7) | nie pobija |
 | TabNet | 56,7 (41,3–62,0) | 15,5 (8,5–24,6) | −41,8 (−54,4 do −28,9) | nie pobija |
+| AutoGluon | 71,1 (69,9–73,0) | 27,7 (16,2–39,7) | −29,6 (−42,8 do −15,7) | nie pobija |
 
 W obu nowych metodach ważność cech wskazuje m.in. NRBC, INR i WPT, które niosą ślady okresu badań; wyniki
 na całej puli są więc dużo wyższe od wyników w oknie i same w sobie nie świadczą o rozpoznawaniu choroby.
@@ -225,6 +228,7 @@ Wzorem jest [`regresja/`](regresja/README.md). Kolejność ma znaczenie: ustawie
 | [`kontrole/`](kontrole/README.md) | modele kontrolne na skrótach: poprzeczka |
 | [`regresja/`](regresja/README.md) | model odniesienia z analizą wrażliwości |
 | [`xgb/`](xgb/README.md) | XGBoost: ustawienia domyślne, warianty, ważność cech i strojenie Optuną (także w Colabie) |
+| [`ag/`](ag/README.md) | AutoGluon na profilu pacjenta: preset `high_quality`, kontrola AutoGluon na skrótach, ważność cech |
 
 Z katalogu głównego repo, Python 3.9 i biblioteki z `requirements.txt`. Etapy 1 i 2 raz, potem kontrole, potem modele:
 

@@ -10,6 +10,7 @@ Etap 3 uczy modele PU na zamrożonych wynikach etapów 1 i 2 i ocenia je wszystk
 | [`xgb/`](xgb/README.md) | XGBoost na profilu pacjenta: ustawienia domyślne z 4 wariantami i kontrolą XGBoost na skrótach, ważność cech (zysk, SHAP), strojenie Optuną na foldach wewnętrznych (notatnik Colab) | profilu z etapu 2 (także bez imputacji i bez NEUT, %NEUT, NRBC i %NRBC) | jak regresja; strojenie wznawia się z dziennika |
 | [`lgbm/`](lgbm/README.md) | LightGBM na profilu pacjenta; wynik główny 68,6% całości / 24,2% w oknie, nie pobija; warianty i ważność cech | profilu z etapu 2 (także bez imputacji i bez NEUT, %NEUT, NRBC i %NRBC) | jak regresja |
 | [`tabnet/`](tabnet/README.md) | TabNet na profilu pacjenta; wynik główny 56,7% całości / 15,5% w oknie, nie pobija; wewnętrzna walidacja i ważność cech | profilu z etapu 2, standaryzowanego tylko na treningu | jak regresja |
+| [`ag/`](ag/README.md) | AutoGluon na profilu pacjenta (`high_quality`, limit 900 s); wynik główny 27,7% w oknie dat, nie pobija; ważność cech | profilu z etapu 2 | jak regresja |
 | [Wartość badań](wartosc_badan/README.md) | porównanie skrótów z tymi samymi skrótami po dodaniu 36 badań, profil z jednego tygodnia i wrażliwość na definicję okna dat | rekordów i profilu 38 cech z etapu 2 | osobna analiza eksploracyjna |
 | [`sprawdzian2/`](sprawdzian2/README.md) | sprawdzian 2 zapisany przed uruchomieniem: pary skróty / skróty i wartości z pierwszego tygodnia (regresja odcinkowa, XGBoost), pula wszystkich chorych foldu oceny; wynik główny +7,2 p.p. (+1,8 do +12,7) | rekordów z etapu 2 | po zmianie etapu 2 albo zasad oceny; nowe modele dopisują własną parę |
 
@@ -36,6 +37,7 @@ python 3-modelowanie/ocena/tests/test_sprawdzian.py
 python 3-modelowanie/kontrole/tests/test_kontrole.py
 python 3-modelowanie/regresja/tests/test_regresja.py
 python 3-modelowanie/xgb/tests/test_xgb.py
+python 3-modelowanie/ag/uruchom.py --presets high_quality --time-limit 900 --eval-metric roc_auc    # autogluon -> najlepiej z gpu (deklarujemy ilość czasu)
 ```
 
 Model liczymy po kontrolach, bo jego sprawdzian czyta ich zapisane wyniki. Regresja liczy się ok. 70 s (za pierwszym razem dodatkowo ok. 5,5 min imputacji zestawu 34 cech).
