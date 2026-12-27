@@ -12,8 +12,7 @@ Stan na 16.12.2026. Przewodnik dla zespołu: czym jest etap 3, jak liczymy i czy
 - **XGBoost** osiągnął w oknie 27,0%, a po strojeniu 20,3%: **nie pobija**.
 - **LightGBM** osiągnął w oknie dat 24,2% (14,1–35,8%): **nie pobija**.
 - **TabNet** osiągnął w oknie dat 15,5% (8,5–24,6%): **nie pobija**.
-- **AutoGluon** (`high_quality`, limit 900 s na trening) osiągnął w oknie dat 27,7% (16,2–39,7%): **nie pobija**.
-- **Analiza eksploracyjna** ([wartość badań](wartosc_badan/README.md), bez ustawień zapisanych przed uruchomieniem):
+- **AutoGluon** (`high_quality`, limit 900 s na trening) osiągnął w oknie dat 27,7% (16,2–39,7%): **nie pobija**. W analizie wrażliwości: bez NEUT, %NEUT, NRBC i %NRBC 28,5% (17,6–39,6%), profil z pierwszego rekordu 23,3% (12,6–35,0%) — żaden wariant nie pobija kontroli.- **Analiza eksploracyjna** ([wartość badań](wartosc_badan/README.md), bez ustawień zapisanych przed uruchomieniem):
   - gdy wszystkie rekordy chorego muszą leżeć we wspólnym okresie, HGB na samych datach spada z 43,8% do 1,1%, a na wszystkich skrótach z 57,3% do 25,0%. Część przewagi poprzeczki wynika więc z badań spoza okresu KOR u 33 z 82 chorych;
   - na pierwszym tygodniu we wspólnym okresie dodanie wartości badań do skrótów podnosi wynik w obu metodach: regresja odcinkowa +8,0 p.p. (od −1,2 do +19,0), XGBoost +13,3 p.p. (od +0,6 do +23,6). To przesłanka, a nie werdykt.
 - **Sprawdzian 2** ([wartość dodana badań](sprawdzian2/README.md), zapisany przed uruchomieniem): na puli wszystkich chorych foldu oceny (82 w oknie) średnia różnic par wynosi +7,2 p.p. (od +1,8 do +12,7), więc według reguły **wartości pomagają**. Wynik jest eksploracyjny, bo pary znaliśmy wcześniej. Przewagę daje XGBoost (+11,5 p.p.); w regresji wartości dodają tylko +2,9 p.p. (od −2,4 do +9,3), a kontrola XGBoost jest słaba.
@@ -143,9 +142,9 @@ Uzgodnione na spotkaniu z prowadzącym 11.12.2026. Każdy model liczymy tą sam�
 | AutoGluon | Liwia | `ag/` | AutoGluon na wszystkich skrótach, te same ustawienia | sam łączy wiele modeli; limit czasu i preset zapisane z góry |
 | LightGBM | Adrian | `lgbm/` | wszystkie skróty, LightGBM | oceniony: 68,6% całości, 24,2% w oknie; nie pobija |
 | TabNet | Adrian | `tabnet/` | wszystkie skróty, TabNet | oceniony: 56,7% całości, 15,5% w oknie; nie pobija |
-| AutoGluon | Liwia | `ag/` | AutoGluon na wszystkich skrótach, te same ustawienia | oceniony (`high_quality`, limit 900 s na trening): 27,7% w oknie; nie pobija |
-
+| AutoGluon | Liwia | `ag/` | AutoGluon na wszystkich skrótach, te same ustawienia | oceniony (`high_quality`, limit 900 s na trening): 27,7% w oknie; nie pobija; analiza wrażliwości w `ag/results_wrazliwosc/` |
 Nazwa folderu nie może być nazwą biblioteki (`xgboost`, `lightgbm`, `autogluon`), bo zasłoniłaby ją przy imporcie.
+Szczegóły wariantów i ważności: [`LightGBM`](lgbm/README.md), [`TabNet`](tabnet/README.md) i [`AutoGluon`](ag/README.md).
 
 Wyniki główne (R@5% całości: średnia z 5 list, w nawiasie zakres; okno dat: 95% CI; różnica względem najsilniejszej
 kontroli w oknie):
