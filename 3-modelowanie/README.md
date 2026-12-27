@@ -44,7 +44,7 @@ Przez te wszystkie lata zmieniał się sposób wykonywania badań. Model może w
 
 Model uczy się przy tym tylko raz, na pacjentach ze wszystkich lat. Dopiero w ocenie dzielimy ukrytych chorych na dwie grupy: z lat 2020–2021 (ok. 6% z nich) i z innych lat (pozostałe 94%). Dla każdej grupy układamy osobny ranking i liczymy R@5%. Pacjenci KOR są w obu rankingach ci sami.
 
-Tyle ukrytych chorych znajdują modele z ustawieniami domyślnymi (R@5%):
+Tyle ukrytych chorych znajdują modele z ustawieniami domyślnymi (R@5%). AutoGluon dobiera ustawienia sam, a na jedno uczenie miał 12 minut.
 
 | Model | Wszyscy chorzy | Z innych lat | Z lat 2020–2021 |
 |---|---:|---:|---:|
@@ -53,6 +53,7 @@ Tyle ukrytych chorych znajdują modele z ustawieniami domyślnymi (R@5%):
 | XGBoost | 67,3% | 70,2% | 27,0% |
 | LightGBM | 67,8% | 71,2% | 22,6% |
 | TabNet | 55,5% | 58,3% | 15,4% |
+| AutoGluon | 72,2% | 75,5% | 27,4% |
 
 Kontrola nie zna wyników badań i w obu grupach działa podobnie. Każdy model, który je zna, dużo lepiej znajduje chorych z innych lat. Dlatego modele porównujemy na chorych z lat 2020–2021.
 
@@ -79,6 +80,17 @@ Listy i zakresy zapisaliśmy w repo, zanim zobaczyliśmy jakikolwiek wynik stroj
 - **XGBoost po strojeniu jest dla lat 2020–2021 wyraźnie gorszy**, więc według zasady wyżej zostają ustawienia domyślne. Strojenie wybierało płytsze drzewa. Chorych z innych lat znajdują one trochę więcej (71,9% zamiast 70,2%), a z lat 2020–2021 mniej: ok. 5 ukrytych na liście zamiast 7. Strojenie ocenia ustawienia na wszystkich pacjentach, więc może wybrać takie, które dla lat 2020–2021 działają gorzej. Na samych latach 2020–2021 stroić się nie da, bo w danych uczących jest z nich tylko ok. 40 oznaczonych chorych.
 - **LightGBM po strojeniu jest trochę lepszy, ale to ok. jeden chory więcej na liście.** Przy Optunie przedział różnicy leży tuż powyżej zera (od 0,1 do 11,9 punktu), a przy grid search obejmuje zero. Sama wersja domyślna waha się jednak od 21 do 25%, gdy zmienimy coś bez znaczenia, np. kolejność kolumn albo wiek na 14. miejscu po przecinku. Dlatego nie traktujemy tej różnicy jako pewnej poprawy.
 - **Regresja i TabNet prawie się nie zmieniły.** TabNet po Optunie znajduje więcej chorych wśród wszystkich (59,5% zamiast 55,5%), ale dla lat 2020–2021 różnica to pół punktu (przedział od −6,4 do 5,7).
+
+## AutoGluon
+
+AutoGluon nie potrzebuje osobnego strojenia. Sam uczy wiele modeli w różnych ustawieniach i łączy ich oceny w jedną. My ustalamy głównie to, ile ma na to czasu. Przy 12 minutach na jedno uczenie całość trwała 4 godziny i 20 minut (laptop, pięć rdzeni).
+
+- **Dla lat 2020–2021 pobija kontrolę.** Znajduje 27,4% chorych, o 16,6 punktu więcej niż kontrola (przedział od 4,5 do 29,3).
+- **Od XGBoosta nie jest tu wyraźnie lepszy ani gorszy.** Różnica to 0,4 punktu (przedział od −8,3 do 7,7).
+- **Wśród wszystkich chorych znajduje najwięcej ze wszystkich modeli, 72,2%.** To o 4,9 punktu więcej niż XGBoost z ustawieniami domyślnymi (przedział od 3,1 do 6,6). Ta przewaga dotyczy głównie chorych z innych lat, więc może wynikać z lepszego rozpoznawania okresu badań.
+- **Wcześniejszy przebieg Liwii dał prawie to samo:** 71,1% wśród wszystkich i 27,7% dla lat 2020–2021. Liczył się na serwerze z kartą graficzną, po 15 minut na uczenie (gałąź [`etap3_autogluon`](https://github.com/aneurysm-risk-pu/aneurysm-pu-modeling/tree/etap3_autogluon)).
+
+Żeby dać mu więcej czasu, wystarczy zmienić w notatniku `MINUTY`: 30 minut to w sumie ok. 10 godzin, a 60 minut ok. 20. W darmowym Colabie może się to nie udać, bo sesja trwa tam najwyżej 12 godzin.
 
 ## Jak uruchomić
 
@@ -137,12 +149,12 @@ python 3-modelowanie/test_ocena.py
 | LightGBM | policzone | policzone | policzone |
 | TabNet | policzone | policzone | policzone |
 
-AutoGluon ma jedną wersję, bez strojenia: **do policzenia** (12 minut na jedno uczenie, razem ok. 4,5 godziny).
+AutoGluon ma jedną wersję, bez strojenia. Jest policzona z limitem 12 minut na jedno uczenie.
 
 Wyniki wszystkich metod są w [`porownanie.ipynb`](porownanie.ipynb).
 
 Co zostało:
-1. Policzyć AutoGluona.
+1. Dać AutoGluonowi więcej czasu, ok. 10 i 20 godzin, i sprawdzić, czy to coś zmienia. Tak zaproponował prowadzący.
 2. Wybrać dla każdej metody jedną wersję: domyślną, po grid search albo po Optunie.
 3. Na koniec raz ocenić wybrane wersje na foldzie testowym.
 
