@@ -29,7 +29,7 @@ Liczby w formacie KOR / NEURO, z `results/podsumowanie.json`.
 | 0 | dane surowe | 73 679 / 7 655 | 39 893 / 2 016 |
 | 1 | powtórzony `custom_id`: zostaje pierwsze wystąpienie (decyzja 6) | 0 / −1 | 0 / 0 |
 | 2 | zostają identyfikatory, wiek, płeć i 40 wyników; znikają jednostki, normy, nazwy badań, `diagnosis_id` i `descriptive_result` | 0 / 0 | 0 / 0 |
-| 3 | wyniki jako liczby: lista wyników z tygodnia `{'values': [...]}` → średnia; wynik poza zakresem pomiaru (`'<0.4'`, `'>120'`) → wartość progu w 1 128 / 176 komórkach; inny wpis nieliczbowy (komentarz) → brak w 2 / 28 komórkach (decyzja 4) | 0 / 0 | 0 / 0 |
+| 3 | wyniki jako liczby: lista wyników z tygodnia `{'values': [...]}` → średnia; wynik poza zakresem pomiaru (`'<0.4'`, `'>160'`) → wartość progu w 1 128 / 176 komórkach; inny wpis nieliczbowy (komentarz) → brak w 2 / 28 komórkach (decyzja 4) | 0 / 0 | 0 / 0 |
 | 4 | pacjenci obecni w obu grupach usunięci z obu (decyzja 1) | −778 / −1 683 | −358 / −358 |
 | 5 | wiek 18–100 lat i znana płeć | −402 / −41 | −333 / −19 |
 | 5b | historia pacjenta przycięta do 90. percentyla liczby rekordów w grupie: najwyżej 3 / 7 najnowszych rekordów (decyzja 2) | −10 450 / −1 386 | 0 / 0 |
@@ -55,7 +55,7 @@ Etap usuwa 18,0% rekordów KOR i 46,5% rekordów NEURO, w tym przez limit histor
    - Progi są stałe i fizjologiczne, nie zależą od danych ani od etykiety, więc mogą działać przed podziałem na foldy. Kolejność względem kroku 8 nie zmienia wyniku (sprawdzone).
    - `przygotuj_dane.py` sprawdzony przed przeniesieniem: jego testy przechodzą (6/6), a niezależne przeliczenie odtwarza jego `podsumowanie.json` (752 wartości) i plik wynikowy co do komórki. Jego testy reguł są przeniesione do `tests/`.
 4. **Wyniki poza zakresem pomiaru dostają wartość progu** (02.12.2026, [`docs/skroty.md`](https://github.com/aneurysm-risk-pu/aneurysm-pu-modeling/blob/archiwum/docs/skroty.md), decyzja 4).
-   - `'<0.4'` → 0,4 i `'>120'` → 120 (także `<=`, `>=`). To w praktyce bardzo niskie albo bardzo wysokie wyniki, np. CRP `<0.4` albo APTT i INR powyżej zakresu aparatu u pacjentów na lekach przeciwkrzepliwych, więc brak by je gubił.
+   - `'<0.4'` → 0,4 i `'>160'` → 160 (także `<=`, `>=`). To w praktyce bardzo niskie albo bardzo wysokie wyniki, np. CRP `<0.4` albo APTT i INR powyżej zakresu aparatu u pacjentów na lekach przeciwkrzepliwych, więc brak by je gubił.
    - Inne wpisy nieliczbowe (np. komentarze przy PLT) stają się brakiem.
 5. **Reguła 60% braków zostaje w obecnej postaci** ([#44]; potwierdzone 03.12.2026, Liwia w PR #2).
    - Badanie znika, jeśli brakuje go w ponad 60% rekordów którejkolwiek grupy: ALT (KOR 61,3%, NEURO 61,3%), AST (69,2 / 65,3), BUN (77,1 / 50,0), P-LCR (3,6 / 62,0). Zostaje 36 badań. Etykieta nie bierze udziału w wyborze cech.

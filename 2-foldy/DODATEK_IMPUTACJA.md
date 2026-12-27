@@ -6,7 +6,7 @@ Stan na 13.12.2026. Dodatek do [`RAPORT.md`](RAPORT.md). Zbiera prace z repo [`a
 > - benchmark imputacji (czerwiec): 71 546 rekordów KOR i 6 651 NEURO, z czego do oceny wzięto tylko kompletne wiersze;
 > - podział i ocena w foldach (październik–grudzień): 40 924 pacjentów, w tym 1 823 chorych.
 >
-> Obecny pipeline ma 40 610 pacjentów, w tym 1 632 chorych, i inny zestaw cech (etap 1 usuwa m.in. ALT, AST, BUN i P-LCR). Te liczby uzasadniają **wybór metody**, ale nie są wynikami obecnego pipeline'u i nie wolno ich z nimi mieszać. Ocena jakości imputacji na obecnych foldach nie jest jeszcze policzona (sekcja 9).
+> Obecny pipeline ma 40 610 pacjentów, w tym 1 632 chorych, po innym przygotowaniu danych (zestaw 38 cech jest ten sam). Te liczby uzasadniają **wybór metody**, ale nie są wynikami obecnego pipeline'u i nie wolno ich z nimi mieszać. Jakość imputacji na obecnych foldach sprawdza [`ocena_imputacji.ipynb`](ocena_imputacji.ipynb).
 
 ## W skrócie
 
@@ -45,7 +45,7 @@ Miary: RMSE (główna), MAE, średnia dywergencja KL rozkładów po kolumnach i 
 
 | Metoda | KOR: RMSE | KOR: MAE | KOR: czas | NEURO: RMSE | NEURO: MAE | NEURO: czas |
 |---|---:|---:|---:|---:|---:|---:|
-| MissForest | **0,0783** | 0,0308 | 107 min | 0,1017 | 0,0540 | 17 min |
+| MissForest | **0,0783** | 0,0308 | 108 min | 0,1017 | 0,0540 | 17 min |
 | MICE (ExtraTrees) | 0,0865 | 0,0315 | 70 min | **0,0978** | **0,0432** | 30 min |
 | KNN | 0,1022 | 0,0494 | 23 min | 0,1291 | 0,0752 | < 1 min |
 

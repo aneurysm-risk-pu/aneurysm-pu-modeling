@@ -20,7 +20,7 @@ Stan na 12.12.2026, kod etapu jak na `main` (6ae4075). Podsumowanie do raportu k
 
 ## 1. Dane wejściowe
 
-- **Rekord** to wyniki jednego pacjenta z jednego tygodnia ISO. `custom_id` łączy pacjenta, rok i tydzień. W komórce badania jest lista wyników z tego tygodnia.
+- **Rekord** to wyniki jednego pacjenta z jednego tygodnia ISO. `custom_id` łączy pacjenta, rok i tydzień. W komórce badania jest średnia z tego tygodnia, a w kilku badaniach (np. K, INR, CRP) lista wyników.
 - **Kolumny:**
   - identyfikatory, data, wiek i płeć;
   - wyniki 40 badań;
@@ -77,13 +77,13 @@ Pełne opisy są w [`README.md`](README.md), w sekcji „Decyzje”.
    - Pacjent nie może być jednocześnie oznaczonym chorym i nieoznaczonym. Przyjęliśmy wariant z preprocessingu Liwii.
    - Koszt: to głównie chorzy z lat 2020–2021, więc we wspólnym oknie dat zostaje tylko 104 chorych.
 2. **Limit historii to 90. percentyl liczby rekordów pacjenta w jego grupie; zostają najnowsze rekordy.**
-   - Bez limitu pacjent miał do 33 rekordów w KOR i do 106 w NEURO. Limit osłabia skrót liczby badań.
+   - Przed limitem pacjent miał do 34 rekordów w KOR i do 111 w NEURO. Limit osłabia skrót liczby badań.
    - Nikt nie znika. Przycięci są 3 787 pacjenci KOR i 156 NEURO.
 3. **Wartości niemożliwe zamieniamy na brak, a rekord zostaje.**
    - Cztery reguły ze stałymi progami: KREA > 50 mg/dl, KREA > 10 mg/dl przy eGFR ≥ 30, K > 15 mmol/l, Na < 80 mmol/l.
    - Progi nie zależą od danych ani od etykiety, więc mogą działać przed podziałem na foldy.
    - Wartości skrajne, ale możliwe zostają. Reguła statystyczna (1,5 × IQR) uznałaby za odstające ponad połowę rekordów.
-4. **Wynik poza zakresem pomiaru dostaje wartość progu** (`'<0.4'` → 0,4, `'>120'` → 120).
+4. **Wynik poza zakresem pomiaru dostaje wartość progu** (`'<0.4'` → 0,4, `'>160'` → 160).
    - To prawdziwe skrajne wyniki, np. bardzo niskie CRP albo INR powyżej zakresu aparatu u leczonych przeciwkrzepliwie. Zamiana na brak by je zgubiła.
 5. **Reguła 60% braków.**
    - Badanie znika, jeśli brakuje go w ponad 60% rekordów którejkolwiek grupy. ALT jest tuż nad progiem w obu grupach (61,3%).
