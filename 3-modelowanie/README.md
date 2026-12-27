@@ -42,6 +42,8 @@ KOR                                   ======
 
 Przez te wszystkie lata zmieniał się sposób wykonywania badań. Model może więc rozpoznać chorego po tym, **kiedy** robiono mu badania, a nie po chorobie. Dlatego R@5% liczymy też osobno dla chorych z lat 2020–2021, czyli takich, u których co najmniej połowa badań jest z okresu wspólnego dla obu grup. W foldach 0–3 to 82 z 1305 chorych. W etapie 2 ten sam okres nazywa się „wspólnym oknem dat”.
 
+Model uczy się przy tym tylko raz, na pacjentach ze wszystkich lat. Dopiero w ocenie dzielimy ukrytych chorych na dwie grupy: z lat 2020–2021 (ok. 6% z nich) i z innych lat (pozostałe 94%). Dla każdej grupy układamy osobny ranking i liczymy R@5%. Pacjenci KOR są w obu rankingach ci sami.
+
 Tyle ukrytych chorych znajdują modele z ustawieniami domyślnymi (R@5%):
 
 | Model | Wszyscy chorzy | Z innych lat | Z lat 2020–2021 |
