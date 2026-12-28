@@ -13,13 +13,13 @@ W tym etapie uczymy modele rozpoznawać chorych z tętniakiem na podstawie wynik
 | [`3_xgboost.ipynb`](3_xgboost.ipynb) | XGBoost | [otwórz](https://colab.research.google.com/github/aneurysm-risk-pu/aneurysm-pu-modeling/blob/main/3-modelowanie/3_xgboost.ipynb) |
 | [`4_lightgbm.ipynb`](4_lightgbm.ipynb) | LightGBM | [otwórz](https://colab.research.google.com/github/aneurysm-risk-pu/aneurysm-pu-modeling/blob/main/3-modelowanie/4_lightgbm.ipynb) |
 | [`5_tabnet.ipynb`](5_tabnet.ipynb) | TabNet, czyli sieć neuronowa do tabel | [otwórz](https://colab.research.google.com/github/aneurysm-risk-pu/aneurysm-pu-modeling/blob/main/3-modelowanie/5_tabnet.ipynb) |
-| [`6_autogluon.ipynb`](6_autogluon.ipynb) | AutoGluon, który sam uczy wiele modeli i łączy je w jeden | [otwórz](https://colab.research.google.com/github/aneurysm-risk-pu/aneurysm-pu-modeling/blob/main/3-modelowanie/6_autogluon.ipynb) |
+| [`6_autogluon.ipynb`](6_autogluon.ipynb) | AutoGluon Liwii, który sam uczy wiele modeli i łączy je w jeden; pokazuje wyniki policzone na serwerze | – |
 | [`porownanie.ipynb`](porownanie.ipynb) | jedna tabela z wynikami wszystkich modeli; niczego nie uczy | – |
 | [`ocena.py`](ocena.py) | funkcje wspólne dla wszystkich notatników: uczenie, R@5%, przedziały, tabele | – |
 | [`test_ocena.py`](test_ocena.py) | sprawdza, czy `ocena.py` liczy poprawnie | – |
-| `results/` | tabele z wynikami, które zapisują notatniki | – |
+| `results/` | tabele z wynikami, które zapisują notatniki; w `autogluon_liwia/` są zbiorcze wyniki z serwera | – |
 
-W notatnikach 2–5 są te same części: ustawienia domyślne, porównanie z kontrolą, grid search, Optuna, porównanie wersji i najważniejsze badania. AutoGluon sam dobiera modele i ustawienia, więc w jego notatniku nie ma strojenia. Jest za to spis modeli, z których skorzystał.
+W notatnikach 2–5 są te same części: ustawienia domyślne, porównanie z kontrolą, grid search, Optuna, porównanie wersji i najważniejsze badania. AutoGluon sam dobiera modele i ustawienia, więc w jego notatniku nie ma strojenia.
 
 ## Jak oceniamy
 
@@ -44,7 +44,7 @@ Przez te wszystkie lata zmieniał się sposób wykonywania badań. Model może w
 
 Model uczy się przy tym tylko raz, na pacjentach ze wszystkich lat. Dopiero w ocenie dzielimy ukrytych chorych na dwie grupy: z lat 2020–2021 (ok. 6% z nich) i z innych lat (pozostałe 94%). Dla każdej grupy układamy osobny ranking i liczymy R@5%. Pacjenci KOR są w obu rankingach ci sami.
 
-Tyle ukrytych chorych znajdują modele z ustawieniami domyślnymi (R@5%). AutoGluon dobiera ustawienia sam. W tabeli jest jego powtórka z laptopa (12 minut na jedno uczenie), a przebieg Liwii opisujemy niżej.
+Tyle ukrytych chorych znajdują modele z ustawieniami domyślnymi (R@5%). AutoGluon dobiera ustawienia sam. To przebieg Liwii z serwera; wyniku dla innych lat jeszcze z niego nie mamy.
 
 | Model | Wszyscy chorzy | Z innych lat | Z lat 2020–2021 |
 |---|---:|---:|---:|
@@ -53,7 +53,7 @@ Tyle ukrytych chorych znajdują modele z ustawieniami domyślnymi (R@5%). AutoGl
 | XGBoost | 67,3% | 70,2% | 27,0% |
 | LightGBM | 67,8% | 71,2% | 22,6% |
 | TabNet | 55,5% | 58,3% | 15,4% |
-| AutoGluon | 72,2% | 75,5% | 27,4% |
+| AutoGluon | 71,1% | – | 27,7% |
 
 Kontrola nie zna wyników badań i w obu grupach działa podobnie. Każdy model, który je zna, dużo lepiej znajduje chorych z innych lat. Dlatego modele porównujemy na chorych z lat 2020–2021.
 
@@ -85,22 +85,19 @@ Listy i zakresy zapisaliśmy w repo, zanim zobaczyliśmy jakikolwiek wynik stroj
 
 AutoGluona przygotowała Liwia. Nie potrzebuje on osobnego strojenia: sam uczy wiele modeli w różnych ustawieniach i łączy ich oceny w jedną. My ustalamy głównie to, ile ma na to czasu.
 
-Policzyliśmy go dwa razy, z tymi samymi ustawieniami:
+Liwia policzyła go na serwerze uczelni z kartą graficzną, po 15 minut na jedno uczenie. Cały przebieg trwał ok. 10 godzin, bo połowę uczeń zajęła dawna kontrola na skrótach. Wyszło:
 
-| Przebieg | Na jedno uczenie | Wszyscy chorzy | Z lat 2020–2021 (95% przedział) |
-|---|---:|---:|---:|
-| **Liwii**, na serwerze z kartą graficzną | 15 min | 71,1% | 27,7% (16,2–39,7) |
-| powtórka na laptopie, pięć rdzeni | 12 min | 72,2% | 27,4% (16,1–39,4) |
+| Wersja | Wszyscy chorzy | Z lat 2020–2021 (95% przedział) |
+|---|---:|---:|
+| **główna** | 71,1% | 27,7% (16,2–39,7) |
+| bez NEUT, %NEUT, NRBC i %NRBC | 66,6% | 28,5% (17,6–39,6) |
+| pierwszy rekord pacjenta zamiast mediany | 75,4% | 23,3% (12,6–35,0) |
 
-Przebieg Liwii trwał ok. 10 godzin, bo połowę uczeń zajęła dawna kontrola na skrótach. Kod i wyniki są na gałęzi `archiwum`, w folderze [`3-modelowanie/ag`](https://github.com/aneurysm-risk-pu/aneurysm-pu-modeling/tree/archiwum/3-modelowanie/ag). Powtórka trwała 4 godziny i 20 minut i jest w notatniku `6_autogluon.ipynb`.
+- **Wśród wszystkich chorych AutoGluon znajduje najwięcej ze wszystkich modeli** (XGBoost z ustawieniami domyślnymi: 67,3%). Dla lat 2020–2021 wypada prawie tak samo jak XGBoost (27,0%), więc ta przewaga może wynikać z lepszego rozpoznawania okresu badań.
+- **Dla lat 2020–2021 znajduje o ok. 17 punktów więcej chorych niż kontrola, ale przedziału tej różnicy jeszcze nie mamy.** Liczymy go z wyników poszczególnych pacjentów, a te z tego przebiegu są tylko na serwerze. Plik `ag_predykcje.parquet` z 27.12 pochodzi z krótkiego przebiegu próbnego (66,9% i 23,0%), więc się do tego nie nadaje.
+- **Powtórka na laptopie dała prawie to samo i pobija kontrolę.** Przy 12 minutach na uczenie wyszło 72,2% i 27,4%, a różnica od kontroli to 16,6 punktu (przedział od 4,5 do 29,3).
 
-Docelowo w porównaniu ma być przebieg Liwii. Na razie jest w nim powtórka, bo różnicę od kontroli liczymy z wyników poszczególnych pacjentów, a z serwera mamy tylko wyniki zbiorcze. W powtórce wyszło:
-
-- **Dla lat 2020–2021 AutoGluon pobija kontrolę.** Znajduje o 16,6 punktu więcej chorych (przedział od 4,5 do 29,3).
-- **Od XGBoosta nie jest tu wyraźnie lepszy ani gorszy.** Różnica to 0,4 punktu (przedział od −8,3 do 7,7).
-- **Wśród wszystkich chorych znajduje najwięcej ze wszystkich modeli.** To o 4,9 punktu więcej niż XGBoost z ustawieniami domyślnymi. Dla lat 2020–2021 tej przewagi nie widać, więc może wynikać z lepszego rozpoznawania okresu badań.
-
-Żeby dać mu więcej czasu, wystarczy zmienić w notatniku `MINUTY`: 30 minut to w sumie ok. 10 godzin, a 60 minut ok. 20. W darmowym Colabie może się to nie udać, bo sesja trwa tam najwyżej 12 godzin.
+Notatnik `6_autogluon.ipynb` pokazuje wyniki Liwii i niczego nie uczy, chyba że zmienimy w nim `UCZ_OD_NOWA`. Pełny kod jej przebiegu jest na gałęzi `archiwum` w folderze [`ag`](https://github.com/aneurysm-risk-pu/aneurysm-pu-modeling/tree/archiwum/3-modelowanie/ag), a powtórka z laptopa w folderze [`autogluon_laptop`](https://github.com/aneurysm-risk-pu/aneurysm-pu-modeling/tree/archiwum/3-modelowanie/autogluon_laptop).
 
 ## Jak uruchomić
 
@@ -126,7 +123,7 @@ Na Macu XGBoost i LightGBM potrzebują dodatkowo biblioteki `libomp`:
 brew install libomp
 ```
 
-AutoGluon potrzebuje nowszego Pythona i ma osobne środowisko (ok. 1 GB). Notatnik `6_autogluon.ipynb` uruchamia się w nim, a wszystkie pozostałe w zwykłym:
+AutoGluon potrzebuje nowszego Pythona i ma osobne środowisko (ok. 1 GB). Jest potrzebne tylko wtedy, gdy chcemy policzyć model od nowa. Samo pokazanie wyników w `6_autogluon.ipynb` działa w zwykłym środowisku:
 
 ```bash
 python3.12 -m venv .venv-autogluon
@@ -149,7 +146,7 @@ python 3-modelowanie/test_ocena.py
 3. **Jeden notatnik liczymy w całości na jednym komputerze.** Inny procesor albo inna wersja biblioteki potrafi trochę zmienić wynik, więc nie porównujemy ustawień domyślnych z laptopa ze strojeniem z Colaba.
 4. **Foldu testowego używamy raz**, gdy wszystkie modele i ustawienia będą wybrane.
 
-## Stan na 27.12.2026
+## Stan na 28.12.2026
 
 | Metoda | Ustawienia domyślne | Grid search | Optuna |
 |---|---|---|---|
@@ -159,12 +156,12 @@ python 3-modelowanie/test_ocena.py
 | LightGBM | policzone | policzone | policzone |
 | TabNet | policzone | policzone | policzone |
 
-AutoGluon ma jedną wersję, bez strojenia. Jest policzona dwa razy: na serwerze (Liwia) i na laptopie.
+AutoGluon ma jedną wersję, bez strojenia. Policzyła ją Liwia.
 
 Wyniki wszystkich metod są w [`porownanie.ipynb`](porownanie.ipynb).
 
 Co zostało:
-1. Wstawić do porównania przebieg AutoGluona Liwii zamiast powtórki z laptopa, gdy będzie plik z serwera.
+1. Dostać z serwera wyniki pacjentów z 10-godzinnego przebiegu AutoGluona i policzyć z nich różnicę od kontroli oraz wynik dla innych lat.
 2. Jeśli będzie czas, dać AutoGluonowi ok. 20 godzin, jak zaproponował prowadzący, i sprawdzić, czy to coś zmienia.
 3. Wybrać dla każdej metody jedną wersję: domyślną, po grid search albo po Optunie.
 4. Na koniec raz ocenić wybrane wersje na foldzie testowym.
