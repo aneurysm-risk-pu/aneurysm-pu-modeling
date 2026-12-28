@@ -44,7 +44,7 @@ Przez te wszystkie lata zmieniał się sposób wykonywania badań. Model może w
 
 Model uczy się przy tym tylko raz, na pacjentach ze wszystkich lat. Dopiero w ocenie dzielimy ukrytych chorych na dwie grupy: z lat 2020–2021 (ok. 6% z nich) i z innych lat (pozostałe 94%). Dla każdej grupy układamy osobny ranking i liczymy R@5%. Pacjenci KOR są w obu rankingach ci sami.
 
-Tyle ukrytych chorych znajdują modele z ustawieniami domyślnymi (R@5%). AutoGluon dobiera ustawienia sam. To przebieg Liwii z serwera; wyniku dla innych lat jeszcze z niego nie mamy.
+Tyle ukrytych chorych znajdują modele z ustawieniami domyślnymi (R@5%). AutoGluon dobiera ustawienia sam. To przebieg Liwii z serwera.
 
 | Model | Wszyscy chorzy | Z innych lat | Z lat 2020–2021 |
 |---|---:|---:|---:|
@@ -53,7 +53,7 @@ Tyle ukrytych chorych znajdują modele z ustawieniami domyślnymi (R@5%). AutoGl
 | XGBoost | 67,3% | 70,2% | 27,0% |
 | LightGBM | 67,8% | 71,2% | 22,6% |
 | TabNet | 55,5% | 58,3% | 15,4% |
-| AutoGluon | 71,1% | – | 27,7% |
+| AutoGluon | 71,1% | 74,4% | 27,7% |
 
 Kontrola nie zna wyników badań i w obu grupach działa podobnie. Każdy model, który je zna, dużo lepiej znajduje chorych z innych lat. Dlatego modele porównujemy na chorych z lat 2020–2021.
 
@@ -87,16 +87,16 @@ AutoGluona przygotowała Liwia. Nie potrzebuje on osobnego strojenia: sam uczy w
 
 Liwia policzyła go na serwerze uczelni z kartą graficzną, po 15 minut na jedno uczenie. Cały przebieg trwał ok. 10 godzin, bo połowę uczeń zajęła dawna kontrola na skrótach. Wyszło:
 
-| Wersja | Wszyscy chorzy | Z lat 2020–2021 (95% przedział) |
-|---|---:|---:|
-| **główna** | 71,1% | 27,7% (16,2–39,7) |
-| bez NEUT, %NEUT, NRBC i %NRBC | 66,6% | 28,5% (17,6–39,6) |
-| pierwszy rekord pacjenta zamiast mediany | 75,4% | 23,3% (12,6–35,0) |
+| Wersja | Wszyscy chorzy | Z lat 2020–2021 (95% przedział) | Różnica od kontroli (95% przedział) |
+|---|---:|---:|---:|
+| **główna** | 71,1% | 27,7% (16,2–39,7) | +16,9 (4,4–29,8) |
+| bez NEUT, %NEUT, NRBC i %NRBC | 66,6% | 28,5% (17,6–39,6) | +17,7 (5,1–29,8) |
+| pierwszy rekord pacjenta zamiast mediany | 75,4% | 23,3% (12,6–35,0) | +12,5 (1,1–25,1) |
 
-- **Wśród wszystkich chorych AutoGluon znajduje najwięcej ze wszystkich modeli** (XGBoost z ustawieniami domyślnymi: 67,3%). Dla lat 2020–2021 wypada prawie tak samo jak XGBoost (27,0%), więc ta przewaga może wynikać z lepszego rozpoznawania okresu badań.
-- **Dla lat 2020–2021 znajduje o ok. 17 punktów więcej chorych niż kontrola, ale przedziału tej różnicy jeszcze nie mamy.** Liczymy go z wyników poszczególnych pacjentów, a te z tego przebiegu są tylko na serwerze. Plik `ag_predykcje.parquet` z 27.12 pochodzi z krótkiego przebiegu próbnego (66,9% i 23,0%), więc się do tego nie nadaje.
+- **Wśród wszystkich chorych AutoGluon znajduje najwięcej ze wszystkich modeli** (XGBoost z ustawieniami domyślnymi: 67,3%). Dla lat 2020–2021 wypada prawie tak samo jak XGBoost (27,0%; różnica 0,7 punktu, przedział od −7,8 do 8,2), więc ta przewaga może wynikać z lepszego rozpoznawania okresu badań.
+- **AutoGluon pobija kontrolę**, także w obu wariantach, bo cały przedział różnicy leży powyżej zera.
 
-Notatnik `6_autogluon.ipynb` pokazuje wyniki Liwii i niczego nie uczy, chyba że zmienimy w nim `UCZ_OD_NOWA`. Pełny kod jej przebiegu jest na gałęzi `archiwum` w folderze [`ag`](https://github.com/aneurysm-risk-pu/aneurysm-pu-modeling/tree/archiwum/3-modelowanie/ag).
+Notatnik `6_autogluon.ipynb` pokazuje wyniki Liwii i niczego nie uczy, chyba że zmienimy w nim `UCZ_OD_NOWA`. Tabelę wyżej policzyliśmy z ocen poszczególnych pacjentów, a kod do tego jest w części 5 notatnika. Pełny kod jej przebiegu jest na gałęzi `archiwum` w folderze [`ag`](https://github.com/aneurysm-risk-pu/aneurysm-pu-modeling/tree/archiwum/3-modelowanie/ag).
 
 ## Jak uruchomić
 
@@ -160,10 +160,9 @@ AutoGluon ma jedną wersję, bez strojenia. Policzyła ją Liwia.
 Wyniki wszystkich metod są w [`porownanie.ipynb`](porownanie.ipynb).
 
 Co zostało:
-1. Dostać z serwera wyniki pacjentów z 10-godzinnego przebiegu AutoGluona i policzyć z nich różnicę od kontroli oraz wynik dla innych lat.
-2. Jeśli będzie czas, dać AutoGluonowi ok. 20 godzin, jak zaproponował prowadzący, i sprawdzić, czy to coś zmienia.
-3. Wybrać dla każdej metody jedną wersję: domyślną, po grid search albo po Optunie.
-4. Na koniec raz ocenić wybrane wersje na foldzie testowym.
+1. Jeśli będzie czas, dać AutoGluonowi ok. 20 godzin, jak zaproponował prowadzący, i sprawdzić, czy to coś zmienia.
+2. Wybrać dla każdej metody jedną wersję: domyślną, po grid search albo po Optunie.
+3. Na koniec raz ocenić wybrane wersje na foldzie testowym.
 
 ## Wcześniejsza wersja
 
