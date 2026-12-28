@@ -95,9 +95,8 @@ Liwia policzyła go na serwerze uczelni z kartą graficzną, po 15 minut na jedn
 
 - **Wśród wszystkich chorych AutoGluon znajduje najwięcej ze wszystkich modeli** (XGBoost z ustawieniami domyślnymi: 67,3%). Dla lat 2020–2021 wypada prawie tak samo jak XGBoost (27,0%), więc ta przewaga może wynikać z lepszego rozpoznawania okresu badań.
 - **Dla lat 2020–2021 znajduje o ok. 17 punktów więcej chorych niż kontrola, ale przedziału tej różnicy jeszcze nie mamy.** Liczymy go z wyników poszczególnych pacjentów, a te z tego przebiegu są tylko na serwerze. Plik `ag_predykcje.parquet` z 27.12 pochodzi z krótkiego przebiegu próbnego (66,9% i 23,0%), więc się do tego nie nadaje.
-- **Powtórka na laptopie dała prawie to samo i pobija kontrolę.** Przy 12 minutach na uczenie wyszło 72,2% i 27,4%, a różnica od kontroli to 16,6 punktu (przedział od 4,5 do 29,3).
 
-Notatnik `6_autogluon.ipynb` pokazuje wyniki Liwii i niczego nie uczy, chyba że zmienimy w nim `UCZ_OD_NOWA`. Pełny kod jej przebiegu jest na gałęzi `archiwum` w folderze [`ag`](https://github.com/aneurysm-risk-pu/aneurysm-pu-modeling/tree/archiwum/3-modelowanie/ag), a powtórka z laptopa w folderze [`autogluon_laptop`](https://github.com/aneurysm-risk-pu/aneurysm-pu-modeling/tree/archiwum/3-modelowanie/autogluon_laptop).
+Notatnik `6_autogluon.ipynb` pokazuje wyniki Liwii i niczego nie uczy, chyba że zmienimy w nim `UCZ_OD_NOWA`. Pełny kod jej przebiegu jest na gałęzi `archiwum` w folderze [`ag`](https://github.com/aneurysm-risk-pu/aneurysm-pu-modeling/tree/archiwum/3-modelowanie/ag).
 
 ## Jak uruchomić
 
