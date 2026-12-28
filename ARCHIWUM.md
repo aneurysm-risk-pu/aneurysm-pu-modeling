@@ -1,6 +1,6 @@
 # Archiwum kodu z 23.12.2026
 
-Ta gałąź to stan projektu sprzed uproszczenia etapu 3. Bieżący kod jest na `main`. Od tego czasu doszły tu tylko dwie rzeczy (27.12.2026): AutoGluon Liwii i jego powtórka na laptopie.
+Ta gałąź to stan projektu sprzed uproszczenia etapu 3. Bieżący kod jest na `main`. Od tego czasu doszły tu tylko dwie rzeczy (27.12.2026): AutoGluon Liwii i jego powtórka na laptopie. 28.12.2026 doszły jeszcze dwa warianty AutoGluona Liwii (`3-modelowanie/ag/results_wrazliwosc/`).
 
 Są tu rzeczy, których na `main` już nie ma, a z których pochodzi część liczb w raporcie:
 
