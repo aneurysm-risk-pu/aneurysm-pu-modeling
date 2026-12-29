@@ -13,13 +13,14 @@ W tym etapie uczymy modele rozpoznawać chorych z tętniakiem na podstawie wynik
 | [`3_xgboost.ipynb`](3_xgboost.ipynb) | XGBoost | [otwórz](https://colab.research.google.com/github/aneurysm-risk-pu/aneurysm-pu-modeling/blob/main/3-modelowanie/3_xgboost.ipynb) |
 | [`4_lightgbm.ipynb`](4_lightgbm.ipynb) | LightGBM | [otwórz](https://colab.research.google.com/github/aneurysm-risk-pu/aneurysm-pu-modeling/blob/main/3-modelowanie/4_lightgbm.ipynb) |
 | [`5_tabnet.ipynb`](5_tabnet.ipynb) | TabNet, czyli sieć neuronowa do tabel | [otwórz](https://colab.research.google.com/github/aneurysm-risk-pu/aneurysm-pu-modeling/blob/main/3-modelowanie/5_tabnet.ipynb) |
-| [`6_autogluon.ipynb`](6_autogluon.ipynb) | AutoGluon Liwii, który sam uczy wiele modeli i łączy je w jeden; pokazuje wyniki policzone na serwerze | – |
+| [`6_autogluon.ipynb`](6_autogluon.ipynb) | analiza wyników AutoGluona z folderu `ag`; nie uczy go | – |
+| [`ag/`](ag/README.md) | AutoGluon Liwii: kod, wyniki i opis; sam uczy wiele modeli i łączy je w jeden | – |
 | [`porownanie.ipynb`](porownanie.ipynb) | jedna tabela z wynikami wszystkich modeli; niczego nie uczy | – |
 | [`ocena.py`](ocena.py) | funkcje wspólne dla wszystkich notatników: uczenie, R@5%, przedziały, tabele | – |
 | [`test_ocena.py`](test_ocena.py) | sprawdza, czy `ocena.py` liczy poprawnie | – |
-| `results/` | tabele z wynikami, które zapisują notatniki; w `autogluon_liwia/` są zbiorcze wyniki z serwera | – |
+| `results/` | tabele z wynikami, które zapisują notatniki | – |
 
-W notatnikach 2–5 są te same części: ustawienia domyślne, porównanie z kontrolą, grid search, Optuna, porównanie wersji i najważniejsze badania. AutoGluon sam dobiera modele i ustawienia, więc w jego notatniku nie ma strojenia.
+W notatnikach 2–5 są te same części: ustawienia domyślne, porównanie z kontrolą, grid search, Optuna, porównanie wersji i najważniejsze badania. AutoGluon sam dobiera modele i ustawienia, więc notatnik 6 tylko sprawdza jego wyniki.
 
 ## Jak oceniamy
 
@@ -83,7 +84,7 @@ Listy i zakresy zapisaliśmy w repo, zanim zobaczyliśmy jakikolwiek wynik stroj
 
 ## AutoGluon
 
-AutoGluona przygotowała Liwia. Nie potrzebuje on osobnego strojenia: sam uczy wiele modeli w różnych ustawieniach i łączy ich oceny w jedną. My ustalamy głównie to, ile ma na to czasu.
+AutoGluona przygotowała i policzyła Liwia. Jej kod, wyniki i opis są w folderze [`ag`](ag/README.md). Nie potrzebuje on osobnego strojenia: sam uczy wiele modeli w różnych ustawieniach i łączy ich oceny w jedną. My ustalamy głównie to, ile ma na to czasu.
 
 Liwia policzyła go na serwerze uczelni z kartą graficzną, po 15 minut na jedno uczenie. Cały przebieg trwał ok. 10 godzin, bo połowę uczeń zajęła dawna kontrola na skrótach. Wyszło:
 
@@ -96,7 +97,11 @@ Liwia policzyła go na serwerze uczelni z kartą graficzną, po 15 minut na jedn
 - **Wśród wszystkich chorych AutoGluon znajduje najwięcej ze wszystkich modeli** (XGBoost z ustawieniami domyślnymi: 67,3%). Dla lat 2020–2021 wypada prawie tak samo jak XGBoost (27,0%; różnica 0,7 punktu, przedział od −7,8 do 8,2), więc ta przewaga może wynikać z lepszego rozpoznawania okresu badań.
 - **AutoGluon pobija kontrolę**, także w obu wariantach, bo cały przedział różnicy leży powyżej zera.
 
-Notatnik `6_autogluon.ipynb` pokazuje wyniki Liwii i niczego nie uczy, chyba że zmienimy w nim `UCZ_OD_NOWA`. Tabelę wyżej policzyliśmy z ocen poszczególnych pacjentów, a kod do tego jest w części 5 notatnika. Pełny kod jej przebiegu jest na gałęzi `archiwum` w folderze [`ag`](https://github.com/aneurysm-risk-pu/aneurysm-pu-modeling/tree/archiwum/3-modelowanie/ag).
+Różnice od kontroli liczy notatnik [`6_autogluon.ipynb`](6_autogluon.ipynb) z ocen, które model Liwii wystawił pacjentom (`data/processed/modelowanie/ag` i `ag_wrazliwosc`).
+
+**Dlaczego w `ag/README.md` jest „nie pobija”?** Liwia pracowała na wersji repo sprzed zmiany kontroli i porównała AutoGluona z dawną kontrolą na skrótach (57,3%). Tamtej nie pobija żaden z naszych modeli. Tabela wyżej pokazuje porównanie z obecną kontrolą, czyli wiekiem i płcią.
+
+**Jak uruchomić kod z `ag`.** Korzysta on z dawnych folderów `ocena` i `kontrole`, których tu już nie ma. Działa na gałęzi [`etap3_autogluon`](https://github.com/aneurysm-risk-pu/aneurysm-pu-modeling/tree/etap3_autogluon), na której Liwia go napisała.
 
 ## Jak uruchomić
 
@@ -122,7 +127,7 @@ Na Macu XGBoost i LightGBM potrzebują dodatkowo biblioteki `libomp`:
 brew install libomp
 ```
 
-AutoGluon potrzebuje nowszego Pythona i ma osobne środowisko (ok. 1 GB). Jest potrzebne tylko wtedy, gdy chcemy policzyć model od nowa. Samo pokazanie wyników w `6_autogluon.ipynb` działa w zwykłym środowisku:
+AutoGluon potrzebuje nowszego Pythona i ma osobne środowisko (ok. 1 GB). Jest potrzebne tylko do uczenia modelu kodem z `ag`. Notatnik `6_autogluon.ipynb` działa w zwykłym środowisku:
 
 ```bash
 python3.12 -m venv .venv-autogluon
@@ -140,12 +145,12 @@ python 3-modelowanie/test_ocena.py
 
 ## Zasady
 
-1. **W notatnikach są tylko liczby zbiorcze.** Repo jest publiczne, więc nie zapisujemy w nim wierszy pacjentów ani ich numerów, nawet na próbę.
+1. **W notatnikach są tylko liczby zbiorcze.** Repo jest publiczne, więc nie zapisujemy w nim wierszy pacjentów ani ich numerów, nawet na próbę. Oceny pacjentów z AutoGluona są osobno, w `data/processed/modelowanie`, bo bez nich nie da się policzyć przedziałów.
 2. **Przed zapisaniem uruchamiamy cały notatnik od początku**, żeby wyniki pasowały do kodu.
 3. **Jeden notatnik liczymy w całości na jednym komputerze.** Inny procesor albo inna wersja biblioteki potrafi trochę zmienić wynik, więc nie porównujemy ustawień domyślnych z laptopa ze strojeniem z Colaba.
 4. **Foldu testowego używamy raz**, gdy wszystkie modele i ustawienia będą wybrane.
 
-## Stan na 28.12.2026
+## Stan na 29.12.2026
 
 | Metoda | Ustawienia domyślne | Grid search | Optuna |
 |---|---|---|---|
